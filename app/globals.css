@@ -2,45 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Helvetica Neue LT Pro 55 Roman (tipografía del Figma).
- * Si está instalada en el equipo se usa tal cual; si no, se carga desde
- * /public/fonts (archivos con licencia propia, ver README).
- */
-@font-face {
-  font-family: "Helvetica Neue LT Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    local("Helvetica Neue LT Pro 55 Roman"),
-    local("HelveticaNeueLTPro-Roman"),
-    url("/fonts/HelveticaNeueLTPro-Roman.woff2") format("woff2"),
-    url("/fonts/HelveticaNeueLTPro-Roman.woff") format("woff");
-}
-
-/*
- * Founders Grotesk Regular: tipografía de WOHL (portada y cierre).
- * Instalada en el equipo se usa tal cual; si no, se carga desde /public/fonts.
- */
-@font-face {
-  font-family: "Founders Grotesk";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    local("Founders Grotesk Regular"),
-    local("FoundersGrotesk-Regular"),
-    local("Founders Grotesk"),
-    url("/fonts/FoundersGrotesk-Regular.woff2") format("woff2"),
-    url("/fonts/FoundersGrotesk-Regular.woff") format("woff");
-}
-
-:root {
-  --font-wohl: "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-founders: "Founders Grotesk", "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
 :root {
   color-scheme: dark;
 }

@@ -11,12 +11,12 @@ npm run dev
 
 ## Cargar las piezas desde Figma
 
-1. En Figma, seleccioná las piezas: los posts de `Frame 449`, `Frame 445`, `POST0` y las 6 slides de la sección `Carrusel 07`.
+1. En Figma (archivo SYNCROTECH), abrí la página **"Export · Presentación"** y seleccioná los 14 frames (Cmd+A).
 2. Panel derecho → **Export** → PNG, **1x** → *Export N layers*.
-3. Copiá los PNG a `public/slides/` (con el nombre que les dé Figma).
+3. Copiá los PNG a `public/slides/` (se llaman `01-portada.png`, `02-idea.png`, …).
 4. Corré `npm run slides`: renombra cada archivo al nombre que espera el deck e informa cuáles faltan.
 
-La portada y el cierre (WOHL) están construidos en código, no necesitan imagen. Mientras falte un PNG, el deck muestra un marcador con el nombre del archivo esperado.
+Los slides son los frames de la página "PRESENTACION RRSS" (1920 × 1080; el 06 queda fuera, como en el Figma). Mientras falte un PNG, el deck muestra un marcador con el nombre del archivo esperado.
 
 > `POST0` está vacío en Figma: cuando tenga contenido, exportalo igual que el resto.
 
@@ -36,7 +36,7 @@ Cada diapositiva tiene link directo: `/#5` abre la quinta.
 
 - `lib/slides.ts` — orden y contenido del deck (única fuente de verdad). Para reordenar, mover un bloque.
 - `components/Deck.tsx` — navegación, transiciones entre diapositivas, HUD.
-- `components/slides/*` — portada, post, carrusel y cierre.
+- `components/Stage.tsx` — slide a pantalla completa 16:9 con su entrada animada.
 - `components/Overview.tsx` — vista general.
 - `scripts/normalize-slides.mjs` — renombrado de los PNG exportados.
 

@@ -15,7 +15,6 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          '"Helvetica Neue LT Pro"',
           '"Helvetica Neue"',
           "Helvetica",
           "Arial",

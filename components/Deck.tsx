@@ -2,11 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { pad, slides } from "@/lib/slides";
-import Cover from "@/components/slides/Cover";
-import Post from "@/components/slides/Post";
-import Carousel from "@/components/slides/Carousel";
-import Closing from "@/components/slides/Closing";
+import { FOLIO_TOTAL, pad, slides } from "@/lib/slides";
+import Stage from "@/components/Stage";
 import Overview from "@/components/Overview";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -14,33 +11,22 @@ const TOTAL = slides.length;
 
 export default function Deck() {
   const [index, setIndex] = useState(0);
-  const [carIdx, setCarIdx] = useState(0);
   const [overview, setOverview] = useState(false);
 
   // Refs para que los listeners globales lean siempre el estado actual.
-  const state = useRef({ index, carIdx, overview });
-  state.current = { index, carIdx, overview };
+  const state = useRef({ index, overview });
+  state.current = { index, overview };
 
-  const go = useCallback((i: number, car = 0) => {
+  const go = useCallback((i: number) => {
     setIndex(Math.max(0, Math.min(TOTAL - 1, i)));
-    setCarIdx(car);
   }, []);
 
   const next = useCallback(() => {
-    const { index: i, carIdx: c } = state.current;
-    const s = slides[i];
-    if (s.kind === "carousel" && c < s.frames.length - 1) return setCarIdx(c + 1);
-    if (i < TOTAL - 1) go(i + 1, 0);
+    if (state.current.index < TOTAL - 1) go(state.current.index + 1);
   }, [go]);
 
   const prev = useCallback(() => {
-    const { index: i, carIdx: c } = state.current;
-    const s = slides[i];
-    if (s.kind === "carousel" && c > 0) return setCarIdx(c - 1);
-    if (i > 0) {
-      const p = slides[i - 1];
-      go(i - 1, p.kind === "carousel" ? p.frames.length - 1 : 0);
-    }
+    if (state.current.index > 0) go(state.current.index - 1);
   }, [go]);
 
   // Hash ↔ diapositiva (#3 = tercera). Permite compartir un link a una pieza.
@@ -98,7 +84,7 @@ export default function Deck() {
     return () => window.removeEventListener("wheel", onWheel);
   }, [next, prev]);
 
-  // Swipe horizontal en piezas sueltas (el carrusel maneja el suyo).
+  // Swipe horizontal.
   const touch = useRef<{ x: number; y: number } | null>(null);
   const onTouchStart = (e: React.TouchEvent) => {
     touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -106,7 +92,7 @@ export default function Deck() {
   const onTouchEnd = (e: React.TouchEvent) => {
     const t = touch.current;
     touch.current = null;
-    if (!t || slides[index].kind === "carousel") return;
+    if (!t) return;
     const dx = e.changedTouches[0].clientX - t.x;
     const dy = e.changedTouches[0].clientY - t.y;
     if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy)) return;
@@ -114,7 +100,7 @@ export default function Deck() {
   };
 
   const slide = slides[index];
-  const stageBg = slide.kind === "closing" ? "#FFFFFF" : "#101010";
+  const stageBg = slide.bg;
 
   return (
     <motion.main
@@ -133,23 +119,14 @@ export default function Deck() {
           aria-roledescription="diapositiva"
           aria-label={`${index + 1} de ${TOTAL}: ${slide.title}`}
         >
-          {slide.kind === "cover" && <Cover />}
-          {slide.kind === "post" && <Post slide={slide} />}
-          {slide.kind === "carousel" && (
-            <Carousel
-              slide={slide}
-              index={carIdx}
-              onIndex={setCarIdx}
-            />
-          )}
-          {slide.kind === "closing" && <Closing />}
+          <Stage slide={slide} first={index === 0} />
         </motion.section>
       </AnimatePresence>
 
       {/* HUD: mix-blend-difference para leerse sobre fondo oscuro y claro */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white mix-blend-difference sm:px-8">
         <span className="tabular-nums opacity-70">
-          {pad(index + 1)} / {pad(TOTAL)}
+          {pad(slide.num)} / {pad(FOLIO_TOTAL)}
         </span>
         <div className="pointer-events-auto flex items-center gap-5 opacity-70">
           <button type="button" onClick={prev} aria-label="Anterior" className="transition-opacity hover:opacity-100">

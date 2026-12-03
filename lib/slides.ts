@@ -1,127 +1,39 @@
 /**
  * Orden y contenido del deck. Es la única fuente de verdad.
  *
- * Cada pieza gráfica apunta a /public/slides/<key>.png (formato 1080×1350).
- * `layer` es el nombre exacto de la capa en Figma (archivo SYNCROTECH, página
- * "RRSS 2"): lo usa `npm run slides` para renombrar los PNG exportados.
+ * Son los frames de la página "PRESENTACION RRSS" del Figma (archivo
+ * SYNCROTECH), 1920 × 1080. Cada uno se exporta como /public/slides/<key>.png.
+ * `layer` es el nombre de la capa en la página "Export · Presentación"
+ * (coincide con `key`); `num` es el número que lleva el slide en su propio folio.
+ * El 06 · Sistema visual está fuera de la fila de la presentación y no se incluye.
  */
 
-export type PostSlide = {
-  kind: "post";
+export type Slide = {
   key: string;
+  num: number; // número original del slide (el folio dice "NN / 16")
   title: string;
   layer: string;
-  figmaId: string;
+  figmaId: string; // frame original en "PRESENTACION RRSS"
+  bg: string; // color de fondo del frame (se usa también para el fondo de la pantalla)
 };
 
-export type CarouselSlide = {
-  kind: "carousel";
-  key: string;
-  title: string;
-  frames: { key: string; layer: string; figmaId: string }[];
-};
-
-export type CoverSlide = { kind: "cover"; key: string; title: string };
-export type ClosingSlide = { kind: "closing"; key: string; title: string };
-
-export type Slide = CoverSlide | PostSlide | CarouselSlide | ClosingSlide;
+export const FOLIO_TOTAL = 16;
 
 export const slides: Slide[] = [
-  { kind: "cover", key: "cover", title: "Syncrotech Dental · RRSS" },
-
-  {
-    kind: "post",
-    key: "post-00",
-    title: "Post 00",
-    layer: "POST0",
-    figmaId: "1381:9435",
-  },
-  {
-    kind: "post",
-    key: "post-01",
-    title: "Un producto en detalle",
-    layer: "Post · 10 · Un producto en detalle (ref2)",
-    figmaId: "1288:5512",
-  },
-  {
-    kind: "post",
-    key: "post-02",
-    title: "Una novedad para el profesional local",
-    layer: "09 · Una novedad para el profesional local test · B blueprint",
-    figmaId: "1288:5513",
-  },
-  {
-    kind: "post",
-    key: "post-03",
-    title: "BIC · diagrama",
-    layer: "Post · BIC diagrama",
-    figmaId: "1288:5514",
-  },
-  {
-    kind: "post",
-    key: "post-04",
-    title: "xenobone™ · diagrama",
-    layer: "Post · xenobone™ diagrama",
-    figmaId: "1288:5515",
-  },
-  {
-    kind: "post",
-    key: "post-05",
-    title: "Cerca de quienes cuidan sonrisas",
-    layer: "Post · Cerca de quienes cuidan sonrisas (grilla tech)",
-    figmaId: "1288:5516",
-  },
-  {
-    kind: "post",
-    key: "post-06",
-    title: "Las marcas que representamos",
-    layer: "02 · Las marcas que representamos test · B (índice)",
-    figmaId: "1288:5517",
-  },
-  {
-    kind: "post",
-    key: "post-07",
-    title: "Encontrá la información de una línea",
-    layer: "04 · Encontrá la información de una línea test · fotográfico",
-    figmaId: "1288:5518",
-  },
-  {
-    kind: "post",
-    key: "post-08",
-    title: "Ya está online",
-    layer: "Post · Ya está online (blueprint)",
-    figmaId: "1288:5519",
-  },
-  {
-    kind: "post",
-    key: "post-09",
-    title: "Cirugía guiada",
-    layer: "Post · Cirugía guiada (imagen a sangre) test · prototipo 05",
-    figmaId: "1288:5520",
-  },
-  {
-    kind: "post",
-    key: "post-10",
-    title: "Post 10",
-    layer: "Frame 445",
-    figmaId: "1257:7210",
-  },
-
-  {
-    kind: "carousel",
-    key: "carousel-07",
-    title: "Una familia de productos en contexto",
-    frames: [
-      { key: "carousel-07-1", layer: "07 · slide 1/6 (portada)", figmaId: "1288:5521" },
-      { key: "carousel-07-2", layer: "07 · slide 2/6", figmaId: "1288:5522" },
-      { key: "carousel-07-3", layer: "07 · slide 3/6", figmaId: "1288:5523" },
-      { key: "carousel-07-4", layer: "07 · slide 4/6", figmaId: "1288:5524" },
-      { key: "carousel-07-5", layer: "07 · slide 5/6", figmaId: "1288:5525" },
-      { key: "carousel-07-6", layer: "07 · slide 6/6", figmaId: "1288:5526" },
-    ],
-  },
-
-  { kind: "closing", key: "closing", title: "WOHL" },
+  { key: "01-portada", num: 1, title: "Portada", layer: "01-portada", figmaId: "1273:900", bg: "#101010" },
+  { key: "02-idea", num: 2, title: "La idea que nos mueve", layer: "02-idea", figmaId: "1290:10331", bg: "#fefefe" },
+  { key: "03-lanzamiento", num: 3, title: "Qué queremos lograr en el lanzamiento", layer: "03-lanzamiento", figmaId: "1290:10312", bg: "#fefefe" },
+  { key: "04-tono", num: 4, title: "Profesional, claro y cercano", layer: "04-tono", figmaId: "1290:10342", bg: "#fefefe" },
+  { key: "05-verticales", num: 5, title: "Verticales temáticas", layer: "05-verticales", figmaId: "1290:10361", bg: "#fefefe" },
+  { key: "07-vista-general", num: 7, title: "Grilla de Instagram", layer: "07-vista-general", figmaId: "1272:3063", bg: "#474747" },
+  { key: "08-grilla-completa", num: 8, title: "Grilla completa", layer: "08-grilla-completa", figmaId: "1337:7524", bg: "#474747" },
+  { key: "09-producto", num: 9, title: "Ficha de producto", layer: "09-producto", figmaId: "1272:5090", bg: "#f7f7f7" },
+  { key: "10-variantes", num: 10, title: "Sistema de color", layer: "10-variantes", figmaId: "1319:7395", bg: "#474747" },
+  { key: "11-lineas", num: 11, title: "Una mirada de cerca", layer: "11-lineas", figmaId: "1272:6484", bg: "#f7f7f7" },
+  { key: "12-institucional", num: 12, title: "Un mismo tono", layer: "12-institucional", figmaId: "1272:6846", bg: "#f7f7f7" },
+  { key: "13-educacion", num: 13, title: "Cursos y eventos", layer: "13-educacion", figmaId: "1272:7031", bg: "#f7f7f7" },
+  { key: "14-carrusel", num: 14, title: "Una familia en contexto", layer: "14-carrusel", figmaId: "1272:7143", bg: "#474747" },
+  { key: "16-cierre", num: 16, title: "Cierre", layer: "16-cierre", figmaId: "1273:905", bg: "#ffffff" },
 ];
 
 export const imageSrc = (key: string) => `/slides/${key}.png`;

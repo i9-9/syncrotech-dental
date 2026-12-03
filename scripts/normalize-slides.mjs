@@ -2,7 +2,7 @@
 /**
  * Renombra los PNG exportados desde Figma al nombre que espera el deck.
  *
- *   1. En Figma, seleccioná las piezas (posts y las 6 slides del carrusel)
+ *   1. En Figma, página "Export · Presentación": seleccioná todo
  *      → Export → PNG @1x → Export.
  *   2. Copiá los PNG a /public/slides (con el nombre que les dé Figma).
  *   3. npm run slides

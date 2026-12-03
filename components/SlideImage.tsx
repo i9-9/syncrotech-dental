@@ -11,9 +11,8 @@ type Props = {
 };
 
 /**
- * Pieza gráfica 4:5. Si el PNG todavía no está en /public/slides, muestra un
- * marcador discreto con el nombre de archivo esperado (así el deck funciona
- * antes de exportar todo desde Figma).
+ * Slide 16:9 (1920 × 1080). Si el PNG todavía no está en /public/slides,
+ * muestra un marcador con el nombre del archivo esperado.
  */
 export default function SlideImage({ slideKey, alt, className = "", priority }: Props) {
   const [missing, setMissing] = useState(false);
@@ -21,7 +20,7 @@ export default function SlideImage({ slideKey, alt, className = "", priority }: 
   if (missing) {
     return (
       <div
-        className={`flex aspect-[4/5] flex-col items-center justify-center gap-2 border border-dashed border-mist/25 bg-mist/[0.03] p-6 text-center ${className}`}
+        className={`flex aspect-video flex-col items-center justify-center gap-2 border border-dashed border-mist/25 bg-mist/[0.03] p-6 text-center ${className}`}
         role="img"
         aria-label={`${alt} (imagen pendiente)`}
       >
@@ -42,7 +41,7 @@ export default function SlideImage({ slideKey, alt, className = "", priority }: 
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       onError={() => setMissing(true)}
-      className={`aspect-[4/5] select-none object-cover ${className}`}
+      className={`aspect-video select-none object-cover ${className}`}
     />
   );
 }
