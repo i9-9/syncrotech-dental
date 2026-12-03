@@ -19,8 +19,26 @@
     url("/fonts/HelveticaNeueLTPro-Roman.woff") format("woff");
 }
 
+/*
+ * Founders Grotesk Regular: tipografía de WOHL (portada y cierre).
+ * Instalada en el equipo se usa tal cual; si no, se carga desde /public/fonts.
+ */
+@font-face {
+  font-family: "Founders Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local("Founders Grotesk Regular"),
+    local("FoundersGrotesk-Regular"),
+    local("Founders Grotesk"),
+    url("/fonts/FoundersGrotesk-Regular.woff2") format("woff2"),
+    url("/fonts/FoundersGrotesk-Regular.woff") format("woff");
+}
+
 :root {
   --font-wohl: "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-founders: "Founders Grotesk", "Helvetica Neue LT Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 :root {

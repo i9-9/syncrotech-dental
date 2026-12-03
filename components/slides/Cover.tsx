@@ -9,7 +9,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  *
  * Mismo sistema de coordenadas que el archivo (SVG con viewBox 1920×1080):
  *  - fondo #101010, textos #E5E5E5
- *  - Helvetica Neue LT Pro 55 Roman, 29.76 px, tracking −3 %
+ *  - Founders Grotesk Regular, 29.76 px, tracking −3 %
  *  - grilla: 12 columnas · 12 filas · gutter 20 · margen 50
  *  - franja superior: "2026" a la izquierda (x = 50), "SYNCROTECH DENTAL RRSS"
  *    centrado (x = 960) y "BUENOS AIRES" a la derecha (x = 1870), todos con
@@ -57,7 +57,7 @@ export default function Cover() {
                 fill="#E5E5E5"
                 fontSize={SIZE}
                 style={{
-                  fontFamily: "var(--font-wohl)",
+                  fontFamily: "var(--font-founders)",
                   letterSpacing: "-0.03em",
                   fontKerning: "normal",
                 }}

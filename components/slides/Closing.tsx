@@ -11,7 +11,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * Se dibuja en SVG con el mismo sistema de coordenadas que Figma, así la
  * línea de base y los márgenes no dependen de las métricas de la tipografía:
  *  - grilla: 12 columnas · 12 filas · gutter 20 · margen 50
- *  - "WOHL": Helvetica Neue LT Pro 55 Roman, 636.25 px, tracking −3 %,
+ *  - "WOHL": Founders Grotesk Regular (antes Helvetica Neue LT Pro), 636.25 px base, tracking −3 %,
  *    apoyada en la base de la grilla (y = 1080 − 50 = 1030, baseline 1029)
  *    y de margen a margen (x = 50 → 1870).
  */
@@ -25,19 +25,21 @@ const TARGET_WIDTH = 1830.3740234375; // ancho de la caja de texto en Figma
 export default function Closing() {
   const textRef = useRef<SVGTextElement>(null);
   const [fit, setFit] = useState(1);
+  const fitRef = useRef(1);
 
-  // Con la tipografía real el ancho coincide con Figma y no se toca nada.
-  // Si el equipo cae a una fuente de reemplazo (otro ancho), se ajusta en X
-  // para que "WOHL" siga yendo de margen a margen.
+  // "WOHL" va de margen a margen: se ajusta el cuerpo de la tipografía (sin
+  // deformar los glifos) según el ancho real de la fuente que se esté usando.
   useEffect(() => {
     let alive = true;
     const measure = () => {
       const el = textRef.current;
       if (!el || !alive) return;
-      const w = el.getBBox().width;
+      const w = el.getBBox().width / fitRef.current;
       if (!w) return;
       const k = TARGET_WIDTH / w;
-      setFit(Math.abs(k - 1) > 0.012 ? k : 1);
+      const next = Math.abs(k - 1) > 0.012 ? k : 1;
+      fitRef.current = next;
+      setFit(next);
     };
     measure();
     document.fonts?.ready.then(measure);
@@ -68,13 +70,12 @@ export default function Closing() {
           >
             <text
               ref={textRef}
-              transform={fit !== 1 ? `translate(${TEXT_X} 0) scale(${fit} 1) translate(${-TEXT_X} 0)` : undefined}
-              x={TEXT_X}
+                            x={TEXT_X}
               y={BASELINE}
               fill="#000"
-              fontSize={FONT_SIZE}
+              fontSize={FONT_SIZE * fit}
               style={{
-                fontFamily: "var(--font-wohl)",
+                fontFamily: "var(--font-founders)",
                 letterSpacing: "-0.03em",
                 fontKerning: "normal",
               }}
