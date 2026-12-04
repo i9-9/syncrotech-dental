@@ -240,7 +240,7 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
             type="button"
             aria-label="Ver el post de lanzamiento en video"
             onClick={() => setVideo(true)}
-            style={{ position: "absolute", left: 50, top: 566, width: 1186, height: 283, cursor: "pointer", background: "transparent" }}
+            style={{ position: "absolute", left: 50, top: 566 - 113, width: 1186, height: 283, cursor: "pointer", background: "transparent" }}
           />
           <motion.button
             type="button"

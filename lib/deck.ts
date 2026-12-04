@@ -261,6 +261,7 @@ const s07: SlideDef = {
 
 // ───────────────────────── 08 · Grilla completa ─────────────────────────
 const SEQ = ["01  Apertura", "02  Isotipo S", "03  Isotipo S+D", "04  Keep smiling", "05  Cierre"];
+const FRAMES_UP = 113; // la secuencia de frames sube para quedar centrada entre el título y el bloque inferior
 const s08: SlideDef = {
   bg: "#fefefe",
   els: [
@@ -272,8 +273,8 @@ const s08: SlideDef = {
     r(530, 566, 226, 282.5, "#fefefe"),
     r(770, 566, 226, 282.5, "#fefefe"),
     ...imgs("08-grilla-completa", 10, 11),
-    { k: "v", src: "/svg/isotipo-s.svg", x: 332.94, y: 664.06, w: 140.12, h: 86.39 },
-    { k: "v", src: "/svg/isotipo-sd.svg", x: 572.94, y: 664.06, w: 140.12, h: 86.39 },
+    { k: "v" as const, src: "/svg/isotipo-s.svg", x: 332.94, y: 664.06, w: 140.12, h: 86.39 },
+    { k: "v" as const, src: "/svg/isotipo-sd.svg", x: 572.94, y: 664.06, w: 140.12, h: 86.39 },
     t(781.09, 688.45, 0, 37.608, "Keep smiling", { f: "M", c: OR }),
     ...SEQ.map((s, i) => t(50 + i * 240, 861, 0, 20, s, { c: DK, o: 0.75, ls: 0 })),
     t(50, 917, 0, 34, "Post de lanzamiento en video", { f: "M", c: DK, ls: 0 }),
@@ -286,10 +287,10 @@ const s08: SlideDef = {
       wrap: true,
     }),
     folio(7, 1798, LT),
-  ],
+  ].map((e: El): El => (e.x < 1270 && e.y >= 560 && e.y < 900 ? { ...e, y: e.y - FRAMES_UP } : e)),
   seq: (e) => {
     if (e.x >= 1270) return (clamp(Math.floor((e.y - 51) / 245), 0, 3) * 3 + clamp(Math.floor((e.x - 1281) / 197), 0, 2)) * 0.3;
-    if (e.y >= 560 && e.y < 900) return 0.6 + clamp(Math.floor((e.x - 45) / 240), 0, 4) * 0.8;
+    if (e.y >= 560 - FRAMES_UP && e.y < 900 - FRAMES_UP) return 0.6 + clamp(Math.floor((e.x - 45) / 240), 0, 4) * 0.8;
     if (e.y >= 900) return 4.8;
     return null;
   },
