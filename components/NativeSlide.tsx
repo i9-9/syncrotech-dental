@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
+import LaunchVideo from "@/components/LaunchVideo";
 import { slideDefs, type El, type TextEl } from "@/lib/deck";
 import dyTable from "@/lib/dy.json";
 
@@ -223,12 +224,57 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
       return 0.9 + sl * 0.4 + ((e.y - (minY.get(sl) ?? e.y)) / 1080) * 0.5;
     });
   }, [def]);
+  const [video, setVideo] = useState(false);
   if (!def) return null;
+  const hasVideo = slideKey === "08-grilla-completa";
   return (
     <div style={{ position: "absolute", inset: 0, background: def.bg, overflow: "hidden" }}>
       {def.els.map((e, i) => (
         <Element key={i} e={e} i={i} slideKey={slideKey} d={delays[i]} still={!!reduce} />
       ))}
+      {hasVideo && (
+        <>
+          {/* La secuencia entera abre el video */}
+          <button
+            type="button"
+            aria-label="Ver el post de lanzamiento en video"
+            onClick={() => setVideo(true)}
+            style={{ position: "absolute", left: 50, top: 566, width: 1186, height: 283, cursor: "pointer", background: "transparent" }}
+          />
+          <motion.button
+            type="button"
+            onClick={() => setVideo(true)}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: reduce ? 0 : 5.2 }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            style={{
+              position: "absolute",
+              left: 700,
+              top: 908,
+              height: 60,
+              padding: "0 30px 0 26px",
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              background: "#ff7a43",
+              color: "#fff",
+              borderRadius: 8,
+              fontFamily: FONT.M.family,
+              fontWeight: 500,
+              fontSize: 24,
+              cursor: "pointer",
+            }}
+          >
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="#fff" aria-hidden>
+              <path d="M0 0L16 9L0 18Z" />
+            </svg>
+            Ver video
+          </motion.button>
+        </>
+      )}
+      <AnimatePresence>{video && <LaunchVideo onClose={() => setVideo(false)} />}</AnimatePresence>
     </div>
   );
 }

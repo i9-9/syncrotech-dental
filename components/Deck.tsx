@@ -47,7 +47,10 @@ export default function Deck() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.body.dataset.videoOpen) return; // el video abierto tiene sus propios controles
       const k = e.key;
+      // Enter / espacio sobre un botón lo activan; no avanzan el slide.
+      if ((k === "Enter" || k === " ") && (e.target as HTMLElement)?.closest?.("button, [role=slider]")) return;
       if (k === "g" || k === "G") return setOverview((o) => !o);
       if (k === "Escape") return setOverview(false);
       if (k === "f" || k === "F") {
@@ -73,7 +76,7 @@ export default function Deck() {
   useEffect(() => {
     let locked = false;
     const onWheel = (e: WheelEvent) => {
-      if (state.current.overview || locked) return;
+      if (state.current.overview || locked || document.body.dataset.videoOpen) return;
       const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       if (Math.abs(d) < 28) return;
       locked = true;
@@ -87,6 +90,7 @@ export default function Deck() {
   // Swipe horizontal.
   const touch = useRef<{ x: number; y: number } | null>(null);
   const onTouchStart = (e: React.TouchEvent) => {
+    if (document.body.dataset.videoOpen) return;
     touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   };
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -107,7 +111,7 @@ export default function Deck() {
     if (z !== zone) setZone(z);
   };
   const onClick = (e: React.MouseEvent) => {
-    if (state.current.overview || e.button !== 0) return;
+    if (state.current.overview || e.button !== 0 || document.body.dataset.videoOpen) return;
     if ((e.target as HTMLElement).closest("button, a")) return;
     zoneOf(e.clientX) === "prev" ? prev() : next();
   };
