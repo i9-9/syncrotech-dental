@@ -39,8 +39,7 @@ function Scene({ t }: { t: number }) {
   const isoOut = 1 - ramp(t, 7.6, 8.0);
   const keepOut = 1 - ramp(t, 9.8, 10.2);
   const logo = ramp(t, 10.3, 10.9) * (1 - ramp(t, 11.5, 12));
-  const words = ["Keep", "smiling"];
-
+  
   return (
     <div style={{ position: "absolute", inset: 0, background: "#fefefe", overflow: "hidden" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -55,7 +54,7 @@ function Scene({ t }: { t: number }) {
           src="/svg/isotipo-s.svg"
           alt=""
           draggable={false}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 1 - sd, clipPath: `inset(0% ${(1 - reveal) * 100}% 0% 0%)` }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 1 - sd, clipPath: reveal >= 1 ? "none" : `inset(-3px ${(1 - reveal) * 100}% -3px -3px)` }}
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/svg/isotipo-sd.svg" alt="" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sd }} />
@@ -69,7 +68,7 @@ function Scene({ t }: { t: number }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: 46,
+          gap: 0,
           opacity: keepOut,
           fontFamily: '"Lunchtype22", "Helvetica Neue", Arial, sans-serif',
           fontWeight: 500,
@@ -79,14 +78,19 @@ function Scene({ t }: { t: number }) {
           whiteSpace: "pre",
         }}
       >
-        {words.map((w, i) => {
-          const e = ramp(t, 8.0 + i * 0.3, 8.8 + i * 0.3);
-          return (
-            <span key={w} style={{ opacity: e, filter: `blur(${(1 - e) * 10}px)`, transform: `translateY(${(1 - e) * 18}px)`, display: "inline-block" }}>
-              {w}
-            </span>
-          );
-        })}
+        {(() => {
+          // Letra por letra, con foco suave y sin desplazamiento (igual que el texto del deck).
+          const chars = Array.from("Keep smiling");
+          return chars.map((c, i) => {
+            if (c === " ") return <span key={i} style={{ width: 46 }} />;
+            const e = ramp(t, 8.0 + i * 0.06, 8.7 + i * 0.06);
+            return (
+              <span key={i} style={{ opacity: e, filter: e >= 1 ? "none" : `blur(${(1 - e) * 8}px)`, display: "inline-block" }}>
+                {c}
+              </span>
+            );
+          });
+        })()}
       </div>
 
       {/* Logotipo + bajada */}
