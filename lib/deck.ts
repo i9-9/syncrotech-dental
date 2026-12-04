@@ -29,7 +29,13 @@ export type ImgEl = { k: "i"; src: string; x: number; y: number; w: number; h: n
 export type VecEl = { k: "v"; src: string; x: number; y: number; w: number; h: number };
 export type El = TextEl | RectEl | ImgEl | VecEl;
 
-export type SlideDef = { bg: string; els: El[] };
+/** `seq` devuelve el turno de entrada de un elemento dentro de una enumeración
+ *  (columna, fila, celda…) o null si entra con el resto. Cada turno se anima completo
+ *  antes del siguiente, para que la animación guíe la lectura. */
+export type SlideDef = { bg: string; els: El[]; seq?: (e: El) => number | null };
+
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const cols3 = (e: El) => (e.y >= 900 ? 3.2 : e.y >= 440 ? clamp(Math.floor((e.x + 20) / 613), 0, 2) : null);
 
 const DK = "#474747";
 const LT = "#f7f7f7";
@@ -139,6 +145,7 @@ const s03: SlideDef = {
     }),
     folio(3, 1798, DK),
   ],
+  seq: cols3,
 };
 
 // ───────────────────────── 04 · Tono ─────────────────────────
@@ -166,6 +173,7 @@ const s04: SlideDef = {
     t(50, 990.9, 1792, 34, [["La cercanía de "], ["Keep smiling", OR], [" se expresa en cómo explicamos, orientamos y acompañamos."]], { lh: 135, wrap: true }),
     folio(4, 1797, DK),
   ],
+  seq: cols3,
 };
 
 // ───────────────────────── 05 · Verticales ─────────────────────────
@@ -191,6 +199,7 @@ const s05: SlideDef = {
     t(231.3, 538, 716.7, 24, "Mayor presencia en los prototipos", { f: "M", lh: 130, wrap: true }),
     folio(5, 1798, DK),
   ],
+  seq: (e) => (e.y >= 320 && e.y < 1000 ? clamp(Math.floor((e.y - 310) / 126), 0, 4) : null),
 };
 
 // ───────────────────────── 07 · Vista general ─────────────────────────
@@ -243,6 +252,11 @@ const s07: SlideDef = {
     ...imgs("07-vista-general"),
     folio(6, 1798, DK),
   ],
+  seq: (e) => {
+    if (e.x < 560 && e.y >= 440) return (clamp(Math.floor((e.y - 450) / 195), 0, 2) * 3 + clamp(Math.floor((e.x - 50) / 158), 0, 2)) * 0.25;
+    if (e.x >= 560 && e.x < 1100 && e.y >= 615) return 2 + clamp(Math.floor((e.y - 615) / 81), 0, 4) * 0.8;
+    return null;
+  },
 };
 
 // ───────────────────────── 08 · Grilla completa ─────────────────────────
@@ -273,6 +287,12 @@ const s08: SlideDef = {
     }),
     folio(7, 1798, LT),
   ],
+  seq: (e) => {
+    if (e.x >= 1270) return (clamp(Math.floor((e.y - 51) / 245), 0, 3) * 3 + clamp(Math.floor((e.x - 1281) / 197), 0, 2)) * 0.3;
+    if (e.y >= 560 && e.y < 900) return 0.6 + clamp(Math.floor((e.x - 45) / 240), 0, 4) * 0.8;
+    if (e.y >= 900) return 4.8;
+    return null;
+  },
 };
 
 // ───────────────────────── 09 · Producto ─────────────────────────
@@ -289,6 +309,7 @@ const s09: SlideDef = {
     t(1325.1, 896.2, 508.6, 55.563, "Injerto óseo xenobone™", { f: "M", lh: 84, wrap: true }),
     folio(8, 1798, DK),
   ],
+  seq: (e) => (e.y >= 290 ? (e.x < 650 ? 0 : e.x < 1290 ? 1 : 2) : null),
 };
 
 // ───────────────────────── 10 · Variantes ─────────────────────────
@@ -306,6 +327,7 @@ const s10: SlideDef = {
     ...imgs("10-variantes"),
     folio(9, 1800, DK),
   ],
+  seq: (e) => (e.y >= 480 ? clamp(Math.floor((e.x - 20) / 460), 0, 3) : null),
 };
 
 // ───────────────────────── 11 · Líneas ─────────────────────────
@@ -323,6 +345,7 @@ const s11: SlideDef = {
     }),
     folio(10, 1804, DK),
   ],
+  seq: (e) => (e.k === "i" ? (e.x < 650 ? 0 : 1) : null),
 };
 
 // ───────────────────────── 12 · Institucional ─────────────────────────
@@ -376,6 +399,7 @@ const s14: SlideDef = {
     ]),
     folio(13, 1801, DK),
   ],
+  seq: (e) => (e.y >= 370 && e.y < 1000 ? clamp(Math.floor((e.x - 40) / 306.6), 0, 5) : null),
 };
 
 // ───────────────────────── 16 · Cierre ─────────────────────────

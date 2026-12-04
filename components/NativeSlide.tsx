@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { slideDefs, type El, type TextEl } from "@/lib/deck";
 import dyTable from "@/lib/dy.json";
@@ -129,9 +130,8 @@ function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
   );
 }
 
-function Element({ e, still, i, slideKey }: { e: El; still: boolean; i: number; slideKey: string }) {
+function Element({ e, still, i, slideKey, d }: { e: El; still: boolean; i: number; slideKey: string; d: number }) {
   const kind = kindOf(e);
-  const d = delayOf(e);
   const common = {
     variants: variants[kind],
     custom: d,
@@ -207,11 +207,27 @@ function Element({ e, still, i, slideKey }: { e: El; still: boolean; i: number; 
 export default function NativeSlide({ slideKey }: { slideKey: string }) {
   const def = slideDefs[slideKey];
   const reduce = useReducedMotion();
+  // Enumeraciones: cada grupo (columna, fila, celda) entra completo antes del siguiente.
+  const delays = useMemo(() => {
+    if (!def) return [] as number[];
+    const isFolio = (e: El) => (e.k === "t" || e.k === "i") && !!e.folio;
+    const slots = def.els.map((e) => (def.seq && !isFolio(e) ? def.seq(e) : null));
+    const minY = new Map<number, number>();
+    def.els.forEach((e, i) => {
+      const sl = slots[i];
+      if (sl !== null) minY.set(sl, Math.min(minY.get(sl) ?? Infinity, e.y));
+    });
+    return def.els.map((e, i) => {
+      const sl = slots[i];
+      if (sl === null) return delayOf(e);
+      return 0.9 + sl * 0.4 + ((e.y - (minY.get(sl) ?? e.y)) / 1080) * 0.5;
+    });
+  }, [def]);
   if (!def) return null;
   return (
     <div style={{ position: "absolute", inset: 0, background: def.bg, overflow: "hidden" }}>
       {def.els.map((e, i) => (
-        <Element key={i} e={e} i={i} slideKey={slideKey} still={!!reduce} />
+        <Element key={i} e={e} i={i} slideKey={slideKey} d={delays[i]} still={!!reduce} />
       ))}
     </div>
   );
