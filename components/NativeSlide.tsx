@@ -72,7 +72,7 @@ const variants: Record<Kind, Variants> = {
   // Vector: se descubre de izquierda a derecha
   vec: {
     hidden: { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" },
-    show: (d: number) => ({ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, ease: EASE, delay: d } }),
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(-3px -3px -3px -3px)", transition: { duration: 1.1, ease: EASE, delay: d } }),
   },
   img: {
     hidden: { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
@@ -100,7 +100,8 @@ function units(text: string, mode: Exclude<Split, null>, counter: { i: number },
 function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
   const f = FONT[e.f];
   const total = e.segs.reduce((n, [t]) => n + (split === "char" ? t.replace(/\s/g, "").length : t.split(/\s+/).filter(Boolean).length), 0);
-  const step = split ? Math.min(e.s >= 100 ? 0.014 : 0.009, 0.7 / Math.max(total, 1)) : 0;
+  const short = split === "char" && total <= 24 && e.s < 100; // frases cortas: se leen letra a letra
+  const step = split ? (short ? 0.05 : Math.min(e.s >= 100 ? 0.014 : 0.009, 0.7 / Math.max(total, 1))) : 0;
   const counter = { i: 0 };
   return (
     <div
@@ -118,7 +119,7 @@ function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
       }}
     >
       {e.segs.map(([txt, col], i) => {
-        const inner = split ? units(txt, split, counter, step, d0, e.s < 40) : txt;
+        const inner = split ? units(txt, split, counter, step, d0, e.s < 40 && !short) : txt;
         return col ? (
           <span key={i} style={{ color: rgba(col, e.o) }}>
             {inner}
