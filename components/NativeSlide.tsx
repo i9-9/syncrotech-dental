@@ -22,6 +22,9 @@ const FONT = {
   F: { family: '"Founders Grotesk", "Helvetica Neue", Arial, sans-serif', weight: 400, lh: 1.176, shift: 0 },
 } as const;
 
+/** Ritmo global: menor = entra más rápido. */
+const PACE = 0.55;
+
 /** Retraso de entrada según la posición: se lee de arriba hacia abajo. */
 const delayOf = (e: El) => {
   if ((e.k === "t" || e.k === "i") && e.folio) return 1.1;
@@ -50,33 +53,33 @@ const variants: Record<Kind, Variants> = {
       opacity: 1,
       y: 0,
       clipPath: "inset(-12% -2% -22% -2%)",
-      transition: { duration: 1.05, ease: EASE, delay: d },
+      transition: { duration: 0.68, ease: EASE, delay: d },
     }),
   },
   text: {
     hidden: { opacity: 0 },
-    show: (d: number) => ({ opacity: 1, transition: { duration: 0.85, ease: EASE, delay: d } }),
+    show: (d: number) => ({ opacity: 1, transition: { duration: 0.55, ease: EASE, delay: d } }),
   },
   line: {
     hidden: { scaleX: 0 },
-    show: (d: number) => ({ scaleX: 1, transition: { duration: 1.2, ease: EASE, delay: d } }),
+    show: (d: number) => ({ scaleX: 1, transition: { duration: 0.78, ease: EASE, delay: d } }),
   },
   dot: {
     hidden: { opacity: 0, scale: 0.55 },
-    show: (d: number) => ({ opacity: 1, scale: 1, transition: { duration: 0.7, ease: EASE, delay: d } }),
+    show: (d: number) => ({ opacity: 1, scale: 1, transition: { duration: 0.45, ease: EASE, delay: d } }),
   },
   panel: {
     hidden: { opacity: 0, clipPath: "inset(0% 0% 0% 100%)" },
-    show: (d: number) => ({ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, ease: EASE, delay: d * 0.6 } }),
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 0.72, ease: EASE, delay: d * 0.6 } }),
   },
   // Vector: se descubre de izquierda a derecha
   vec: {
     hidden: { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" },
-    show: (d: number) => ({ opacity: 1, clipPath: "inset(-3px -3px -3px -3px)", transition: { duration: 1.1, ease: EASE, delay: d } }),
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(-3px -3px -3px -3px)", transition: { duration: 0.72, ease: EASE, delay: d } }),
   },
   img: {
     hidden: { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
-    show: (d: number) => ({ opacity: 1, clipPath: "inset(-3px -3px -3px -3px)", transition: { duration: 1.05, ease: EASE, delay: d } }),
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(-3px -3px -3px -3px)", transition: { duration: 0.68, ease: EASE, delay: d } }),
   },
 };
 
@@ -101,7 +104,7 @@ function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
   const f = FONT[e.f];
   const total = e.segs.reduce((n, [t]) => n + (split === "char" ? t.replace(/\s/g, "").length : t.split(/\s+/).filter(Boolean).length), 0);
   const short = split === "char" && total <= 24 && e.s < 100; // frases cortas: se leen letra a letra
-  const step = split ? (short ? 0.05 : Math.min(e.s >= 100 ? 0.014 : 0.009, 0.7 / Math.max(total, 1))) : 0;
+  const step = split ? (short ? 0.035 : Math.min(e.s >= 100 ? 0.01 : 0.006, 0.45 / Math.max(total, 1))) : 0;
   const counter = { i: 0 };
   return (
     <div
@@ -199,7 +202,7 @@ function Element({ e, still, i, slideKey, d }: { e: El; still: boolean; i: numbe
         height={e.h}
         initial={still ? false : { scale: 1.07 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 1.5, ease: EASE, delay: d }}
+        transition={{ duration: 0.98, ease: EASE, delay: d }}
         style={{ display: "block", width: "100%", height: "100%" }}
       />
     </motion.div>
@@ -221,8 +224,8 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
     });
     return def.els.map((e, i) => {
       const sl = slots[i];
-      if (sl === null) return delayOf(e);
-      return 0.9 + sl * 0.4 + ((e.y - (minY.get(sl) ?? e.y)) / 1080) * 0.5;
+      if (sl === null) return delayOf(e) * PACE;
+      return (0.9 + sl * 0.4 + ((e.y - (minY.get(sl) ?? e.y)) / 1080) * 0.5) * PACE;
     });
   }, [def]);
   const [video, setVideo] = useState(false);
@@ -247,7 +250,7 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
             onClick={() => setVideo(true)}
             initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: reduce ? 0 : 5.2 }}
+            transition={{ duration: 0.8, ease: EASE, delay: reduce ? 0 : 3.2 }}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             style={{
