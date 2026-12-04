@@ -113,7 +113,7 @@ export default function Deck() {
     <motion.main
       className="relative h-[100dvh] w-screen cursor-pointer overflow-hidden"
       animate={{ backgroundColor: stageBg }}
-      transition={{ duration: 0.7, ease: EASE }}
+      transition={{ duration: 0.32, ease: "easeOut" }}
       onClick={onClick}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
@@ -122,6 +122,7 @@ export default function Deck() {
         <motion.section
           key={`${index}`}
           className="absolute inset-0"
+          style={{ backgroundColor: stageBg }}
           initial={false}
           exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.32, ease: "easeIn" } }}
           aria-roledescription="diapositiva"
