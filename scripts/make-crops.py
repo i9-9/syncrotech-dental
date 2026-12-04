@@ -1,6 +1,7 @@
 """Recorta las piezas raster (posts, fotos, mockups) de los PNG exportados.
 Uso: python3 scripts/make-crops.py   -> public/slides/crops/*.png + lib/crops.ts"""
-import json, math
+import json, math, sys
+SRC = sys.argv[1] if len(sys.argv) > 1 else "public/slides"  # PNG originales de Figma (sin recolorear)
 from PIL import Image
 Z = {
  "07-vista-general": [(1296,77,440,926.7)],
@@ -17,10 +18,11 @@ Z = {
 }
 out = {}
 for key, zs in Z.items():
-    im = Image.open(f"public/slides/{key}.png").convert("RGB")
+    im = Image.open(f"{SRC}/{key}.png").convert("RGB")
     out[key] = []
     for i, (x, y, w, h) in enumerate(zs):
-        x0, y0, x1, y1 = round(x), round(y), round(x + w), round(y + h)
+        # solo píxeles completamente cubiertos (sin bordes mezclados con el fondo)
+        x0, y0, x1, y1 = math.ceil(x - 1e-6), math.ceil(y - 1e-6), math.floor(x + w + 1e-6), math.floor(y + h + 1e-6)
         name = f"{key}__{i+1}.png"
         im.crop((x0, y0, x1, y1)).save(f"public/slides/crops/{name}", optimize=True)
         out[key].append([name, x0, y0, x1 - x0, y1 - y0])

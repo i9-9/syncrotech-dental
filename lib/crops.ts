@@ -6,57 +6,57 @@ export const crops: Record<string, [string, number, number, number, number][]> =
    1296,
    77,
    440,
-   927
+   926
   ]
  ],
  "08-grilla-completa": [
   [
    "08-grilla-completa__1.png",
-   1281,
-   51,
-   194,
-   242
+   1282,
+   52,
+   192,
+   240
   ],
   [
    "08-grilla-completa__2.png",
    1479,
-   51,
+   52,
    193,
-   242
+   240
   ],
   [
    "08-grilla-completa__3.png",
-   1676,
-   51,
-   194,
-   242
+   1677,
+   52,
+   193,
+   240
   ],
   [
    "08-grilla-completa__4.png",
-   1281,
+   1282,
    297,
-   194,
-   241
+   192,
+   240
   ],
   [
    "08-grilla-completa__5.png",
    1479,
    297,
    193,
-   241
+   240
   ],
   [
    "08-grilla-completa__6.png",
-   1676,
+   1677,
    297,
-   194,
-   241
+   193,
+   240
   ],
   [
    "08-grilla-completa__7.png",
-   1281,
+   1282,
    542,
-   194,
+   192,
    241
   ],
   [
@@ -68,17 +68,17 @@ export const crops: Record<string, [string, number, number, number, number][]> =
   ],
   [
    "08-grilla-completa__9.png",
-   1676,
+   1677,
    542,
-   194,
+   193,
    241
   ],
   [
    "08-grilla-completa__10.png",
-   1281,
-   787,
-   194,
-   242
+   1282,
+   788,
+   192,
+   240
   ],
   [
    "08-grilla-completa__11.png",
@@ -93,7 +93,7 @@ export const crops: Record<string, [string, number, number, number, number][]> =
    "09-producto__1.png",
    50,
    300,
-   584,
+   583,
    730
   ],
   [
@@ -116,28 +116,28 @@ export const crops: Record<string, [string, number, number, number, number][]> =
    "10-variantes__1.png",
    50,
    489,
-   433,
+   432,
    541
   ],
   [
    "10-variantes__2.png",
-   512,
+   513,
    489,
-   433,
+   432,
    541
   ],
   [
    "10-variantes__3.png",
    975,
    489,
-   433,
+   432,
    541
   ],
   [
    "10-variantes__4.png",
-   1437,
+   1438,
    489,
-   433,
+   432,
    541
   ]
  ],
@@ -147,23 +147,23 @@ export const crops: Record<string, [string, number, number, number, number][]> =
    50,
    328,
    563,
-   702
+   701
   ],
   [
    "11-lineas__2.png",
    683,
    328,
    563,
-   702
+   701
   ]
  ],
  "12-institucional": [
   [
    "12-institucional__1.png",
    50,
-   290,
+   291,
    1820,
-   740
+   739
   ]
  ],
  "13-educacion": [
@@ -187,28 +187,28 @@ export const crops: Record<string, [string, number, number, number, number][]> =
    "14-carrusel__2.png",
    357,
    370,
-   287,
+   286,
    359
   ],
   [
    "14-carrusel__3.png",
-   663,
+   664,
    370,
-   287,
+   286,
    359
   ],
   [
    "14-carrusel__4.png",
    970,
    370,
-   287,
+   286,
    359
   ],
   [
    "14-carrusel__5.png",
-   1276,
+   1277,
    370,
-   287,
+   286,
    359
   ],
   [

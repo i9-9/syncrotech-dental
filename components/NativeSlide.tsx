@@ -28,6 +28,9 @@ const delayOf = (e: El) => {
 };
 
 type Kind = "title" | "text" | "line" | "dot" | "panel" | "img" | "vec";
+// Filete exterior de 1 px para que las piezas claras no se fundan con el fondo
+const HAIRLINE = "0 0 0 1px rgba(71,71,71,0.1)";
+
 const kindOf = (e: El): Kind => {
   if (e.k === "t") return e.s >= 100 ? "title" : "text";
   if (e.k === "i") return "img";
@@ -71,7 +74,7 @@ const variants: Record<Kind, Variants> = {
   },
   img: {
     hidden: { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
-    show: (d: number) => ({ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.05, ease: EASE, delay: d } }),
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(-3px -3px -3px -3px)", transition: { duration: 1.05, ease: EASE, delay: d } }),
   },
 };
 
@@ -171,6 +174,7 @@ function Element({ e, still, i, slideKey }: { e: El; still: boolean; i: number; 
           height: e.h,
           background: rgba(e.c, e.o),
           borderRadius: e.r || undefined,
+          boxShadow: e.c.toLowerCase() === "#fefefe" && e.w >= 200 && e.h >= 200 ? HAIRLINE : undefined,
           transformOrigin: kind === "line" ? "0 50%" : "50% 50%",
         }}
       />
@@ -183,7 +187,7 @@ function Element({ e, still, i, slideKey }: { e: El; still: boolean; i: number; 
     );
   }
   return (
-    <motion.div {...common} style={{ position: "absolute", left: e.x, top: e.y, width: e.w, height: e.h, overflow: "hidden" }}>
+    <motion.div {...common} style={{ position: "absolute", left: e.x, top: e.y, width: e.w, height: e.h, overflow: "hidden", boxShadow: /^(07|12)-/.test(slideKey) ? undefined : HAIRLINE }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <motion.img
         src={e.src}

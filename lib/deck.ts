@@ -221,7 +221,7 @@ const legTexts: [string, string, number, number][] = [
   ["2 posts", "", 1009, 0],
 ];
 const s07: SlideDef = {
-  bg: "#f7f7f7",
+  bg: "#fefefe",
   els: [
     r(1112, 0, 808, 1080, "#dddddd"),
     ...eyebrow("07 — Redes Sociales / Verticales temáticas", DK),
@@ -248,7 +248,7 @@ const s07: SlideDef = {
 // ───────────────────────── 08 · Grilla completa ─────────────────────────
 const SEQ = ["01  Apertura", "02  Isotipo S", "03  Isotipo S+D", "04  Keep smiling", "05  Cierre"];
 const s08: SlideDef = {
-  bg: "#f7f7f7",
+  bg: "#fefefe",
   els: [
     ...eyebrow("08 — Redes Sociales / Lanzamiento", DK),
     title(50, 102, 1206.7, "Grilla completa", DK),
@@ -293,7 +293,7 @@ const s09: SlideDef = {
 
 // ───────────────────────── 10 · Variantes ─────────────────────────
 const s10: SlideDef = {
-  bg: "#f7f7f7",
+  bg: "#fefefe",
   els: [
     ...eyebrow("10 — Redes Sociales / Codificación visual por marca", DK),
     title(50, 133, 1820, "Sistema de color", DK),
@@ -363,7 +363,7 @@ const C14: [string, string, string][] = [
   ["Cierre y llamado al sitio", "«Hueso y tejido, regenerados con previsibilidad» y llamado a conocer la línea en syncrotechdental.com.ar.", ""],
 ];
 const s14: SlideDef = {
-  bg: "#f7f7f7",
+  bg: "#fefefe",
   els: [
     ...eyebrow("14 — Instagram / Carrusel", DK),
     title(50, 133, 1670, "Una familia en contexto", DK),
