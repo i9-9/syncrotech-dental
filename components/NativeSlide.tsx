@@ -49,8 +49,8 @@ const variants: Record<Kind, Variants> = {
     }),
   },
   text: {
-    hidden: { opacity: 0, y: 14 },
-    show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE, delay: d } }),
+    hidden: { opacity: 0 },
+    show: (d: number) => ({ opacity: 1, transition: { duration: 0.85, ease: EASE, delay: d } }),
   },
   line: {
     hidden: { scaleX: 0 },
@@ -95,7 +95,7 @@ function units(text: string, mode: Exclude<Split, null>, counter: { i: number },
 function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
   const f = FONT[e.f];
   const total = e.segs.reduce((n, [t]) => n + (split === "char" ? t.replace(/\s/g, "").length : t.split(/\s+/).filter(Boolean).length), 0);
-  const step = split ? Math.min(split === "char" ? (e.s >= 100 ? 0.03 : 0.018) : 0.05, 0.85 / Math.max(total, 1)) : 0;
+  const step = split ? Math.min(split === "char" ? (e.s >= 100 ? 0.016 : 0.01)   : 0.04, 0.6 / Math.max(total, 1)) : 0;
   const counter = { i: 0 };
   return (
     <div
