@@ -98,7 +98,7 @@ function units(text: string, mode: Exclude<Split, null>, counter: { i: number },
 function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
   const f = FONT[e.f];
   const total = e.segs.reduce((n, [t]) => n + (split === "char" ? t.replace(/\s/g, "").length : t.split(/\s+/).filter(Boolean).length), 0);
-  const step = split ? Math.min(split === "char" ? (e.s >= 100 ? 0.016 : 0.01)   : 0.04, 0.6 / Math.max(total, 1)) : 0;
+  const step = split ? Math.min(e.s >= 100 ? 0.014 : 0.009, 0.7 / Math.max(total, 1)) : 0;
   const counter = { i: 0 };
   return (
     <div
@@ -148,7 +148,7 @@ function Element({ e, still, i, slideKey }: { e: El; still: boolean; i: number; 
       style.left = e.x + ((e.ls / 100) * e.s) / 2;
     }
     // Títulos y frases grandes: carácter por carácter. Textos corridos: palabra por palabra.
-    const split: Split = still || e.folio ? null : e.s >= 40 && e.f !== "F" ? "char" : e.f === "F" ? "char" : e.s >= 22 && e.segs.join("").length > 28 ? "word" : null;
+    const split: Split = still || e.folio ? null : "char";
     if (split) {
       return (
         <div data-i={i} style={style as never}>

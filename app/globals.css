@@ -63,7 +63,7 @@ body {
 @keyframes chIn {
   from {
     opacity: 0;
-    filter: blur(7px);
+    filter: blur(5px);
   }
   to {
     opacity: 1;
@@ -72,6 +72,6 @@ body {
 }
 .ch {
   opacity: 0;
-  animation: chIn 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation: chIn 0.75s cubic-bezier(0.25, 0.1, 0.25, 1) both;
   animation-delay: var(--d, 0s);
 }
