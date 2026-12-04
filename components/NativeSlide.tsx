@@ -251,10 +251,10 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
             whileTap={{ scale: 0.98 }}
             style={{
               position: "absolute",
-              left: 700,
-              top: 908,
-              height: 60,
-              padding: "0 30px 0 26px",
+              right: 1920 - 1236,
+              top: 905,
+              height: 56,
+              padding: "0 28px 0 24px",
               display: "flex",
               alignItems: "center",
               gap: 14,
