@@ -30,7 +30,6 @@ function Scene({ t }: { t: number }) {
   const sd = ramp(t, 3.0, 3.5);
   const keepOut = 1 - ramp(t, 7.0, 7.4);
   const logo = ramp(t, 7.6, 8.2) * (1 - ramp(t, 9.5, 10));
-  const words = ["Keep", "smiling"];
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#fefefe", overflow: "hidden" }}>
@@ -41,7 +40,7 @@ function Scene({ t }: { t: number }) {
           src="/svg/isotipo-s.svg"
           alt=""
           draggable={false}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 1 - sd, clipPath: `inset(0% ${(1 - reveal) * 100}% 0% 0%)` }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sd >= 1 ? 0 : 1, clipPath: reveal >= 1 ? "none" : `inset(-3px ${(1 - reveal) * 100}% -3px -3px)` }}
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/svg/isotipo-sd.svg" alt="" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sd }} />
@@ -55,7 +54,7 @@ function Scene({ t }: { t: number }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: 46,
+          gap: 0,
           opacity: keepOut,
           fontFamily: '"Lunchtype22", "Helvetica Neue", Arial, sans-serif',
           fontWeight: 500,
@@ -65,11 +64,13 @@ function Scene({ t }: { t: number }) {
           whiteSpace: "pre",
         }}
       >
-        {words.map((w, i) => {
-          const e = ramp(t, 5.0 + i * 0.35, 5.8 + i * 0.35);
+        {Array.from("Keep smiling").map((c, i) => {
+          if (c === " ") return <span key={i} style={{ width: 46 }} />;
+          // Letra por letra: foco suave, sin desplazamiento.
+          const e = ramp(t, 5.0 + i * 0.06, 5.7 + i * 0.06);
           return (
-            <span key={w} style={{ opacity: e, filter: `blur(${(1 - e) * 10}px)`, transform: `translateY(${(1 - e) * 18}px)`, display: "inline-block" }}>
-              {w}
+            <span key={i} style={{ opacity: e, filter: e >= 1 ? "none" : `blur(${(1 - e) * 8}px)`, display: "inline-block" }}>
+              {c}
             </span>
           );
         })}
