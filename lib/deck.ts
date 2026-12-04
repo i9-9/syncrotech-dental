@@ -63,7 +63,7 @@ const eyebrow = (label: string, c: string, sq = OR): El[] => [
 const title = (x: number, y: number, w: number, text: string, c = DK, h = 0.82): TextEl =>
   t(x, y, w, 168, text, { f: "M", c, lh: h * 100, wrap: true });
 const folio = (n: number, x: number, c: string): TextEl =>
-  t(x, 52, 0, 24, `${String(n).padStart(2, "0")} / 16`, { c, folio: true });
+  t(x, 52, 0, 24, `${String(n).padStart(2, "0")} / 14`, { c, folio: true });
 
 /** Recortes del slide como imágenes. */
 const imgs = (key: string, from = 0, to?: number): ImgEl[] =>
@@ -224,7 +224,7 @@ const s07: SlideDef = {
   bg: "#fefefe",
   els: [
     r(1112, 0, 808, 1080, "#dddddd"),
-    ...eyebrow("07 — Redes Sociales / Verticales temáticas", DK),
+    ...eyebrow("06 — Redes Sociales / Verticales temáticas", DK),
     title(50, 102, 1206.7, "Grilla de Instagram", DK),
     ...CELL.flatMap(([x, y, c, n, label, ly]) => [
       r(x, y, 150, 187, c),
@@ -241,7 +241,7 @@ const s07: SlideDef = {
       t(legTexts[i][2], y + 10, 0, 20, legTexts[i][0], { c: DK, o: 0.55, ls: 0 }),
     ]),
     ...imgs("07-vista-general"),
-    folio(7, 1798, DK),
+    folio(6, 1798, DK),
   ],
 };
 
@@ -250,7 +250,7 @@ const SEQ = ["01  Apertura", "02  Isotipo S", "03  Isotipo S+D", "04  Keep smili
 const s08: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("08 — Redes Sociales / Lanzamiento", DK),
+    ...eyebrow("07 — Redes Sociales / Lanzamiento", DK),
     title(50, 102, 1206.7, "Grilla completa", DK),
     ...imgs("08-grilla-completa", 0, 10),
     r(50, 566, 226, 282.5, "#fefefe"),
@@ -271,7 +271,7 @@ const s08: SlideDef = {
       lh: 100,
       wrap: true,
     }),
-    folio(8, 1798, LT),
+    folio(7, 1798, LT),
   ],
 };
 
@@ -279,7 +279,7 @@ const s08: SlideDef = {
 const s09: SlideDef = {
   bg: LT,
   els: [
-    ...eyebrow("09 — Redes Sociales / Desglose marca", DK),
+    ...eyebrow("08 — Redes Sociales / Desglose marca", DK),
     title(50, 133, 1520, "Ficha de producto", "#121212"),
     ...imgs("09-producto", 0, 2),
     r(1293, 300, 577, 721.3, "#fefefe"),
@@ -287,7 +287,7 @@ const s09: SlideDef = {
     r(1293, 1004.7, 577, 16.6, "#b8d88c"),
     t(1327.2, 715.4, 384.1, 18.561, "Alpha-Bio · Soluciones regenerativas", { f: "M", c: OR, wrap: true }),
     t(1325.1, 896.2, 508.6, 55.563, "Injerto óseo xenobone™", { f: "M", lh: 84, wrap: true }),
-    folio(9, 1798, DK),
+    folio(8, 1798, DK),
   ],
 };
 
@@ -295,7 +295,7 @@ const s09: SlideDef = {
 const s10: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("10 — Redes Sociales / Codificación visual por marca", DK),
+    ...eyebrow("09 — Redes Sociales / Codificación visual por marca", DK),
     title(50, 133, 1820, "Sistema de color", DK),
     t(50, 271, 1628, 28, "Una misma plantilla con el color y el logotipo de cada marca: no se pierde unidad visual", {
       f: "M",
@@ -304,7 +304,7 @@ const s10: SlideDef = {
       wrap: true,
     }),
     ...imgs("10-variantes"),
-    folio(10, 1800, DK),
+    folio(9, 1800, DK),
   ],
 };
 
@@ -312,7 +312,7 @@ const s10: SlideDef = {
 const s11: SlideDef = {
   bg: LT,
   els: [
-    ...eyebrow("11 — Redes Sociales / Información especializada", DK),
+    ...eyebrow("10 — Redes Sociales / Información especializada", DK),
     title(50, 133, 1820, "Una mirada de cerca"),
     ...imgs("11-lineas"),
     t(1316, 937, 558, 28, "Publicaciones especializadas para odontólogos, con una mirada académica sobre los productos de las distintas marcas.", {
@@ -321,7 +321,7 @@ const s11: SlideDef = {
       lh: 120,
       wrap: true,
     }),
-    folio(11, 1804, DK),
+    folio(10, 1804, DK),
   ],
 };
 
@@ -329,10 +329,10 @@ const s11: SlideDef = {
 const s12: SlideDef = {
   bg: LT,
   els: [
-    ...eyebrow("12 — Redes Sociales / Institucional", DK),
+    ...eyebrow("11 — Redes Sociales / Institucional", DK),
     title(50, 133, 1381, "Un mismo tono"),
     ...imgs("12-institucional"),
-    folio(12, 1802, DK),
+    folio(11, 1802, DK),
   ],
 };
 
@@ -340,7 +340,7 @@ const s12: SlideDef = {
 const s13: SlideDef = {
   bg: LT,
   els: [
-    ...eyebrow("13 — Redes Sociales / Educación", DK),
+    ...eyebrow("12 — Redes Sociales / Educación", DK),
     t(43, 141, 1269, 168, "Cursos \ny eventos", { f: "M", lh: 76, wrap: true }),
     ...imgs("13-educacion"),
     t(50, 983, 593.3, 28, "Ficha de curso con fecha, lugar, disertante y formato, y un llamado a ampliar en el sitio web.", {
@@ -348,7 +348,7 @@ const s13: SlideDef = {
       lh: 100,
       wrap: true,
     }),
-    folio(13, 1801, DK),
+    folio(12, 1801, DK),
   ],
 };
 
@@ -365,7 +365,7 @@ const C14: [string, string, string][] = [
 const s14: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("14 — Instagram / Carrusel", DK),
+    ...eyebrow("13 — Instagram / Carrusel", DK),
     title(50, 133, 1670, "Una familia en contexto", DK),
     t(50, 271, 1100, 32, "Seis slides con grilla: de la portada xenobone™ al llamado al sitio.", { c: DK, lh: 100, wrap: true }),
     ...imgs("14-carrusel"),
@@ -374,7 +374,7 @@ const s14: SlideDef = {
       t(X14[i], 783, 286.7, 25.88, name, { c: DK, lh: 120, wrap: true }),
       t(X14[i], 822, 287, 22, desc, { c: DK, o: 0.7, lh: 120, wrap: true }),
     ]),
-    folio(14, 1801, DK),
+    folio(13, 1801, DK),
   ],
 };
 

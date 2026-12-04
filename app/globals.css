@@ -75,3 +75,16 @@ body {
   animation: chIn 0.75s cubic-bezier(0.25, 0.1, 0.25, 1) both;
   animation-delay: var(--d, 0s);
 }
+
+/* Texto chico: solo opacidad (el desenfoque por carácter es costoso de pintar) */
+@keyframes chOp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ch-o {
+  animation-name: chOp;
+}

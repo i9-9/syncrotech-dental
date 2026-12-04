@@ -82,13 +82,13 @@ type Split = "char" | "word" | null;
 
 /** Parte el texto en unidades (caracteres o palabras) con un retraso escalonado.
  *  Son <span> en línea con `position: relative`: no rompen el kerning ni el layout. */
-function units(text: string, mode: Exclude<Split, null>, counter: { i: number }, step: number, d0: number) {
+function units(text: string, mode: Exclude<Split, null>, counter: { i: number }, step: number, d0: number, light: boolean) {
   const parts = mode === "char" ? Array.from(text) : text.split(/(\s+)/);
   return parts.map((u, k) => {
     if (u === "" || /^\s+$/.test(u)) return u;
     const d = d0 + counter.i++ * step;
     return (
-      <span key={k} className="ch" style={{ ["--d" as string]: `${d.toFixed(3)}s` }}>
+      <span key={k} className={light ? "ch ch-o" : "ch"} style={{ ["--d" as string]: `${d.toFixed(3)}s` }}>
         {u}
       </span>
     );
@@ -116,7 +116,7 @@ function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
       }}
     >
       {e.segs.map(([txt, col], i) => {
-        const inner = split ? units(txt, split, counter, step, d0) : txt;
+        const inner = split ? units(txt, split, counter, step, d0, e.s < 40) : txt;
         return col ? (
           <span key={i} style={{ color: rgba(col, e.o) }}>
             {inner}

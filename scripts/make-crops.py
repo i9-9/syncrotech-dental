@@ -30,3 +30,12 @@ with open("lib/crops.ts", "w") as f:
     f.write("// Generado por scripts/make-crops.py (no editar a mano)\n")
     f.write("export const crops: Record<string, [string, number, number, number, number][]> = ")
     f.write(json.dumps(out, indent=1) + ";\n")
+
+# El tile 3 de la grilla (08) tiene el folio del slide impreso encima en el PNG exportado.
+# Se reemplaza por el mismo post (MultiNeO, variante verde) tomado limpio del slide 10 y reducido.
+try:
+    src = Image.open(f"{SRC}/10-variantes.png").convert("RGB")
+    name, x0, y0, w, h = out["08-grilla-completa"][2]
+    src.resize((w, h), Image.LANCZOS, box=(1437.4, 488.8, 1437.4 + 432.6, 488.8 + 541.2)).save(f"public/slides/crops/{name}", optimize=True)
+except Exception as e:  # noqa
+    print("tile 3 sin reemplazar:", e)
