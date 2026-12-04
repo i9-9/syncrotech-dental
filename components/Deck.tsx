@@ -99,14 +99,22 @@ export default function Deck() {
     dx < 0 ? next() : prev();
   };
 
+  // Click: avanza (Shift + click retrocede). No actúa sobre botones ni la vista general.
+  const onClick = (e: React.MouseEvent) => {
+    if (state.current.overview || e.button !== 0) return;
+    if ((e.target as HTMLElement).closest("button, a")) return;
+    e.shiftKey ? prev() : next();
+  };
+
   const slide = slides[index];
   const stageBg = slide.bg;
 
   return (
     <motion.main
-      className="relative h-[100dvh] w-screen overflow-hidden"
+      className="relative h-[100dvh] w-screen cursor-pointer overflow-hidden"
       animate={{ backgroundColor: stageBg }}
       transition={{ duration: 0.7, ease: EASE }}
+      onClick={onClick}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
