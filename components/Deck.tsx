@@ -99,11 +99,17 @@ export default function Deck() {
     dx < 0 ? next() : prev();
   };
 
-  // Click: avanza (Shift + click retrocede). No actúa sobre botones ni la vista general.
+  // Zonas de click implícitas: el 30 % izquierdo retrocede, el resto avanza.
+  const zoneOf = (x: number) => (x < window.innerWidth * 0.3 ? "prev" : "next");
+  const [zone, setZone] = useState<"prev" | "next">("next");
+  const onMove = (e: React.MouseEvent) => {
+    const z = zoneOf(e.clientX);
+    if (z !== zone) setZone(z);
+  };
   const onClick = (e: React.MouseEvent) => {
     if (state.current.overview || e.button !== 0) return;
     if ((e.target as HTMLElement).closest("button, a")) return;
-    e.shiftKey ? prev() : next();
+    zoneOf(e.clientX) === "prev" ? prev() : next();
   };
 
   const slide = slides[index];
@@ -111,10 +117,12 @@ export default function Deck() {
 
   return (
     <motion.main
-      className="relative h-[100dvh] w-screen cursor-pointer overflow-hidden"
+      className="relative h-[100dvh] w-screen overflow-hidden"
       animate={{ backgroundColor: stageBg }}
       transition={{ duration: 0.32, ease: "easeOut" }}
       onClick={onClick}
+      onMouseMove={onMove}
+      style={{ cursor: zone === "prev" ? "w-resize" : "e-resize" }}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -138,14 +146,8 @@ export default function Deck() {
           {pad(slide.num)} / {pad(FOLIO_TOTAL)}
         </span>
         <div className="pointer-events-auto flex items-center gap-5 opacity-70">
-          <button type="button" onClick={prev} aria-label="Anterior" className="transition-opacity hover:opacity-100">
-            ←
-          </button>
-          <button type="button" onClick={() => setOverview(true)} className="transition-opacity hover:opacity-100">
+          <button type="button" onClick={() => setOverview(true)} className="cursor-pointer transition-opacity hover:opacity-100">
             Ver todo
-          </button>
-          <button type="button" onClick={next} aria-label="Siguiente" className="transition-opacity hover:opacity-100">
-            →
           </button>
         </div>
       </div>
