@@ -221,24 +221,24 @@ const legTexts: [string, string, number, number][] = [
   ["2 posts", "", 1009, 0],
 ];
 const s07: SlideDef = {
-  bg: DK,
+  bg: "#f7f7f7",
   els: [
     r(1112, 0, 808, 1080, "#dddddd"),
-    ...eyebrow("07 — Redes Sociales / Verticales temáticas", LT),
-    title(50, 102, 1206.7, "Grilla de Instagram", LT),
+    ...eyebrow("07 — Redes Sociales / Verticales temáticas", DK),
+    title(50, 102, 1206.7, "Grilla de Instagram", DK),
     ...CELL.flatMap(([x, y, c, n, label, ly]) => [
       r(x, y, 150, 187, c),
       t(x + 14, y + 12, 0, 44, n, { f: "M", ls: 0 }),
       t(x + 14, ly, 122, 16, label, { ls: 0, wrap: true, lh: 100 }),
     ]),
     // leyenda
-    r(572, 621, 500, 1, "#ffffff", 0.25),
-    ...[702, 783, 864, 945, 1026].map((y) => r(572, y, 500, 1, "#ffffff", 0.25)),
+    r(572, 621, 500, 1, DK, 0.25),
+    ...[702, 783, 864, 945, 1026].map((y) => r(572, y, 500, 1, DK, 0.25)),
     ...LEG.flatMap(([y, c, n, name], i) => [
       r(572, y, 40, 40, c),
       t(i === 3 ? 581.5 : i === 0 ? 583 : 582, y + 11, 0, 18, n, { f: "M", ls: 0 }),
-      t(630, y + 6, [361, 360, 371, 371, 361][i], 28, name, { c: LT, ls: 0, lh: 100, wrap: true }),
-      t(legTexts[i][2], y + 10, 0, 20, legTexts[i][0], { c: LT, o: 0.55, ls: 0 }),
+      t(630, y + 6, [361, 360, 371, 371, 361][i], 28, name, { c: DK, ls: 0, lh: 100, wrap: true }),
+      t(legTexts[i][2], y + 10, 0, 20, legTexts[i][0], { c: DK, o: 0.55, ls: 0 }),
     ]),
     ...imgs("07-vista-general"),
     folio(7, 1798, DK),
@@ -248,10 +248,10 @@ const s07: SlideDef = {
 // ───────────────────────── 08 · Grilla completa ─────────────────────────
 const SEQ = ["01  Apertura", "02  Isotipo S", "03  Isotipo S+D", "04  Keep smiling", "05  Cierre"];
 const s08: SlideDef = {
-  bg: DK,
+  bg: "#f7f7f7",
   els: [
-    ...eyebrow("08 — Redes Sociales / Lanzamiento", LT),
-    title(50, 102, 1206.7, "Grilla completa", LT),
+    ...eyebrow("08 — Redes Sociales / Lanzamiento", DK),
+    title(50, 102, 1206.7, "Grilla completa", DK),
     ...imgs("08-grilla-completa", 0, 10),
     r(50, 566, 226, 282.5, "#fefefe"),
     r(290, 566, 226, 282.5, "#fefefe"),
@@ -261,11 +261,11 @@ const s08: SlideDef = {
     { k: "v", src: "/svg/isotipo-s.svg", x: 332.94, y: 664.06, w: 140.12, h: 86.39 },
     { k: "v", src: "/svg/isotipo-sd.svg", x: 572.94, y: 664.06, w: 140.12, h: 86.39 },
     t(781.09, 688.45, 0, 37.608, "Keep smiling", { f: "M", c: OR }),
-    ...SEQ.map((s, i) => t(50 + i * 240, 861, 0, 20, s, { c: LT, o: 0.75, ls: 0 })),
-    t(50, 917, 0, 34, "Post de lanzamiento en video", { f: "M", c: LT, ls: 0 }),
+    ...SEQ.map((s, i) => t(50 + i * 240, 861, 0, 20, s, { c: DK, o: 0.75, ls: 0 })),
+    t(50, 917, 0, 34, "Post de lanzamiento en video", { f: "M", c: DK, ls: 0 }),
     r(50, 987, 18, 18, OR),
     t(84, 987, 1000, 24, "Este video puede cambiarse por la producción AI, dependiendo de la fecha de lanzamiento y del resultado.", {
-      c: LT,
+      c: DK,
       o: 0.75,
       ls: 0,
       lh: 100,
@@ -293,18 +293,18 @@ const s09: SlideDef = {
 
 // ───────────────────────── 10 · Variantes ─────────────────────────
 const s10: SlideDef = {
-  bg: DK,
+  bg: "#f7f7f7",
   els: [
-    ...eyebrow("10 — Redes Sociales / Codificación visual por marca", LT),
-    title(50, 133, 1820, "Sistema de color", LT),
+    ...eyebrow("10 — Redes Sociales / Codificación visual por marca", DK),
+    title(50, 133, 1820, "Sistema de color", DK),
     t(50, 271, 1628, 28, "Una misma plantilla con el color y el logotipo de cada marca: no se pierde unidad visual", {
       f: "M",
-      c: "#bfbfbf",
+      c: DK,
       lh: 120,
       wrap: true,
     }),
     ...imgs("10-variantes"),
-    folio(10, 1800, LT),
+    folio(10, 1800, DK),
   ],
 };
 
@@ -363,18 +363,18 @@ const C14: [string, string, string][] = [
   ["Cierre y llamado al sitio", "«Hueso y tejido, regenerados con previsibilidad» y llamado a conocer la línea en syncrotechdental.com.ar.", ""],
 ];
 const s14: SlideDef = {
-  bg: DK,
+  bg: "#f7f7f7",
   els: [
-    ...eyebrow("14 — Instagram / Carrusel", LT),
-    title(50, 133, 1670, "Una familia en contexto", LT),
-    t(50, 271, 1100, 32, "Seis slides con grilla: de la portada xenobone™ al llamado al sitio.", { c: LT, lh: 100, wrap: true }),
+    ...eyebrow("14 — Instagram / Carrusel", DK),
+    title(50, 133, 1670, "Una familia en contexto", DK),
+    t(50, 271, 1100, 32, "Seis slides con grilla: de la portada xenobone™ al llamado al sitio.", { c: DK, lh: 100, wrap: true }),
     ...imgs("14-carrusel"),
     ...C14.flatMap(([name, desc], i) => [
-      t(X14[i], 737, 286.7, 31.852, `0${i + 1}`, { f: "M", c: LT, lh: 120, wrap: true }),
-      t(X14[i], 783, 286.7, 25.88, name, { c: LT, lh: 120, wrap: true }),
-      t(X14[i], 822, 287, 22, desc, { c: "#c9c9c9", o: 0.7, lh: 120, wrap: true }),
+      t(X14[i], 737, 286.7, 31.852, `0${i + 1}`, { f: "M", c: DK, lh: 120, wrap: true }),
+      t(X14[i], 783, 286.7, 25.88, name, { c: DK, lh: 120, wrap: true }),
+      t(X14[i], 822, 287, 22, desc, { c: DK, o: 0.7, lh: 120, wrap: true }),
     ]),
-    folio(14, 1801, LT),
+    folio(14, 1801, DK),
   ],
 };
 
