@@ -7,54 +7,41 @@ import { motion } from "framer-motion";
 /**
  * Post de lanzamiento en video (versión web).
  * Es la animación institucional 1080 × 1350 de los frames "KEEP SMILING" del Figma:
- * apertura en blanco → SYNCROTECH y DENTAL como marquesina (entran de derecha a izquierda)
- * → isotipo S → isotipo S+D → "Keep smiling" → logotipo + bajada.
- * 12 s en loop; el cierre vuelve al blanco del inicio, así que el loop no se nota.
+ * apertura en blanco → isotipo S → isotipo S+D → "Keep smiling" → logotipo + bajada.
+ * 10 s en loop; el cierre vuelve al blanco del inicio, así que el loop no se nota.
  * Se dibuja con el mismo lienzo del Figma (1080 × 1350) y se escala al contenedor.
  */
 
 const W = 1080;
 const H = 1350;
-const DURATION = 12;
+const DURATION = 10;
 const OR = "#ff7a43";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-const prog = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
-/** Ease-out exponencial: entra rápido y se asienta. */
-const expo = (p: number) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
-/** Ease-in-out cúbico: para los empujes de la marquesina. */
-const eio = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-/** Rampa suave 0→1 entre a y b. */
-const ramp = (t: number, a: number, b: number) => 1 - Math.pow(1 - prog(t, a, b), 3);
-
-const layer = (extra: React.CSSProperties): React.CSSProperties => ({ position: "absolute", inset: 0, width: W, height: H, ...extra });
+/** Rampa 0→1 entre a y b, con ease-out cúbico. */
+const ramp = (t: number, a: number, b: number) => {
+  const p = clamp01((t - a) / (b - a));
+  return 1 - Math.pow(1 - p, 3);
+};
 
 function Scene({ t }: { t: number }) {
-  // Marquesina: SYNCROTECH entra de derecha a izquierda, la empuja DENTAL y esta sale igual.
-  const syX = t < 2.2 ? (1 - expo(prog(t, 0.4, 1.5))) * W : -eio(prog(t, 2.2, 3.3)) * W;
-  const deX = t < 4.0 ? (1 - eio(prog(t, 2.2, 3.3))) * W : -eio(prog(t, 4.0, 4.9)) * W;
+  const out1 = 1 - ramp(t, 4.4, 4.9); // salen los isotipos
+  const reveal = ramp(t, 1.0, 2.2);
+  const sd = ramp(t, 3.0, 3.5);
+  const keepOut = 1 - ramp(t, 7.0, 7.4);
+  const logo = ramp(t, 7.6, 8.2) * (1 - ramp(t, 9.5, 10));
+  const words = ["Keep", "smiling"];
 
-  const reveal = expo(prog(t, 4.8, 5.8));
-  const sd = ramp(t, 6.2, 6.7);
-  const isoOut = 1 - ramp(t, 7.6, 8.0);
-  const keepOut = 1 - ramp(t, 9.8, 10.2);
-  const logo = ramp(t, 10.3, 10.9) * (1 - ramp(t, 11.5, 12));
-  
   return (
     <div style={{ position: "absolute", inset: 0, background: "#fefefe", overflow: "hidden" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/svg/syncrotech.svg" alt="" draggable={false} style={layer({ transform: `translateX(${syX}px)` })} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/svg/dental.svg" alt="" draggable={false} style={layer({ transform: `translateX(${deX}px)` })} />
-
       {/* Isotipo S → S+D: mismo recuadro (669.6 × 412.9) centrado en el lienzo */}
-      <div style={{ position: "absolute", left: 205.2, top: 468.6, width: 669.6, height: 412.9, opacity: isoOut }}>
+      <div style={{ position: "absolute", left: 205.2, top: 468.6, width: 669.6, height: 412.9, opacity: out1 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/svg/isotipo-s.svg"
           alt=""
           draggable={false}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 1 - sd, clipPath: reveal >= 1 ? "none" : `inset(-3px ${(1 - reveal) * 100}% -3px -3px)` }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 1 - sd, clipPath: `inset(0% ${(1 - reveal) * 100}% 0% 0%)` }}
         />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/svg/isotipo-sd.svg" alt="" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sd }} />
@@ -68,7 +55,7 @@ function Scene({ t }: { t: number }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: 0,
+          gap: 46,
           opacity: keepOut,
           fontFamily: '"Lunchtype22", "Helvetica Neue", Arial, sans-serif',
           fontWeight: 500,
@@ -78,24 +65,19 @@ function Scene({ t }: { t: number }) {
           whiteSpace: "pre",
         }}
       >
-        {(() => {
-          // Letra por letra, con foco suave y sin desplazamiento (igual que el texto del deck).
-          const chars = Array.from("Keep smiling");
-          return chars.map((c, i) => {
-            if (c === " ") return <span key={i} style={{ width: 46 }} />;
-            const e = ramp(t, 8.0 + i * 0.06, 8.7 + i * 0.06);
-            return (
-              <span key={i} style={{ opacity: e, filter: e >= 1 ? "none" : `blur(${(1 - e) * 8}px)`, display: "inline-block" }}>
-                {c}
-              </span>
-            );
-          });
-        })()}
+        {words.map((w, i) => {
+          const e = ramp(t, 5.0 + i * 0.35, 5.8 + i * 0.35);
+          return (
+            <span key={w} style={{ opacity: e, filter: `blur(${(1 - e) * 10}px)`, transform: `translateY(${(1 - e) * 18}px)`, display: "inline-block" }}>
+              {w}
+            </span>
+          );
+        })}
       </div>
 
       {/* Logotipo + bajada */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/svg/cierre-logotipo.svg" alt="" draggable={false} style={layer({ opacity: logo })} />
+      <img src="/svg/cierre-logotipo.svg" alt="" draggable={false} style={{ position: "absolute", inset: 0, width: W, height: H, opacity: logo }} />
     </div>
   );
 }
