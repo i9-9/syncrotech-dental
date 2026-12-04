@@ -23,7 +23,8 @@ const FONT = {
 /** Retraso de entrada según la posición: se lee de arriba hacia abajo. */
 const delayOf = (e: El) => {
   if ((e.k === "t" || e.k === "i") && e.folio) return 1.1;
-  return 0.1 + (e.y / 1080) * 0.55 + (e.x / 1920) * 0.14;
+  if (e.k === "i" || e.k === "v") return 0.55 + (e.y / 1080) * 0.25 + (e.x / 1920) * 0.55;
+  return 0.12 + (e.y / 1080) * 0.7 + (e.x / 1920) * 0.12;
 };
 
 type Kind = "title" | "text" | "line" | "dot" | "panel" | "img" | "vec";
@@ -74,8 +75,28 @@ const variants: Record<Kind, Variants> = {
   },
 };
 
-function TextBlock({ e }: { e: TextEl }) {
+type Split = "char" | "word" | null;
+
+/** Parte el texto en unidades (caracteres o palabras) con un retraso escalonado.
+ *  Son <span> en línea con `position: relative`: no rompen el kerning ni el layout. */
+function units(text: string, mode: Exclude<Split, null>, counter: { i: number }, step: number, d0: number) {
+  const parts = mode === "char" ? Array.from(text) : text.split(/(\s+)/);
+  return parts.map((u, k) => {
+    if (u === "" || /^\s+$/.test(u)) return u;
+    const d = d0 + counter.i++ * step;
+    return (
+      <span key={k} className="ch" style={{ ["--d" as string]: `${d.toFixed(3)}s` }}>
+        {u}
+      </span>
+    );
+  });
+}
+
+function TextBlock({ e, split, d0 }: { e: TextEl; split: Split; d0: number }) {
   const f = FONT[e.f];
+  const total = e.segs.reduce((n, [t]) => n + (split === "char" ? t.replace(/\s/g, "").length : t.split(/\s+/).filter(Boolean).length), 0);
+  const step = split ? Math.min(split === "char" ? (e.s >= 100 ? 0.03 : 0.018) : 0.05, 0.85 / Math.max(total, 1)) : 0;
+  const counter = { i: 0 };
   return (
     <div
       style={{
@@ -91,15 +112,16 @@ function TextBlock({ e }: { e: TextEl }) {
         fontKerning: "normal",
       }}
     >
-      {e.segs.map(([txt, col], i) =>
-        col ? (
+      {e.segs.map(([txt, col], i) => {
+        const inner = split ? units(txt, split, counter, step, d0) : txt;
+        return col ? (
           <span key={i} style={{ color: rgba(col, e.o) }}>
-            {txt}
+            {inner}
           </span>
         ) : (
-          txt
-        ),
-      )}
+          <span key={i}>{inner}</span>
+        );
+      })}
     </div>
   );
 }
@@ -122,9 +144,18 @@ function Element({ e, still, i, slideKey }: { e: El; still: boolean; i: number; 
       // Figma no cuenta el espaciado final al centrar; el navegador sí.
       style.left = e.x + ((e.ls / 100) * e.s) / 2;
     }
+    // Títulos y frases grandes: carácter por carácter. Textos corridos: palabra por palabra.
+    const split: Split = still || e.folio ? null : e.s >= 40 && e.f !== "F" ? "char" : e.f === "F" ? "char" : e.s >= 22 && e.segs.join("").length > 28 ? "word" : null;
+    if (split) {
+      return (
+        <div data-i={i} style={style as never}>
+          <TextBlock e={e} split={split} d0={d} />
+        </div>
+      );
+    }
     return (
       <motion.div {...common} data-i={i} style={style as never}>
-        <TextBlock e={e} />
+        <TextBlock e={e} split={null} d0={0} />
       </motion.div>
     );
   }
