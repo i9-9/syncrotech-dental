@@ -1,0 +1,183 @@
+"use client";
+
+import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { slideDefs, type El, type TextEl } from "@/lib/deck";
+import dyTable from "@/lib/dy.json";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const rgba = (hex: string, o: number) => {
+  const h = hex.replace("#", "");
+  const n = parseInt(h, 16);
+  return o >= 1 ? hex : `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${o})`;
+};
+
+const FONT = {
+  // `shift`: Figma asienta el texto con las métricas "typo" de la fuente (asc .75 / desc .25)
+  // y el navegador con las "hhea"; este desplazamiento (en em) las iguala.
+  R: { family: '"Lunchtype22", "Helvetica Neue", Arial, sans-serif', weight: 400, lh: 1, shift: -0.0962 },
+  M: { family: '"Lunchtype22", "Helvetica Neue", Arial, sans-serif', weight: 500, lh: 1, shift: -0.1084 },
+  F: { family: '"Founders Grotesk", "Helvetica Neue", Arial, sans-serif', weight: 400, lh: 1.176, shift: 0 },
+} as const;
+
+/** Retraso de entrada según la posición: se lee de arriba hacia abajo. */
+const delayOf = (e: El) => {
+  if ((e.k === "t" || e.k === "i") && e.folio) return 1.1;
+  return 0.1 + (e.y / 1080) * 0.55 + (e.x / 1920) * 0.14;
+};
+
+type Kind = "title" | "text" | "line" | "dot" | "panel" | "img" | "vec";
+const kindOf = (e: El): Kind => {
+  if (e.k === "t") return e.s >= 100 ? "title" : "text";
+  if (e.k === "i") return "img";
+  if (e.k === "v") return "vec";
+  if (e.h <= 2 && e.w >= 100) return "line";
+  if (e.w * e.h > 150000) return "panel";
+  return "dot";
+};
+
+const variants: Record<Kind, Variants> = {
+  // Título: se descubre de abajo hacia arriba, como una máscara.
+  title: {
+    hidden: { opacity: 0, y: 36, clipPath: "inset(100% -2% 0% -2%)" },
+    show: (d: number) => ({
+      opacity: 1,
+      y: 0,
+      clipPath: "inset(-12% -2% -22% -2%)",
+      transition: { duration: 1.05, ease: EASE, delay: d },
+    }),
+  },
+  text: {
+    hidden: { opacity: 0, y: 14 },
+    show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 0.85, ease: EASE, delay: d } }),
+  },
+  line: {
+    hidden: { scaleX: 0 },
+    show: (d: number) => ({ scaleX: 1, transition: { duration: 1.2, ease: EASE, delay: d } }),
+  },
+  dot: {
+    hidden: { opacity: 0, scale: 0.55 },
+    show: (d: number) => ({ opacity: 1, scale: 1, transition: { duration: 0.7, ease: EASE, delay: d } }),
+  },
+  panel: {
+    hidden: { opacity: 0, clipPath: "inset(0% 0% 0% 100%)" },
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, ease: EASE, delay: d * 0.6 } }),
+  },
+  // Vector: se descubre de izquierda a derecha
+  vec: {
+    hidden: { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" },
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.1, ease: EASE, delay: d } }),
+  },
+  img: {
+    hidden: { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
+    show: (d: number) => ({ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.05, ease: EASE, delay: d } }),
+  },
+};
+
+function TextBlock({ e }: { e: TextEl }) {
+  const f = FONT[e.f];
+  return (
+    <div
+      style={{
+        width: e.wrap ? e.w : undefined,
+        fontFamily: f.family,
+        fontWeight: f.weight,
+        fontSize: e.s,
+        lineHeight: e.lh ? e.lh / 100 : f.lh,
+        letterSpacing: `${e.ls / 100}em`,
+        textAlign: e.al === "C" ? "center" : "left",
+        whiteSpace: e.wrap ? "pre-wrap" : "pre",
+        color: rgba(e.c, e.o),
+        fontKerning: "normal",
+      }}
+    >
+      {e.segs.map(([txt, col], i) =>
+        col ? (
+          <span key={i} style={{ color: rgba(col, e.o) }}>
+            {txt}
+          </span>
+        ) : (
+          txt
+        ),
+      )}
+    </div>
+  );
+}
+
+function Element({ e, still, i, slideKey }: { e: El; still: boolean; i: number; slideKey: string }) {
+  const kind = kindOf(e);
+  const d = delayOf(e);
+  const common = {
+    variants: variants[kind],
+    custom: d,
+    initial: still ? "show" : "hidden",
+    animate: "show",
+  } as const;
+
+  if (e.k === "t") {
+    // El ancho de una línea centrada es el del bloque; si no, automático.
+    const style: React.CSSProperties & Record<string, unknown> = { position: "absolute", left: e.x, top: e.y + FONT[e.f].shift * e.s + ((dyTable as Record<string, Record<string, number>>)[slideKey]?.[i] ?? 0) };
+    if (e.al === "C") {
+      style.width = e.w;
+      // Figma no cuenta el espaciado final al centrar; el navegador sí.
+      style.left = e.x + ((e.ls / 100) * e.s) / 2;
+    }
+    return (
+      <motion.div {...common} data-i={i} style={style as never}>
+        <TextBlock e={e} />
+      </motion.div>
+    );
+  }
+  if (e.k === "r") {
+    return (
+      <motion.div
+        {...common}
+        style={{
+          position: "absolute",
+          left: e.x,
+          top: e.y,
+          width: e.w,
+          height: e.h,
+          background: rgba(e.c, e.o),
+          borderRadius: e.r || undefined,
+          transformOrigin: kind === "line" ? "0 50%" : "50% 50%",
+        }}
+      />
+    );
+  }
+  if (e.k === "v") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <motion.img {...common} src={e.src} alt="" draggable={false} style={{ position: "absolute", left: e.x, top: e.y, width: e.w, height: e.h }} />
+    );
+  }
+  return (
+    <motion.div {...common} style={{ position: "absolute", left: e.x, top: e.y, width: e.w, height: e.h, overflow: "hidden" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <motion.img
+        src={e.src}
+        alt=""
+        draggable={false}
+        width={e.w}
+        height={e.h}
+        initial={still ? false : { scale: 1.07 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.5, ease: EASE, delay: d }}
+        style={{ display: "block", width: "100%", height: "100%" }}
+      />
+    </motion.div>
+  );
+}
+
+export default function NativeSlide({ slideKey }: { slideKey: string }) {
+  const def = slideDefs[slideKey];
+  const reduce = useReducedMotion();
+  if (!def) return null;
+  return (
+    <div style={{ position: "absolute", inset: 0, background: def.bg, overflow: "hidden" }}>
+      {def.els.map((e, i) => (
+        <Element key={i} e={e} i={i} slideKey={slideKey} still={!!reduce} />
+      ))}
+    </div>
+  );
+}

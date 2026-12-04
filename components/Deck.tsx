@@ -119,7 +119,7 @@ export default function Deck() {
           aria-roledescription="diapositiva"
           aria-label={`${index + 1} de ${TOTAL}: ${slide.title}`}
         >
-          <Stage slide={slide} first={index === 0} />
+          <Stage slide={slide} />
         </motion.section>
       </AnimatePresence>
 

@@ -1,0 +1,30 @@
+"""Recorta las piezas raster (posts, fotos, mockups) de los PNG exportados.
+Uso: python3 scripts/make-crops.py   -> public/slides/crops/*.png + lib/crops.ts"""
+import json, math
+from PIL import Image
+Z = {
+ "07-vista-general": [(1296,77,440,926.7)],
+ "08-grilla-completa": [(1281.3,51.4,193.5,241.2),(1478.9,51.4,193.5,241.2),(1676.5,51.4,193.5,241.2),
+   (1281.3,296.7,193.5,241.2),(1478.9,296.7,193.5,241.2),(1676.5,296.7,193.5,241.2),
+   (1281.3,542,193.5,241.2),(1478.9,542,193.5,241.2),(1676.5,542,193.5,241.2),(1281.3,787.4,193.5,241.2),
+   (1010,566,226,282.5)],
+ "09-producto": [(50,300,583.5,730),(672,300,582.4,728),(1293,300,577,395.4)],
+ "10-variantes": [(50,488.8,432.9,541.2),(512.5,488.8,432.9,541.2),(975,489,432.9,541.2),(1437.4,488.8,432.6,541.2)],
+ "11-lineas": [(50,327.5,563.1,702.1),(683,327.5,563.1,702.1)],
+ "12-institucional": [(50,290.3,1820,739.7)],
+ "13-educacion": [(1149.9,133,719.5,897)],
+ "14-carrusel": [(50,370,287,359),(356.6,370,287,359),(663.2,370,287,359),(969.8,370,287,359),(1276.4,370,287,359),(1583,370,287,359)],
+}
+out = {}
+for key, zs in Z.items():
+    im = Image.open(f"public/slides/{key}.png").convert("RGB")
+    out[key] = []
+    for i, (x, y, w, h) in enumerate(zs):
+        x0, y0, x1, y1 = round(x), round(y), round(x + w), round(y + h)
+        name = f"{key}__{i+1}.png"
+        im.crop((x0, y0, x1, y1)).save(f"public/slides/crops/{name}", optimize=True)
+        out[key].append([name, x0, y0, x1 - x0, y1 - y0])
+with open("lib/crops.ts", "w") as f:
+    f.write("// Generado por scripts/make-crops.py (no editar a mano)\n")
+    f.write("export const crops: Record<string, [string, number, number, number, number][]> = ")
+    f.write(json.dumps(out, indent=1) + ";\n")
