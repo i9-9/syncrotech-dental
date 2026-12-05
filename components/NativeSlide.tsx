@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
+import PostViewer from "@/components/PostViewer";
+import { postGrids, POSTS } from "@/lib/posts";
 import LaunchVideo from "@/components/LaunchVideo";
 import { slideDefs, type El, type TextEl } from "@/lib/deck";
 import dyTable from "@/lib/dy.json";
@@ -229,13 +231,26 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
     });
   }, [def]);
   const [video, setVideo] = useState(false);
+  const [post, setPost] = useState<number | null>(null);
+  const grid = postGrids[slideKey];
   if (!def) return null;
   const hasVideo = slideKey === "08-grilla-completa";
   return (
     <div style={{ position: "absolute", inset: 0, background: def.bg, overflow: "hidden" }}>
       {def.els.map((e, i) => (
-        (e.k === "t" || e.k === "i") && e.folio ? null : <Element key={i} e={e} i={i} slideKey={slideKey} d={delays[i]} still={!!reduce} />
+        <Element key={i} e={e} i={i} slideKey={slideKey} d={delays[i]} still={!!reduce} />
       ))}
+      {grid &&
+        grid.cells.map((c, k) => (
+          <button
+            key={k}
+            type="button"
+            aria-label={`Ver a pantalla completa: ${POSTS[grid.order[k]].title}`}
+            onClick={() => setPost(k)}
+            className="post-hit"
+            style={{ position: "absolute", left: c.x, top: c.y, width: c.w, height: c.h, cursor: "zoom-in", background: "transparent", outlineOffset: -3 }}
+          />
+        ))}
       {hasVideo && (
         <>
           {/* La secuencia entera abre el video */}
@@ -278,6 +293,7 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
           </motion.button>
         </>
       )}
+      <AnimatePresence>{grid && post !== null && <PostViewer order={grid.order} start={post} onClose={() => setPost(null)} />}</AnimatePresence>
       <AnimatePresence>{video && <LaunchVideo onClose={() => setVideo(false)} />}</AnimatePresence>
     </div>
   );

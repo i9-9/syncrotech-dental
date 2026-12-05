@@ -286,7 +286,7 @@ const s08: SlideDef = {
       lh: 100,
       wrap: true,
     }),
-    folio(7, 1798, LT),
+    folio(7, 1157, DK),
   ].map((e: El): El => (e.x < 1270 && e.y >= 560 && e.y < 900 ? { ...e, y: e.y - FRAMES_UP } : e)),
   seq: (e) => {
     if (e.x >= 1270) return (clamp(Math.floor((e.y - 51) / 245), 0, 3) * 3 + clamp(Math.floor((e.x - 1281) / 197), 0, 2)) * 0.3;

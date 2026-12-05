@@ -88,3 +88,7 @@ body {
 .ch-o {
   animation-name: chOp;
 }
+
+/* Zonas clicables sobre los posts de la grilla */
+.post-hit { transition: box-shadow .2s ease; }
+.post-hit:hover { box-shadow: inset 0 0 0 3px #ff7a43; }
