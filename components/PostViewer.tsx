@@ -8,7 +8,7 @@ import { POSTS, VERTICALS } from "@/lib/posts";
 const hi = (id: string) => `/posts/hi/${id}.jpg`;
 const lo = (id: string) => `/posts/${id}.jpg`;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const HUD = 232; // alto reservado debajo del post: miniaturas + pie + atajos
+const HUD = 200; // alto reservado debajo del post: miniaturas + pie + atajos
 
 function PostImage({ id, iso, title, thumb }: { id: string; iso?: boolean; title: string; thumb?: boolean }) {
   const [fallback, setFallback] = useState(false);
@@ -67,7 +67,7 @@ function PhoneCard({ id, iso, title, avail }: { id: string; iso?: boolean; title
   );
 }
 
-const btn = "cursor-pointer opacity-80 transition-opacity hover:opacity-100";
+const btn = "h-7 cursor-pointer rounded-full bg-white/10 px-3 text-[13px] opacity-90 transition-colors hover:bg-white/20";
 
 /** Visor de posts a pantalla completa, en proporción 4:5 (1080 × 1350). */
 export default function PostViewer({
@@ -183,10 +183,10 @@ export default function PostViewer({
   const post = POSTS[order[i]];
   const vert = VERTICALS[post.v];
   // Con flechas laterales, el post cede 2 × 96px de ancho para que nada lo tape.
-  const gutter = side ? 192 : 32;
+  const gutter = side ? 160 : 32;
   const boxSize = { height: `min(${avail}px, calc((100vw - ${gutter}px) * 5 / 4))`, aspectRatio: "4 / 5" };
   const arrow =
-    "absolute top-1/2 z-10 flex h-14 w-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25";
+    "absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25";
   const footW = `min(max(${phone ? 390 : avail * 0.8}px, 640px), calc(100vw - 32px))`;
 
   return createPortal(
@@ -252,10 +252,10 @@ export default function PostViewer({
             </AnimatePresence>
           </div>
         )}
-        <button type="button" aria-label="Post anterior" className={`${arrow} -left-[80px] ${side ? "" : "hidden"}`} onClick={() => go(-1)}>
+        <button type="button" aria-label="Post anterior" className={`${arrow} -left-[64px] ${side ? "" : "hidden"}`} onClick={() => go(-1)}>
           <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 1L2 8l6 7" /></svg>
         </button>
-        <button type="button" aria-label="Post siguiente" className={`${arrow} -right-[80px] ${side ? "" : "hidden"}`} onClick={() => go(1)}>
+        <button type="button" aria-label="Post siguiente" className={`${arrow} -right-[64px] ${side ? "" : "hidden"}`} onClick={() => go(1)}>
           <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 1l6 7-6 7" /></svg>
         </button>
       </div>
@@ -263,10 +263,10 @@ export default function PostViewer({
       {/* Pantallas angostas: las flechas van debajo, nunca sobre el post */}
       {!side && (
         <div className="flex items-center gap-6">
-          <button type="button" aria-label="Post anterior" onClick={() => go(-1)} className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white">
+          <button type="button" aria-label="Post anterior" onClick={() => go(-1)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white">
             <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 1L2 8l6 7" /></svg>
           </button>
-          <button type="button" aria-label="Post siguiente" onClick={() => go(1)} className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white">
+          <button type="button" aria-label="Post siguiente" onClick={() => go(1)} className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white">
             <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 1l6 7-6 7" /></svg>
           </button>
         </div>
@@ -299,28 +299,28 @@ export default function PostViewer({
       </motion.div>
 
       {/* Pie: contador, vertical, título y modos */}
-      <div className="flex items-center gap-4 text-[15px] text-white" style={{ width: footW }}>
+      <div className="flex items-center gap-4 text-[13px] text-white" style={{ width: footW }}>
         <span className="tabular-nums opacity-70">
           {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </span>
         <span className="flex min-w-0 flex-1 items-center gap-2.5">
           <span
-            className="flex h-[22px] shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[13px] text-[#474747]"
+            className="flex h-[20px] shrink-0 items-center gap-1.5 rounded-full px-2 text-[12px] text-[#474747]"
             style={{ background: vert.color }}
             title={`Vertical ${vert.n} · ${vert.name}`}
           >
             {vert.n}
             <span className="max-[700px]:hidden">{vert.name}</span>
           </span>
-          <span className="truncate opacity-90" style={{ fontSize: 17 }}>
+          <span className="truncate opacity-90" style={{ fontSize: 14 }}>
             {post.title}
           </span>
         </span>
-        <button type="button" onClick={() => { setPhone((v) => !v); setZoom(false); }} aria-pressed={phone} className={`${btn} ${phone ? "!opacity-100 underline underline-offset-4" : ""}`}>
+        <button type="button" onClick={() => { setPhone((v) => !v); setZoom(false); }} aria-pressed={phone} className={`${btn} ${phone ? "!bg-white !text-[#474747]" : ""}`}>
           Teléfono
         </button>
         {!phone && (
-          <button type="button" onClick={() => setZoom((v) => !v)} aria-pressed={zoom} className={`${btn} ${zoom ? "!opacity-100 underline underline-offset-4" : ""}`}>
+          <button type="button" onClick={() => setZoom((v) => !v)} aria-pressed={zoom} className={`${btn} ${zoom ? "!bg-white !text-[#474747]" : ""}`}>
             Zoom
           </button>
         )}
@@ -328,7 +328,7 @@ export default function PostViewer({
           Cerrar
         </button>
       </div>
-      <p className="text-[13px] text-white/45 max-[700px]:hidden">← → navegar · P teléfono · Z zoom · Esc cerrar</p>
+      <p className="text-[12px] text-white/45 max-[700px]:hidden">← → navegar · P teléfono · Z zoom · Esc cerrar</p>
     </motion.div>,
     document.body,
   );

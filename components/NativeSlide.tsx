@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import PostViewer from "@/components/PostViewer";
 import { postGrids, POSTS } from "@/lib/posts";
@@ -14,12 +14,6 @@ const rgba = (hex: string, o: number) => {
   const h = hex.replace("#", "");
   const n = parseInt(h, 16);
   return o >= 1 ? hex : `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${o})`;
-};
-
-// Chips "Ver posts": en el hueco de cada grilla
-const CHIPS: Record<string, { x: number; y: number; sm?: boolean }> = {
-  "08-grilla-completa": { x: 1478.9, y: 976 },
-  "07-vista-general": { x: 1124, y: 437, sm: true },
 };
 
 const FONT = {
@@ -239,6 +233,17 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
   const [video, setVideo] = useState<{ x: number; y: number } | null>(null);
   const [post, setPost] = useState<{ k: number; rect: { x: number; y: number; w: number; h: number } | null } | null>(null);
   const grid = postGrids[slideKey];
+  // El CTA "Ver posts" vive en la barra del deck (botón o tecla V).
+  useEffect(() => {
+    if (!grid) return;
+    const open = () => {
+      const el = document.querySelector<HTMLElement>(`[data-slide="${slideKey}"] .post-hit`);
+      const r = el?.getBoundingClientRect();
+      setPost({ k: 0, rect: r ? { x: r.left, y: r.top, w: r.width, h: r.height } : null });
+    };
+    window.addEventListener("deck:open-posts", open);
+    return () => window.removeEventListener("deck:open-posts", open);
+  }, [grid, slideKey]);
   if (!def) return null;
   const hasVideo = slideKey === "08-grilla-completa";
   const rectOf = (el: HTMLElement) => {
@@ -249,7 +254,6 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   };
-  const chipPos = CHIPS[slideKey];
   const fadeIn = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 10 },
     animate: { opacity: 1, y: 0 },
@@ -271,22 +275,6 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
             style={{ position: "absolute", left: c.x, top: c.y, width: c.w, height: c.h, cursor: "zoom-in", background: "transparent", outlineOffset: -3 }}
           />
         ))}
-      {grid && chipPos && (
-        <motion.button
-          type="button"
-          className={chipPos.sm ? "chip chip-sm" : "chip"}
-          onClick={(e) => setPost({ k: 0, rect: rectOf(e.currentTarget) })}
-          {...fadeIn(3.4)}
-          style={{ position: "absolute", left: chipPos.x, top: chipPos.y }}
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
-            <rect x="1" y="1" width="5" height="5" /><rect x="7.5" y="1" width="5" height="5" /><rect x="14" y="1" width="5" height="5" />
-            <rect x="1" y="7.5" width="5" height="5" /><rect x="7.5" y="7.5" width="5" height="5" /><rect x="14" y="7.5" width="5" height="5" />
-            <rect x="1" y="14" width="5" height="5" /><rect x="7.5" y="14" width="5" height="5" /><rect x="14" y="14" width="5" height="5" />
-          </svg>
-          Ver posts
-        </motion.button>
-      )}
       {hasVideo && (
         <>
           {/* La secuencia entera abre el video */}

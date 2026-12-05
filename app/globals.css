@@ -95,14 +95,24 @@ body {
 
 /* Acciones: oscuras, con el naranja de marca solo al pasar el mouse o con foco */
 .chip {
-  display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px 0 18px;
-  background: #474747; color: #fff; border-radius: 8px; cursor: pointer;
-  font-family: "Founders Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 400; line-height: 1;
+  display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 16px;
+  background: #474747; color: #fff; border-radius: 999px; cursor: pointer;
+  font-family: "Founders Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 400; line-height: 1;
   transition: background-color .2s ease, transform .2s ease;
 }
 .chip:hover, .chip:focus-visible { background: #ff7a43; }
 .chip:active { transform: scale(.98); }
 .chip-sm { height: 44px; padding: 0 16px 0 14px; gap: 10px; font-size: 24px; }
 .chip-sm svg { width: 17px; height: 17px; }
+/* Botones de la barra: píldoras finas, estilo sistema */
+.hud-pill {
+  height: 28px; padding: 0 13px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: color-mix(in srgb, currentColor 9%, transparent); color: inherit;
+  transition: background-color .2s ease, color .2s ease, transform .15s ease;
+}
+.hud-pill:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+.hud-pill:active { transform: scale(.97); }
+.hud-pill-solid { background: #474747; color: #fff; }
+.hud-pill-solid:hover { background: #ff7a43; }
 /* El visor y el video tapan la barra del deck */
 body[data-video-open] .deck-hud { opacity: 0; transition: opacity .2s; }
