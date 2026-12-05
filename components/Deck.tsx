@@ -125,10 +125,11 @@ export default function Deck() {
 
   const slide = slides[index];
   const stageBg = slide.bg;
+  const dark = stageBg === "#101010";
 
   return (
     <motion.main
-      className="relative h-[100dvh] w-screen overflow-hidden [--hud-h:54px]"
+      className="relative h-[100dvh] w-screen overflow-hidden [--hud-h:68px]"
       animate={{ backgroundColor: stageBg }}
       transition={{ duration: 0.32, ease: "easeOut" }}
       onClick={onClick}
@@ -151,11 +152,18 @@ export default function Deck() {
         </motion.section>
       </AnimatePresence>
 
-      {/* HUD: franja propia debajo del slide, alineada a los márgenes del lienzo */}
-      <div className="deck-hud pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[15px] tracking-[0.01em] text-white mix-blend-difference">
-        <div className="grid w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[2.6%] max-[1000px]:grid-cols-[1fr_auto] max-[1000px]:px-4">
-          <span className="col-start-1 truncate opacity-60 max-[1000px]:hidden">← → navegar · G vista general · F pantalla completa</span>
-          <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(520px,46vw)] gap-2.5 max-[1000px]:col-start-1 max-[1000px]:w-full">
+      {/* HUD: barra propia debajo del slide, alineada a los márgenes del lienzo */}
+      <div
+        className="deck-hud pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[15px] tracking-[0.01em] transition-colors duration-300"
+        style={{ color: dark ? "#ffffff" : "#474747", boxShadow: `inset 0 1px 0 ${dark ? "rgba(255,255,255,.14)" : "rgba(71,71,71,.14)"}` }}
+      >
+        <div className="grid w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[2.6%] max-[1200px]:grid-cols-[1fr_auto] max-[1200px]:px-4">
+          <span className="col-start-1 flex items-center gap-x-3 whitespace-nowrap max-[1200px]:hidden" style={{ opacity: 0.8 }}>
+            <span className="flex items-center gap-1.5"><Key>←</Key><Key>→</Key><span className="ml-1">navegar</span></span>
+            <span className="flex items-center gap-1.5"><Key>G</Key><span className="ml-1">vista general</span></span>
+            <span className="flex items-center gap-1.5"><Key>F</Key><span className="ml-1">pantalla completa</span></span>
+          </span>
+          <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(440px,34vw)] gap-2 max-[1200px]:col-start-1 max-[1200px]:w-full">
             {SECTIONS.map((sec) => {
               const count = sec.to - sec.from + 1;
               const done = Math.max(0, Math.min(1, (index - sec.from + 1) / count));
@@ -167,20 +175,26 @@ export default function Deck() {
                   onClick={() => go(sec.from)}
                   aria-label={`Ir a ${sec.label}`}
                   aria-current={active}
-                  className="group flex min-w-0 cursor-pointer flex-col gap-1.5 text-left"
-                  style={{ flex: count, minWidth: 78 }}
+                  className="group flex min-w-0 cursor-pointer flex-col gap-2 py-1 text-left"
+                  style={{ flex: count, minWidth: 84 }}
                 >
-                  <span className="relative block h-[2px] w-full bg-white/25 transition-all group-hover:h-[3px]">
-                    <span className="absolute inset-y-0 left-0 bg-white transition-[width] duration-500" style={{ width: `${done * 100}%` }} />
+                  <span className="relative block h-1 w-full overflow-hidden rounded-full transition-transform group-hover:scale-y-150" style={{ background: "color-mix(in srgb, currentColor 20%, transparent)" }}>
+                    <span className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-500" style={{ width: `${done * 100}%`, background: "#ff7a43" }} />
                   </span>
-                  <span className="truncate transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.5 }}>
+                  <span className="truncate leading-none transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.72, fontWeight: 400 }}>
                     {sec.label}
                   </span>
                 </button>
               );
             })}
           </nav>
-          <button type="button" onClick={() => setOverview(true)} className="pointer-events-auto col-start-3 max-[1000px]:col-start-2 cursor-pointer whitespace-nowrap justify-self-end opacity-70 transition-opacity hover:opacity-100">
+          <button
+            type="button"
+            onClick={() => setOverview(true)}
+            className="pointer-events-auto col-start-3 flex h-9 cursor-pointer items-center gap-2 justify-self-end whitespace-nowrap rounded-full px-4 transition-colors hover:!bg-[#ff7a43] hover:!text-white max-[1200px]:col-start-2"
+            style={{ boxShadow: "inset 0 0 0 1px currentColor" }}
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden><rect x="0" y="0" width="6" height="6" rx="1" /><rect x="8" y="0" width="6" height="6" rx="1" /><rect x="0" y="8" width="6" height="6" rx="1" /><rect x="8" y="8" width="6" height="6" rx="1" /></svg>
             Ver todo
           </button>
         </div>
@@ -199,5 +213,13 @@ export default function Deck() {
         )}
       </AnimatePresence>
     </motion.main>
+  );
+}
+
+function Key({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="inline-flex h-6 min-w-6 items-center justify-center rounded-md px-1.5 text-[13px] leading-none" style={{ boxShadow: "inset 0 0 0 1px currentColor", fontFamily: "inherit" }}>
+      {children}
+    </kbd>
   );
 }
