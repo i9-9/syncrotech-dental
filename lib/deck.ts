@@ -263,7 +263,7 @@ const s07: SlideDef = {
 const SEQ = ["01  Apertura", "02  Isotipo S", "03  Isotipo S+D", "04  Keep smiling", "05  Cierre"];
 const FRAMES_UP = 113; // la secuencia de frames sube para quedar centrada entre el título y el bloque inferior
 const s08: SlideDef = {
-  bg: "#fefefe",
+  bg: "#e9e9e9",
   els: [
     ...eyebrow("07 — Redes Sociales / Lanzamiento", DK),
     title(50, 102, 1206.7, "Grilla completa", DK),
@@ -298,7 +298,7 @@ const s08: SlideDef = {
 
 // ───────────────────────── 09 · Producto ─────────────────────────
 const s09: SlideDef = {
-  bg: LT,
+  bg: "#e9e9e9",
   els: [
     ...eyebrow("08 — Redes Sociales / Desglose marca", DK),
     title(50, 133, 1520, "Ficha de producto", "#121212"),
@@ -351,7 +351,7 @@ const s11: SlideDef = {
 
 // ───────────────────────── 12 · Institucional ─────────────────────────
 const s12: SlideDef = {
-  bg: LT,
+  bg: "#e9e9e9",
   els: [
     ...eyebrow("11 — Redes Sociales / Institucional", DK),
     title(50, 133, 1381, "Un mismo tono"),
@@ -362,7 +362,7 @@ const s12: SlideDef = {
 
 // ───────────────────────── 13 · Educación ─────────────────────────
 const s13: SlideDef = {
-  bg: LT,
+  bg: "#e9e9e9",
   els: [
     ...eyebrow("12 — Redes Sociales / Educación", DK),
     t(43, 141, 1269, 168, "Cursos \ny eventos", { f: "M", lh: 76, wrap: true }),
