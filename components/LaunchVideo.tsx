@@ -83,7 +83,7 @@ function Scene({ t }: { t: number }) {
   );
 }
 
-export default function LaunchVideo({ onClose }: { onClose: () => void }) {
+export default function LaunchVideo({ onClose, origin }: { onClose: () => void; origin?: { x: number; y: number } | null }) {
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [scale, setScale] = useState(0);
@@ -93,6 +93,21 @@ export default function LaunchVideo({ onClose }: { onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
+
+  // El video se abre desde el botón que lo invocó.
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!mounted || !el || !origin || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    el.animate(
+      [
+        { transform: `translate(${origin.x - (r.left + r.width / 2)}px, ${origin.y - (r.top + r.height / 2)}px) scale(0.2)`, opacity: 0 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted]);
 
   // Mientras el modal está abierto, el deck no debe navegar (teclado, rueda, click).
   useEffect(() => {

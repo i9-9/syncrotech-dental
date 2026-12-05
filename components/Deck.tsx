@@ -8,6 +8,13 @@ import Overview from "@/components/Overview";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TOTAL = slides.length;
+// Secciones de la presentación (índices de diapositiva, ambos incluidos)
+const SECTIONS = [
+  { label: "Idea", from: 0, to: 3 },
+  { label: "Grilla", from: 4, to: 6 },
+  { label: "Piezas", from: 7, to: 12 },
+  { label: "Cierre", from: 13, to: 13 },
+];
 
 export default function Deck() {
   const [index, setIndex] = useState(0);
@@ -121,7 +128,7 @@ export default function Deck() {
 
   return (
     <motion.main
-      className="relative h-[100dvh] w-screen overflow-hidden [--hud-h:44px]"
+      className="relative h-[100dvh] w-screen overflow-hidden [--hud-h:54px]"
       animate={{ backgroundColor: stageBg }}
       transition={{ duration: 0.32, ease: "easeOut" }}
       onClick={onClick}
@@ -145,23 +152,39 @@ export default function Deck() {
       </AnimatePresence>
 
       {/* HUD: franja propia debajo del slide, alineada a los márgenes del lienzo */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[15px] tracking-[0.01em] text-white mix-blend-difference">
-        <div className="flex w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] items-center justify-between px-[2.6%]">
-          <span aria-hidden />
-          <button type="button" onClick={() => setOverview(true)} className="pointer-events-auto cursor-pointer opacity-70 transition-opacity hover:opacity-100">
+      <div className="deck-hud pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[15px] tracking-[0.01em] text-white mix-blend-difference">
+        <div className="grid w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[2.6%] max-[1000px]:grid-cols-[1fr_auto] max-[1000px]:px-4">
+          <span className="col-start-1 truncate opacity-60 max-[1000px]:hidden">← → navegar · G vista general · F pantalla completa</span>
+          <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(520px,46vw)] gap-2.5 max-[1000px]:col-start-1 max-[1000px]:w-full">
+            {SECTIONS.map((sec) => {
+              const count = sec.to - sec.from + 1;
+              const done = Math.max(0, Math.min(1, (index - sec.from + 1) / count));
+              const active = index >= sec.from && index <= sec.to;
+              return (
+                <button
+                  key={sec.label}
+                  type="button"
+                  onClick={() => go(sec.from)}
+                  aria-label={`Ir a ${sec.label}`}
+                  aria-current={active}
+                  className="group flex min-w-0 cursor-pointer flex-col gap-1.5 text-left"
+                  style={{ flex: count, minWidth: 78 }}
+                >
+                  <span className="relative block h-[2px] w-full bg-white/25 transition-all group-hover:h-[3px]">
+                    <span className="absolute inset-y-0 left-0 bg-white transition-[width] duration-500" style={{ width: `${done * 100}%` }} />
+                  </span>
+                  <span className="truncate transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.5 }}>
+                    {sec.label}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+          <button type="button" onClick={() => setOverview(true)} className="pointer-events-auto col-start-3 max-[1000px]:col-start-2 cursor-pointer whitespace-nowrap justify-self-end opacity-70 transition-opacity hover:opacity-100">
             Ver todo
           </button>
         </div>
       </div>
-
-      {/* Progreso: una línea de 1px */}
-      <motion.div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 z-30 h-px origin-left bg-white mix-blend-difference"
-        animate={{ scaleX: (index + 1) / TOTAL }}
-        transition={{ duration: 0.8, ease: EASE }}
-        style={{ opacity: 0.55 }}
-      />
 
       <AnimatePresence>
         {overview && (

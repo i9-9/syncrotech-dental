@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer
 import PostViewer from "@/components/PostViewer";
 import { postGrids, POSTS } from "@/lib/posts";
 import LaunchVideo from "@/components/LaunchVideo";
-import { slideDefs, type El, type TextEl } from "@/lib/deck";
+import { FRAMES_UP, slideDefs, type El, type TextEl } from "@/lib/deck";
 import dyTable from "@/lib/dy.json";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -14,6 +14,12 @@ const rgba = (hex: string, o: number) => {
   const h = hex.replace("#", "");
   const n = parseInt(h, 16);
   return o >= 1 ? hex : `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${o})`;
+};
+
+// Chips "Ver posts": en el hueco de cada grilla
+const CHIPS: Record<string, { x: number; y: number; sm?: boolean }> = {
+  "08-grilla-completa": { x: 1478.9, y: 976 },
+  "07-vista-general": { x: 1124, y: 437, sm: true },
 };
 
 const FONT = {
@@ -230,11 +236,25 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
       return (0.9 + sl * 0.4 + ((e.y - (minY.get(sl) ?? e.y)) / 1080) * 0.5) * PACE;
     });
   }, [def]);
-  const [video, setVideo] = useState(false);
-  const [post, setPost] = useState<number | null>(null);
+  const [video, setVideo] = useState<{ x: number; y: number } | null>(null);
+  const [post, setPost] = useState<{ k: number; rect: { x: number; y: number; w: number; h: number } | null } | null>(null);
   const grid = postGrids[slideKey];
   if (!def) return null;
   const hasVideo = slideKey === "08-grilla-completa";
+  const rectOf = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left, y: r.top, w: r.width, h: r.height };
+  };
+  const centerOf = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  };
+  const chipPos = CHIPS[slideKey];
+  const fadeIn = (delay: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 10 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, ease: EASE, delay: reduce ? 0 : delay },
+  });
   return (
     <div style={{ position: "absolute", inset: 0, background: def.bg, overflow: "hidden" }}>
       {def.els.map((e, i) => (
@@ -246,55 +266,54 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
             key={k}
             type="button"
             aria-label={`Ver a pantalla completa: ${POSTS[grid.order[k]].title}`}
-            onClick={() => setPost(k)}
+            onClick={(e) => setPost({ k, rect: rectOf(e.currentTarget) })}
             className="post-hit"
             style={{ position: "absolute", left: c.x, top: c.y, width: c.w, height: c.h, cursor: "zoom-in", background: "transparent", outlineOffset: -3 }}
           />
         ))}
+      {grid && chipPos && (
+        <motion.button
+          type="button"
+          className={chipPos.sm ? "chip chip-sm" : "chip"}
+          onClick={(e) => setPost({ k: 0, rect: rectOf(e.currentTarget) })}
+          {...fadeIn(3.4)}
+          style={{ position: "absolute", left: chipPos.x, top: chipPos.y }}
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+            <rect x="1" y="1" width="5" height="5" /><rect x="7.5" y="1" width="5" height="5" /><rect x="14" y="1" width="5" height="5" />
+            <rect x="1" y="7.5" width="5" height="5" /><rect x="7.5" y="7.5" width="5" height="5" /><rect x="14" y="7.5" width="5" height="5" />
+            <rect x="1" y="14" width="5" height="5" /><rect x="7.5" y="14" width="5" height="5" /><rect x="14" y="14" width="5" height="5" />
+          </svg>
+          Ver posts
+        </motion.button>
+      )}
       {hasVideo && (
         <>
           {/* La secuencia entera abre el video */}
           <button
             type="button"
             aria-label="Ver el post de lanzamiento en video"
-            onClick={() => setVideo(true)}
-            style={{ position: "absolute", left: 50, top: 566 - 113, width: 1186, height: 283, cursor: "pointer", background: "transparent" }}
+            onClick={(e) => setVideo(centerOf(e.currentTarget))}
+            style={{ position: "absolute", left: 50, top: 566 - FRAMES_UP, width: 1186, height: 283, cursor: "pointer", background: "transparent" }}
           />
           <motion.button
             type="button"
-            onClick={() => setVideo(true)}
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: reduce ? 0 : 3.2 }}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            style={{
-              position: "absolute",
-              left: 517,
-              top: 907,
-              height: 48,
-              padding: "0 24px 0 20px",
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              background: "#ff7a43",
-              color: "#fff",
-              borderRadius: 8,
-              fontFamily: FONT.F.family,
-              fontWeight: 400,
-              fontSize: 28,
-              cursor: "pointer",
-            }}
+            className="chip"
+            onClick={(e) => setVideo(centerOf(e.currentTarget))}
+            {...fadeIn(3.2)}
+            style={{ position: "absolute", left: 517, top: 868 + 20 - 26 }}
           >
-            <svg width="14" height="16" viewBox="0 0 16 18" fill="#fff" aria-hidden>
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden>
               <path d="M0 0L16 9L0 18Z" />
             </svg>
             Ver video
           </motion.button>
         </>
       )}
-      <AnimatePresence>{grid && post !== null && <PostViewer order={grid.order} start={post} onClose={() => setPost(null)} />}</AnimatePresence>
-      <AnimatePresence>{video && <LaunchVideo onClose={() => setVideo(false)} />}</AnimatePresence>
+      <AnimatePresence>
+        {grid && post !== null && <PostViewer order={grid.order} start={post.k} origin={post.rect} onClose={() => setPost(null)} />}
+      </AnimatePresence>
+      <AnimatePresence>{video && <LaunchVideo origin={video} onClose={() => setVideo(null)} />}</AnimatePresence>
     </div>
   );
 }
