@@ -255,23 +255,23 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
             whileTap={{ scale: 0.98 }}
             style={{
               position: "absolute",
-              left: 700,
-              top: 908,
-              height: 60,
-              padding: "0 30px 0 26px",
+              left: 517,
+              top: 907,
+              height: 48,
+              padding: "0 24px 0 20px",
               display: "flex",
               alignItems: "center",
-              gap: 14,
+              gap: 12,
               background: "#ff7a43",
               color: "#fff",
               borderRadius: 8,
               fontFamily: FONT.M.family,
               fontWeight: 500,
-              fontSize: 24,
+              fontSize: 22,
               cursor: "pointer",
             }}
           >
-            <svg width="16" height="18" viewBox="0 0 16 18" fill="#fff" aria-hidden>
+            <svg width="14" height="16" viewBox="0 0 16 18" fill="#fff" aria-hidden>
               <path d="M0 0L16 9L0 18Z" />
             </svg>
             Ver video
