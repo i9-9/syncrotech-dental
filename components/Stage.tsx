@@ -41,7 +41,7 @@ export default function Stage({ slide }: { slide: Slide; first?: boolean }) {
 
   return (
     <div className="flex h-full w-full items-center justify-center">
-      <div ref={box} className="relative aspect-video w-[min(100vw,calc(100dvh*16/9))] overflow-hidden" data-slide={slide.key}>
+      <div ref={box} className="relative aspect-video w-[min(100vw,calc((100dvh-44px)*16/9))] overflow-hidden" data-slide={slide.key}>
         {ready && scale > 0 && (
           <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
             <NativeSlide slideKey={slide.key} />

@@ -121,7 +121,7 @@ export default function Deck() {
 
   return (
     <motion.main
-      className="relative h-[100dvh] w-screen overflow-hidden"
+      className="relative h-[100dvh] w-screen overflow-hidden [--hud-h:44px]"
       animate={{ backgroundColor: stageBg }}
       transition={{ duration: 0.32, ease: "easeOut" }}
       onClick={onClick}
@@ -133,7 +133,7 @@ export default function Deck() {
       <AnimatePresence mode="wait">
         <motion.section
           key={`${index}`}
-          className="absolute inset-0"
+          className="absolute inset-x-0 top-0 bottom-[var(--hud-h)]"
           style={{ backgroundColor: stageBg }}
           initial={false}
           exit={{ opacity: 0, filter: "blur(4px)", transition: { duration: 0.32, ease: "easeIn" } }}
@@ -144,13 +144,13 @@ export default function Deck() {
         </motion.section>
       </AnimatePresence>
 
-      {/* HUD: mix-blend-difference para leerse sobre fondo oscuro y claro */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white mix-blend-difference sm:px-8">
-        <span className="tabular-nums opacity-70">
-          {pad(slide.num)} / {pad(FOLIO_TOTAL)}
-        </span>
-        <div className="pointer-events-auto flex items-center gap-5 opacity-70">
-          <button type="button" onClick={() => setOverview(true)} className="cursor-pointer transition-opacity hover:opacity-100">
+      {/* HUD: franja propia debajo del slide, alineada a los márgenes del lienzo */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center font-mono text-[10px] uppercase tracking-[0.2em] text-white mix-blend-difference">
+        <div className="flex w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] items-center justify-between px-[2.6%]">
+          <span className="tabular-nums opacity-70">
+            {pad(slide.num)} / {pad(FOLIO_TOTAL)}
+          </span>
+          <button type="button" onClick={() => setOverview(true)} className="pointer-events-auto cursor-pointer opacity-70 transition-opacity hover:opacity-100">
             Ver todo
           </button>
         </div>

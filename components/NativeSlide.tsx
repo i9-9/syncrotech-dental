@@ -234,7 +234,7 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
   return (
     <div style={{ position: "absolute", inset: 0, background: def.bg, overflow: "hidden" }}>
       {def.els.map((e, i) => (
-        <Element key={i} e={e} i={i} slideKey={slideKey} d={delays[i]} still={!!reduce} />
+        (e.k === "t" || e.k === "i") && e.folio ? null : <Element key={i} e={e} i={i} slideKey={slideKey} d={delays[i]} still={!!reduce} />
       ))}
       {hasVideo && (
         <>
