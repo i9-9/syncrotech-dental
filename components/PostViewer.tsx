@@ -88,6 +88,7 @@ export default function PostViewer({
   const [zoom, setZoom] = useState(false);
   const [zo, setZo] = useState({ x: 50, y: 50 });
   const [avail, setAvail] = useState(700);
+  const [side, setSide] = useState(true);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const touch = useRef<number | null>(null);
@@ -116,7 +117,11 @@ export default function PostViewer({
   }, []);
 
   useEffect(() => {
-    const fit = () => setAvail(window.innerHeight - HUD);
+    const fit = () => {
+      const sd = window.innerWidth >= 900;
+      setSide(sd);
+      setAvail(window.innerHeight - HUD - (sd ? 0 : 56));
+    };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
@@ -177,7 +182,9 @@ export default function PostViewer({
 
   const post = POSTS[order[i]];
   const vert = VERTICALS[post.v];
-  const boxSize = { height: `min(${avail}px, calc((100vw - 32px) * 5 / 4))`, aspectRatio: "4 / 5" };
+  // Con flechas laterales, el post cede 2 × 96px de ancho para que nada lo tape.
+  const gutter = side ? 192 : 32;
+  const boxSize = { height: `min(${avail}px, calc((100vw - ${gutter}px) * 5 / 4))`, aspectRatio: "4 / 5" };
   const arrow =
     "absolute top-1/2 z-10 flex h-14 w-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/25";
   const footW = `min(max(${phone ? 390 : avail * 0.8}px, 640px), calc(100vw - 32px))`;
@@ -245,13 +252,25 @@ export default function PostViewer({
             </AnimatePresence>
           </div>
         )}
-        <button type="button" aria-label="Post anterior" className={`${arrow} -left-[72px] max-[900px]:left-2`} onClick={() => go(-1)}>
+        <button type="button" aria-label="Post anterior" className={`${arrow} -left-[80px] ${side ? "" : "hidden"}`} onClick={() => go(-1)}>
           <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 1L2 8l6 7" /></svg>
         </button>
-        <button type="button" aria-label="Post siguiente" className={`${arrow} -right-[72px] max-[900px]:right-2`} onClick={() => go(1)}>
+        <button type="button" aria-label="Post siguiente" className={`${arrow} -right-[80px] ${side ? "" : "hidden"}`} onClick={() => go(1)}>
           <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 1l6 7-6 7" /></svg>
         </button>
       </div>
+
+      {/* Pantallas angostas: las flechas van debajo, nunca sobre el post */}
+      {!side && (
+        <div className="flex items-center gap-6">
+          <button type="button" aria-label="Post anterior" onClick={() => go(-1)} className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white">
+            <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 1L2 8l6 7" /></svg>
+          </button>
+          <button type="button" aria-label="Post siguiente" onClick={() => go(1)} className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white">
+            <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 1l6 7-6 7" /></svg>
+          </button>
+        </div>
+      )}
 
       {/* Miniaturas */}
       <motion.div
