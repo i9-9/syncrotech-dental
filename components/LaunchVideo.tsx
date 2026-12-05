@@ -154,7 +154,7 @@ export default function LaunchVideo({ onClose }: { onClose: () => void }) {
 
   if (!mounted) return null;
 
-  const mono = "font-mono text-[10px] uppercase tracking-[0.2em]";
+  const mono = "text-[15px] tracking-[0.01em]";
 
   return createPortal(
     <motion.div

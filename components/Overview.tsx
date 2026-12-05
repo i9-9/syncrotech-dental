@@ -28,7 +28,7 @@ export default function Overview({
       aria-label="Vista general"
     >
       <div className="mx-auto max-w-[1500px] px-6 pb-16 pt-20 sm:px-10">
-        <div className="mb-8 flex items-baseline justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-mist/60">
+        <div className="mb-8 flex items-baseline justify-between text-[15px] tracking-[0.01em] text-mist/60">
           <span>Vista general · {slides.length} diapositivas</span>
           <button type="button" onClick={onClose} className="transition-colors hover:text-mist">
             Cerrar · Esc
@@ -53,7 +53,7 @@ export default function Overview({
               >
                 <SlideImage slideKey={s.key} alt={s.title} className="h-full w-full" />
               </div>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-mist/50">
+              <p className="mt-2 text-[14px] tracking-[0.01em] text-mist/50">
                 {pad(s.num)}
               </p>
               <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-mist/80">{s.title}</p>

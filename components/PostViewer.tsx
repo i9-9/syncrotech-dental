@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { POSTS } from "@/lib/posts";
 
-const mono = "font-mono text-[10px] uppercase tracking-[0.2em]";
+const mono = "text-[15px] tracking-[0.01em]";
 const hi = (id: string) => `/posts/hi/${id}.jpg`;
 const lo = (id: string) => `/posts/${id}.jpg`;
 
@@ -144,7 +144,7 @@ export default function PostViewer({ order, start, onClose }: { order: string[];
         <span className="tabular-nums opacity-70">
           {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </span>
-        <span className="min-w-0 flex-1 truncate normal-case tracking-normal opacity-90" style={{ fontSize: 14, letterSpacing: 0 }}>
+        <span className="min-w-0 flex-1 truncate opacity-90" style={{ fontSize: 17, letterSpacing: 0 }}>
           {post.title}
         </span>
         <button ref={closeBtn} type="button" onClick={onClose} className="cursor-pointer opacity-80 transition-opacity hover:opacity-100">

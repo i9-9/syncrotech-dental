@@ -145,7 +145,7 @@ export default function Deck() {
       </AnimatePresence>
 
       {/* HUD: franja propia debajo del slide, alineada a los márgenes del lienzo */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center font-mono text-[10px] uppercase tracking-[0.2em] text-white mix-blend-difference">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[15px] tracking-[0.01em] text-white mix-blend-difference">
         <div className="flex w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] items-center justify-between px-[2.6%]">
           <span aria-hidden />
           <button type="button" onClick={() => setOverview(true)} className="pointer-events-auto cursor-pointer opacity-70 transition-opacity hover:opacity-100">

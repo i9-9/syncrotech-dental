@@ -15,6 +15,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          '"Founders Grotesk"',
           '"Helvetica Neue"',
           "Helvetica",
           "Arial",
@@ -22,7 +23,7 @@ const config: Config = {
           "system-ui",
           "sans-serif",
         ],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        mono: ['"Founders Grotesk"', '"Helvetica Neue"', "Arial", "sans-serif"],
       },
       transitionTimingFunction: {
         // Curva suave, sin rebote: la base de todas las animaciones del deck.

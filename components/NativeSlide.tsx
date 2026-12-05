@@ -280,9 +280,9 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
               background: "#ff7a43",
               color: "#fff",
               borderRadius: 8,
-              fontFamily: FONT.M.family,
-              fontWeight: 500,
-              fontSize: 22,
+              fontFamily: FONT.F.family,
+              fontWeight: 400,
+              fontSize: 28,
               cursor: "pointer",
             }}
           >
