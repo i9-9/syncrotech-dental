@@ -328,7 +328,7 @@ export default function PostViewer({
           <span className="tb">Cerrar</span>
         </button>
       </div>
-      <p className="text-[12px] text-white/45 max-[700px]:hidden">← → navegar · P teléfono · Z zoom · Esc cerrar</p>
+      <p className="text-[12px] text-white/45 max-[700px]:hidden">← → Navegar · P Teléfono · Z Zoom · Esc Cerrar</p>
     </motion.div>,
     document.body,
   );

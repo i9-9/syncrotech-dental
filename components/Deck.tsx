@@ -161,9 +161,9 @@ export default function Deck() {
       >
         <div className="grid w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[2.6%] max-[1200px]:grid-cols-[1fr_auto] max-[1200px]:px-4">
           <span className="col-start-1 flex items-center gap-x-3.5 whitespace-nowrap max-[1200px]:hidden" style={{ opacity: 0.72 }}>
-            <span className="flex items-center gap-1"><Key>←</Key><Key>→</Key><span className="tb ml-1">navegar</span></span>
-            <span className="flex items-center gap-1"><Key>G</Key><span className="tb ml-1">vista general</span></span>
-            {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="tb ml-1">ver posts</span></span>}
+            <span className="flex items-center gap-1"><Key>←</Key><Key>→</Key><span className="tb ml-1">Navegar</span></span>
+            <span className="flex items-center gap-1"><Key>G</Key><span className="tb ml-1">Vista general</span></span>
+            {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="tb ml-1">Ver posts</span></span>}
           </span>
           <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(380px,32vw)] gap-1.5 max-[1200px]:col-start-1 max-[1200px]:w-full">
             {SECTIONS.map((sec) => {
