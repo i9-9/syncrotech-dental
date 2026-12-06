@@ -161,9 +161,9 @@ export default function Deck() {
       >
         <div className="grid w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[2.6%] max-[1200px]:grid-cols-[1fr_auto] max-[1200px]:px-4">
           <span className="col-start-1 flex items-center gap-x-3.5 whitespace-nowrap max-[1200px]:hidden" style={{ opacity: 0.72 }}>
-            <span className="flex items-center gap-1"><Key>←</Key><Key>→</Key><span className="ml-1">navegar</span></span>
-            <span className="flex items-center gap-1"><Key>G</Key><span className="ml-1">vista general</span></span>
-            {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="ml-1">ver posts</span></span>}
+            <span className="flex items-center gap-1"><Key>←</Key><Key>→</Key><span className="tb ml-1">navegar</span></span>
+            <span className="flex items-center gap-1"><Key>G</Key><span className="tb ml-1">vista general</span></span>
+            {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="tb ml-1">ver posts</span></span>}
           </span>
           <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(380px,32vw)] gap-1.5 max-[1200px]:col-start-1 max-[1200px]:w-full">
             {SECTIONS.map((sec) => {
@@ -183,7 +183,7 @@ export default function Deck() {
                   <span className="relative block h-[2px] w-full overflow-hidden rounded-full" style={{ background: "color-mix(in srgb, currentColor 18%, transparent)" }}>
                     <span className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-500" style={{ width: `${done * 100}%`, background: "#ff7a43" }} />
                   </span>
-                  <span className="truncate leading-none transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.62 }}>
+                  <span className="tb transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.62 }}>
                     {sec.label}
                   </span>
                 </button>
@@ -193,11 +193,11 @@ export default function Deck() {
           <div className="col-start-3 flex items-center gap-2 justify-self-end max-[1200px]:col-start-2">
             {hasGrid && (
               <button type="button" onClick={() => window.dispatchEvent(new Event("deck:open-posts"))} className="hud-pill hud-pill-solid pointer-events-auto" style={dark ? undefined : undefined}>
-                Ver posts
+                <span className="tb">Ver posts</span>
               </button>
             )}
             <button type="button" onClick={() => setOverview(true)} className="hud-pill pointer-events-auto">
-              Ver todo
+              <span className="tb">Ver todo</span>
             </button>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default function Deck() {
 function Key({ children }: { children: React.ReactNode }) {
   return (
     <kbd className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[5px] px-1 text-[11px] leading-none" style={{ background: "color-mix(in srgb, currentColor 10%, transparent)", fontFamily: "inherit" }}>
-      {children}
+      <span className="tb">{children}</span>
     </kbd>
   );
 }

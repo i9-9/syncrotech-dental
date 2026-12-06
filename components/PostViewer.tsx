@@ -309,23 +309,23 @@ export default function PostViewer({
             style={{ background: vert.color }}
             title={`Vertical ${vert.n} · ${vert.name}`}
           >
-            {vert.n}
-            <span className="max-[700px]:hidden">{vert.name}</span>
+            <span className="tb">{vert.n}</span>
+            <span className="max-[700px]:hidden"><span className="tb">{vert.name}</span></span>
           </span>
           <span className="truncate opacity-90" style={{ fontSize: 14 }}>
             {post.title}
           </span>
         </span>
         <button type="button" onClick={() => { setPhone((v) => !v); setZoom(false); }} aria-pressed={phone} className={`${btn} ${phone ? "!bg-white !text-[#474747]" : ""}`}>
-          Teléfono
+          <span className="tb">Teléfono</span>
         </button>
         {!phone && (
           <button type="button" onClick={() => setZoom((v) => !v)} aria-pressed={zoom} className={`${btn} ${zoom ? "!bg-white !text-[#474747]" : ""}`}>
-            Zoom
+            <span className="tb">Zoom</span>
           </button>
         )}
         <button ref={closeBtn} type="button" onClick={onClose} className={btn}>
-          Cerrar
+          <span className="tb">Cerrar</span>
         </button>
       </div>
       <p className="text-[12px] text-white/45 max-[700px]:hidden">← → navegar · P teléfono · Z zoom · Esc cerrar</p>

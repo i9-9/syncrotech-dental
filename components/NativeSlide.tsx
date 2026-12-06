@@ -294,7 +294,7 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
             <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden>
               <path d="M0 0L16 9L0 18Z" />
             </svg>
-            Ver video
+            <span className="tb">Ver video</span>
           </motion.button>
         </>
       )}

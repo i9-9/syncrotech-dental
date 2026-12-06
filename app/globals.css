@@ -104,6 +104,9 @@ body {
 .chip:active { transform: scale(.98); }
 .chip-sm { height: 44px; padding: 0 16px 0 14px; gap: 10px; font-size: 24px; }
 .chip-sm svg { width: 17px; height: 17px; }
+/* Centrado óptico: recorta el texto a la altura de mayúsculas, sin depender de las métricas de la fuente */
+.tb { display: block; text-box: trim-both cap alphabetic; white-space: nowrap; }
+.hud-pill, .chip { display: inline-flex; align-items: center; justify-content: center; }
 /* Botones de la barra: píldoras finas, estilo sistema */
 .hud-pill {
   height: 28px; padding: 0 13px; border-radius: 999px; cursor: pointer; white-space: nowrap;
