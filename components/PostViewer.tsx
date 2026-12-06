@@ -75,11 +75,13 @@ export default function PostViewer({
   start,
   origin,
   onClose,
+  onChange,
 }: {
   order: string[];
   start: number;
   origin: { x: number; y: number; w: number; h: number } | null;
   onClose: () => void;
+  onChange?: (i: number) => void;
 }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(start);
@@ -89,6 +91,7 @@ export default function PostViewer({
   const [zo, setZo] = useState({ x: 50, y: 50 });
   const [avail, setAvail] = useState(700);
   const [side, setSide] = useState(true);
+  useEffect(() => onChange?.(i), [i, onChange]);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const touch = useRef<number | null>(null);
@@ -181,7 +184,7 @@ export default function PostViewer({
   }, [i, n, order]);
 
   const post = POSTS[order[i]];
-  const vert = VERTICALS[post.v];
+  const vert = post.v ? VERTICALS[post.v] : null;
   // Con flechas laterales, el post cede 2 × 96px de ancho para que nada lo tape.
   const gutter = side ? 160 : 32;
   const boxSize = { height: `min(${avail}px, calc((100vw - ${gutter}px) * 5 / 4))`, aspectRatio: "4 / 5" };
@@ -304,6 +307,7 @@ export default function PostViewer({
           {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
         </span>
         <span className="flex min-w-0 flex-1 items-center gap-2.5">
+          {vert && (
           <span
             className="flex h-[20px] shrink-0 items-center gap-1.5 rounded-full px-2 text-[12px] text-[#474747]"
             style={{ background: vert.color }}
@@ -312,6 +316,7 @@ export default function PostViewer({
             <span className="tb">{vert.n}</span>
             <span className="max-[700px]:hidden"><span className="tb">{vert.name}</span></span>
           </span>
+          )}
           <span className="truncate opacity-90" style={{ fontSize: 14 }}>
             {post.title}
           </span>

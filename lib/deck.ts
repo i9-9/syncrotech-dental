@@ -394,9 +394,9 @@ const s14: SlideDef = {
     t(50, 271, 1100, 32, "Seis slides con grilla: de la portada xenobone™ al llamado al sitio.", { c: DK, lh: 100, wrap: true }),
     ...imgs("14-carrusel"),
     ...C14.flatMap(([name, desc], i) => [
-      t(X14[i], 737, 286.7, 31.852, `0${i + 1}`, { f: "M", c: DK, lh: 120, wrap: true }),
-      t(X14[i], 783, 286.7, 25.88, name, { c: DK, lh: 120, wrap: true }),
-      t(X14[i], 822, 287, 22, desc, { c: DK, o: 0.7, lh: 120, wrap: true }),
+      t(X14[i], 742, 286.7, 36, `0${i + 1}`, { f: "M", c: DK, lh: 120, wrap: true }),
+      t(X14[i], 794, 286.7, 26, name, { c: DK, lh: 120, wrap: true }),
+      t(X14[i], 836, 287, 25, desc, { c: DK, o: 0.78, lh: 120, wrap: true }),
     ]),
     folio(13, 1801, DK),
   ],

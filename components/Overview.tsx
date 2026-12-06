@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import SlideImage from "@/components/SlideImage";
 import { pad, slides } from "@/lib/slides";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -30,9 +29,14 @@ export default function Overview({
       <div className="mx-auto max-w-[1500px] px-6 pb-16 pt-20 sm:px-10">
         <div className="mb-8 flex items-baseline justify-between text-[15px] tracking-[0.01em] text-mist/60">
           <span>Vista general · {slides.length} diapositivas</span>
-          <button type="button" onClick={onClose} className="transition-colors hover:text-mist">
-            Cerrar · Esc
-          </button>
+          <span className="flex items-center gap-5">
+            <a href="/Syncrotech-Dental-RRSS.pdf" download className="transition-colors hover:text-mist">
+              Descargar PDF
+            </a>
+            <button type="button" onClick={onClose} className="transition-colors hover:text-mist">
+              Cerrar · Esc
+            </button>
+          </span>
         </div>
 
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
@@ -51,7 +55,8 @@ export default function Overview({
                   i === current ? "ring-mist" : "ring-white/10 group-hover:ring-white/40"
                 }`}
               >
-                <SlideImage slideKey={s.key} alt={s.title} className="h-full w-full" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/slides/render/${s.key}.jpg`} alt={s.title} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </div>
               <p className="mt-2 text-[14px] tracking-[0.01em] text-mist/50">
                 {pad(s.num)}

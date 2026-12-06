@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import PostViewer from "@/components/PostViewer";
 import { postGrids, POSTS } from "@/lib/posts";
+import { slides } from "@/lib/slides";
 import LaunchVideo from "@/components/LaunchVideo";
 import { FRAMES_UP, slideDefs, type El, type TextEl } from "@/lib/deck";
 import dyTable from "@/lib/dy.json";
@@ -244,6 +245,17 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
     window.addEventListener("deck:open-posts", open);
     return () => window.removeEventListener("deck:open-posts", open);
   }, [grid, slideKey]);
+  // Link directo a un post (#7/3): Deck deja el pedido en window y el slide correspondiente lo abre al montar.
+  useEffect(() => {
+    const dp = (window as unknown as { __deepPost?: { key: string; k: number } }).__deepPost;
+    if (dp && dp.key === slideKey && grid && dp.k >= 0 && dp.k < grid.order.length) {
+      (window as unknown as { __deepPost?: unknown }).__deepPost = undefined;
+      setPost({ k: dp.k, rect: null });
+    }
+  }, [slideKey, grid]);
+  const deckNo = slides.findIndex((s) => s.key === slideKey) + 1;
+  const setHash = (k: number | null) =>
+    window.history.replaceState(null, "", k === null ? `#${deckNo}` : `#${deckNo}/${k + 1}`);
   if (!def) return null;
   const hasVideo = slideKey === "08-grilla-completa";
   const rectOf = (el: HTMLElement) => {
@@ -299,7 +311,7 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
         </>
       )}
       <AnimatePresence>
-        {grid && post !== null && <PostViewer order={grid.order} start={post.k} origin={post.rect} onClose={() => setPost(null)} />}
+        {grid && post !== null && <PostViewer order={grid.order} start={post.k} origin={post.rect} onClose={() => { setPost(null); setHash(null); }} onChange={setHash} />}
       </AnimatePresence>
       <AnimatePresence>{video && <LaunchVideo origin={video} onClose={() => setVideo(null)} />}</AnimatePresence>
     </div>

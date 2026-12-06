@@ -10,7 +10,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const TOTAL = slides.length;
 // Secciones de la presentación (índices de diapositiva, ambos incluidos)
 const SECTIONS = [
-  { label: "Idea", from: 0, to: 3 },
+  { label: "Idea", from: 1, to: 3 },
   { label: "Grilla", from: 4, to: 6 },
   { label: "Piezas", from: 7, to: 12 },
   { label: "Cierre", from: 13, to: 13 },
@@ -19,6 +19,7 @@ const SECTIONS = [
 export default function Deck() {
   const [index, setIndex] = useState(0);
   const [overview, setOverview] = useState(false);
+  const [rotateHint, setRotateHint] = useState(true);
 
   // Refs para que los listeners globales lean siempre el estado actual.
   const state = useRef({ index, overview });
@@ -38,6 +39,11 @@ export default function Deck() {
 
   // Hash ↔ diapositiva (#3 = tercera). Permite compartir un link a una pieza.
   useEffect(() => {
+    const m = /^#(\d+)\/(\d+)/.exec(window.location.hash);
+    if (m) {
+      const s = slides[parseInt(m[1], 10) - 1];
+      if (s) (window as unknown as { __deepPost?: unknown }).__deepPost = { key: s.key, k: parseInt(m[2], 10) - 1 };
+    }
     const fromHash = () => {
       const n = parseInt(window.location.hash.slice(1), 10);
       if (n >= 1 && n <= TOTAL && n - 1 !== state.current.index) go(n - 1);
@@ -127,7 +133,8 @@ export default function Deck() {
   const slide = slides[index];
   const stageBg = slide.bg;
   const dark = stageBg === "#101010";
-  const hasGrid = slide.key === "07-vista-general" || slide.key === "08-grilla-completa";
+  const hasGrid = ["07-vista-general", "08-grilla-completa", "14-carrusel"].includes(slide.key);
+  const gridLabel = slide.key === "14-carrusel" ? "Ver carrusel" : "Ver posts";
 
   return (
     <motion.main
@@ -154,6 +161,23 @@ export default function Deck() {
         </motion.section>
       </AnimatePresence>
 
+      {/* Celular en vertical: los slides son horizontales, conviene girar el teléfono */}
+      {rotateHint && (
+        <div
+          className="pointer-events-auto absolute left-1/2 top-4 z-30 hidden -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-3 pr-1.5 text-[13px] [@media(orientation:portrait)_and_(max-width:700px)]:flex"
+          style={{ background: dark ? "rgba(255,255,255,.14)" : "rgba(71,71,71,.1)", color: dark ? "#fff" : "#474747" }}
+          role="status"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
+            <rect x="4.5" y="1.5" width="7" height="11" rx="1.4" transform="rotate(90 8 8)" /><path d="M13.5 3.5v2.2h-2.2" />
+          </svg>
+          <span className="tb">Girá el teléfono para ver los slides más grandes</span>
+          <button type="button" onClick={() => setRotateHint(false)} aria-label="Cerrar aviso" className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full opacity-70 hover:opacity-100">
+            <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M1 1l8 8M9 1L1 9" /></svg>
+          </button>
+        </div>
+      )}
+
       {/* HUD: barra fina debajo del slide, alineada a los márgenes del lienzo */}
       <div
         className="deck-hud pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[13px] tracking-[-0.003em] transition-colors duration-300"
@@ -163,7 +187,7 @@ export default function Deck() {
           <span className="col-start-1 flex items-center gap-x-3.5 whitespace-nowrap max-[1200px]:hidden" style={{ opacity: 0.72 }}>
             <span className="flex items-center gap-1"><Key>←</Key><Key>→</Key><span className="tb ml-1">Navegar</span></span>
             <span className="flex items-center gap-1"><Key>G</Key><span className="tb ml-1">Vista general</span></span>
-            {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="tb ml-1">Ver posts</span></span>}
+            {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="tb ml-1">{gridLabel}</span></span>}
           </span>
           <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(380px,32vw)] gap-1.5 max-[1200px]:col-start-1 max-[1200px]:w-full">
             {SECTIONS.map((sec) => {
@@ -193,7 +217,7 @@ export default function Deck() {
           <div className="col-start-3 flex items-center gap-2 justify-self-end max-[1200px]:col-start-2">
             {hasGrid && (
               <button type="button" onClick={() => window.dispatchEvent(new Event("deck:open-posts"))} className="hud-pill hud-pill-solid pointer-events-auto" style={dark ? undefined : undefined}>
-                <span className="tb">Ver posts</span>
+                <span className="tb">{gridLabel}</span>
               </button>
             )}
             <button type="button" onClick={() => setOverview(true)} className="hud-pill pointer-events-auto">
