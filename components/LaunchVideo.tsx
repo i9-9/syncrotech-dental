@@ -26,7 +26,6 @@ const ramp = (t: number, a: number, b: number) => {
 function Scene({ t }: { t: number }) {
   const out1 = 1 - ramp(t, 4.4, 4.9); // salen los isotipos
   const reveal = ramp(t, 1.0, 2.2);
-  const sd = ramp(t, 3.0, 3.5);
   const keepOut = 1 - ramp(t, 7.0, 7.4);
   const logo = ramp(t, 7.6, 8.2) * (1 - ramp(t, 9.5, 10));
 
@@ -36,13 +35,11 @@ function Scene({ t }: { t: number }) {
       <div style={{ position: "absolute", left: 205.2, top: 468.6, width: 669.6, height: 412.9, opacity: out1 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/svg/isotipo-s.svg"
+          src="/svg/isotipo-sd.svg"
           alt=""
           draggable={false}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sd >= 1 ? 0 : 1, clipPath: reveal >= 1 ? "none" : `inset(-3px ${(1 - reveal) * 100}% -3px -3px)` }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", clipPath: reveal >= 1 ? "none" : `inset(-3px ${(1 - reveal) * 100}% -3px -3px)` }}
         />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/svg/isotipo-sd.svg" alt="" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: sd }} />
       </div>
 
       {/* Keep smiling */}
