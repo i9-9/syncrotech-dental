@@ -17,8 +17,8 @@ keys = re.findall(r'\{ key: "([^"]+)", num', src)
 pages = []
 with sync_playwright() as p:
     b = p.chromium.launch()
-    # 1920 de ancho exacto: la barra del deck mide 52px
-    pg = b.new_page(viewport={"width": 1920, "height": 1080 + 52})
+    # 1920 de ancho exacto: la barra del deck mide 56px
+    pg = b.new_page(viewport={"width": 1920, "height": 1080 + 56})
     pg.goto(f"http://localhost:{port}/")
     pg.add_style_tag(content=".deck-hud{display:none!important}")
     for i, k in enumerate(keys):

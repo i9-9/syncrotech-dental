@@ -138,7 +138,7 @@ export default function Deck() {
 
   return (
     <motion.main
-      className="relative h-[100dvh] w-screen overflow-hidden [--hud-h:52px]"
+      className="relative h-[100dvh] w-screen overflow-hidden [--hud-h:56px]"
       animate={{ backgroundColor: stageBg }}
       transition={{ duration: 0.32, ease: "easeOut" }}
       onClick={onClick}
@@ -178,18 +178,22 @@ export default function Deck() {
         </div>
       )}
 
-      {/* HUD: barra fina debajo del slide, alineada a los márgenes del lienzo */}
+      {/* HUD: barra negra de WOHL debajo del slide, alineada a los márgenes del lienzo */}
       <div
-        className="deck-hud pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[13px] tracking-[-0.003em] transition-colors duration-300"
-        style={{ color: dark ? "#ffffff" : "#474747", boxShadow: `inset 0 .5px 0 ${dark ? "rgba(255,255,255,.18)" : "rgba(71,71,71,.2)"}` }}
+        className="deck-hud pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[var(--hud-h)] items-center justify-center text-[13px] tracking-[-0.003em]"
+        style={{ color: "#ffffff", background: "#101010" }}
       >
-        <div className="grid w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[2.6%] max-[1200px]:grid-cols-[1fr_auto] max-[1200px]:px-4">
-          <span className="col-start-1 flex items-center gap-x-3.5 whitespace-nowrap max-[1200px]:hidden" style={{ opacity: 0.72 }}>
-            <span className="flex items-center gap-1"><Key>←</Key><Key>→</Key><span className="tb ml-1">Navegar</span></span>
-            <span className="flex items-center gap-1"><Key>G</Key><span className="tb ml-1">Vista general</span></span>
-            {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="tb ml-1">{gridLabel}</span></span>}
+        <div className="grid w-[min(100vw,calc((100dvh-var(--hud-h))*16/9))] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[2.6%] max-[900px]:grid-cols-[auto_1fr_auto] max-[900px]:gap-4 max-[900px]:px-4">
+          <span className="col-start-1 flex min-w-0 items-center gap-3.5 whitespace-nowrap">
+            <span className="text-[22px] leading-none tracking-[-0.01em]" style={{ fontFamily: '"Founders Grotesk", "Helvetica Neue", Arial, sans-serif' }} aria-label="WOHL">
+              <span className="tb">WOHL</span>
+            </span>
+            <span className="h-3.5 w-px max-[1100px]:hidden" style={{ background: "rgba(255,255,255,.28)" }} aria-hidden />
+            <span className="min-w-0 truncate max-[1100px]:hidden" style={{ opacity: 0.62 }}>
+              <span className="tb">Syncrotech Dental · Redes sociales</span>
+            </span>
           </span>
-          <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(380px,32vw)] gap-1.5 max-[1200px]:col-start-1 max-[1200px]:w-full">
+          <nav aria-label="Secciones" className="pointer-events-auto col-start-2 flex w-[min(380px,30vw)] gap-1.5 max-[900px]:w-full">
             {SECTIONS.map((sec) => {
               const count = sec.to - sec.from + 1;
               const done = Math.max(0, Math.min(1, (index - sec.from + 1) / count));
@@ -204,19 +208,24 @@ export default function Deck() {
                   className="group flex min-w-0 cursor-pointer flex-col gap-1.5 py-1 text-left"
                   style={{ flex: count, minWidth: 64 }}
                 >
-                  <span className="relative block h-[2px] w-full overflow-hidden rounded-full" style={{ background: "color-mix(in srgb, currentColor 18%, transparent)" }}>
+                  <span className="relative block h-[2px] w-full overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,.18)" }}>
                     <span className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-500" style={{ width: `${done * 100}%`, background: "#ff7a43" }} />
                   </span>
-                  <span className="tb transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.62 }}>
+                  <span className="tb transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.55 }}>
                     {sec.label}
                   </span>
                 </button>
               );
             })}
           </nav>
-          <div className="col-start-3 flex items-center gap-2 justify-self-end max-[1200px]:col-start-2">
+          <div className="col-start-3 flex items-center gap-2 justify-self-end">
+            <span className="mr-3 flex items-center gap-3.5 whitespace-nowrap max-[1600px]:hidden" style={{ opacity: 0.62 }}>
+              <span className="flex items-center gap-1"><Key>←</Key><Key>→</Key><span className="tb ml-1">Navegar</span></span>
+              <span className="flex items-center gap-1"><Key>G</Key><span className="tb ml-1">Vista general</span></span>
+              {hasGrid && <span className="flex items-center gap-1"><Key>V</Key><span className="tb ml-1">{gridLabel}</span></span>}
+            </span>
             {hasGrid && (
-              <button type="button" onClick={() => window.dispatchEvent(new Event("deck:open-posts"))} className="hud-pill hud-pill-solid pointer-events-auto" style={dark ? undefined : undefined}>
+              <button type="button" onClick={() => window.dispatchEvent(new Event("deck:open-posts"))} className="hud-pill hud-pill-solid pointer-events-auto">
                 <span className="tb">{gridLabel}</span>
               </button>
             )}

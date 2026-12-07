@@ -6,7 +6,7 @@ import PostViewer from "@/components/PostViewer";
 import { postGrids, POSTS } from "@/lib/posts";
 import { slides } from "@/lib/slides";
 import LaunchVideo from "@/components/LaunchVideo";
-import { FRAMES_UP, slideDefs, type El, type TextEl } from "@/lib/deck";
+import { VIDEO_BOX, slideDefs, type El, type TextEl } from "@/lib/deck";
 import dyTable from "@/lib/dy.json";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -231,7 +231,6 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
       return (0.9 + sl * 0.4 + ((e.y - (minY.get(sl) ?? e.y)) / 1080) * 0.5) * PACE;
     });
   }, [def]);
-  const [video, setVideo] = useState<{ x: number; y: number } | null>(null);
   const [post, setPost] = useState<{ k: number; rect: { x: number; y: number; w: number; h: number } | null } | null>(null);
   const grid = postGrids[slideKey];
   // El CTA "Ver posts" vive en la barra del deck (botón o tecla V).
@@ -262,10 +261,6 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
     const r = el.getBoundingClientRect();
     return { x: r.left, y: r.top, w: r.width, h: r.height };
   };
-  const centerOf = (el: HTMLElement) => {
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  };
   const fadeIn = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 10 },
     animate: { opacity: 1, y: 0 },
@@ -288,32 +283,16 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
           />
         ))}
       {hasVideo && (
-        <>
-          {/* La secuencia entera abre el video */}
-          <button
-            type="button"
-            aria-label="Ver el post de lanzamiento en video"
-            onClick={(e) => setVideo(centerOf(e.currentTarget))}
-            style={{ position: "absolute", left: 50, top: 566 - FRAMES_UP, width: 1186, height: 283, cursor: "pointer", background: "transparent" }}
-          />
-          <motion.button
-            type="button"
-            className="chip"
-            onClick={(e) => setVideo(centerOf(e.currentTarget))}
-            {...fadeIn(3.2)}
-            style={{ position: "absolute", left: 517, top: 868 + 20 - 26 }}
-          >
-            <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden>
-              <path d="M0 0L16 9L0 18Z" />
-            </svg>
-            <span className="tb">Ver video</span>
-          </motion.button>
-        </>
+        <motion.div
+          {...fadeIn(0.5)}
+          style={{ position: "absolute", left: VIDEO_BOX.x, top: VIDEO_BOX.y, width: VIDEO_BOX.w, height: VIDEO_BOX.h }}
+        >
+          <LaunchVideo />
+        </motion.div>
       )}
       <AnimatePresence>
         {grid && post !== null && <PostViewer order={grid.order} start={post.k} origin={post.rect} onClose={() => { setPost(null); setHash(null); }} onChange={setHash} />}
       </AnimatePresence>
-      <AnimatePresence>{video && <LaunchVideo origin={video} onClose={() => setVideo(null)} />}</AnimatePresence>
     </div>
   );
 }

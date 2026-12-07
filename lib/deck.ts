@@ -260,26 +260,18 @@ const s07: SlideDef = {
 };
 
 // ───────────────────────── 08 · Grilla completa ─────────────────────────
-const SEQ = ["01  Apertura", "02  Isotipo S", "03  Isotipo S+D", "04  Keep smiling", "05  Cierre"];
-export const FRAMES_UP = 73; // la secuencia de frames sube para quedar centrada entre el título y el bloque inferior
+/** Recuadro del video de lanzamiento (4:5) sobre el lienzo de 1920 × 1080. */
+export const VIDEO_BOX = { x: 50, y: 272, w: 608, h: 760 };
+const TX = VIDEO_BOX.x + VIDEO_BOX.w + 50; // columna de texto junto al video
 const s08: SlideDef = {
   bg: "#e9e9e9",
   els: [
     ...eyebrow("07 — Redes Sociales / Lanzamiento", DK),
     title(50, 102, 1206.7, "Grilla completa", DK),
     ...imgs("08-grilla-completa", 0, 10),
-    r(50, 566, 226, 282.5, "#fefefe"),
-    r(290, 566, 226, 282.5, "#fefefe"),
-    r(530, 566, 226, 282.5, "#fefefe"),
-    r(770, 566, 226, 282.5, "#fefefe"),
-    ...imgs("08-grilla-completa", 10, 11),
-    { k: "v" as const, src: "/svg/isotipo-s.svg", x: 332.94, y: 664.06, w: 140.12, h: 86.39 },
-    { k: "v" as const, src: "/svg/isotipo-sd.svg", x: 572.94, y: 664.06, w: 140.12, h: 86.39 },
-    t(781.09, 688.45, 0, 37.608, "Keep smiling", { f: "M", c: OR }),
-    ...SEQ.map((s, i) => t(50 + i * 240, 861, 0, 24, s, { c: DK, o: 0.9, ls: 0 })),
-    t(50, 868 + FRAMES_UP, 0, 34, "Post de lanzamiento en video", { f: "M", c: DK, ls: 0 }),
-    r(50, 938 + FRAMES_UP, 18, 18, OR),
-    t(84, 938 + FRAMES_UP, 1000, 24, "Este video puede cambiarse por la producción AI, dependiendo de la fecha de lanzamiento y del resultado.", {
+    t(TX, 884, 0, 34, "Post de lanzamiento en video", { f: "M", c: DK, ls: 0 }),
+    r(TX, 964, 18, 18, OR),
+    t(TX + 34, 960, 1257 - TX - 34, 24, "Este video puede cambiarse por la producción AI, dependiendo de la fecha de lanzamiento y del resultado.", {
       c: DK,
       o: 0.9,
       ls: 0,
@@ -287,12 +279,10 @@ const s08: SlideDef = {
       wrap: true,
     }),
     folio(7, 1157, DK),
-  ].map((e: El): El => (e.x < 1270 && e.y >= 560 && e.y < 1100 ? { ...e, y: e.y - FRAMES_UP } : e)),
+  ],
   seq: (e) => {
     if (e.x >= 1270) return (clamp(Math.floor((e.y - 51) / 245), 0, 3) * 3 + clamp(Math.floor((e.x - 1281) / 197), 0, 2)) * 0.3;
-    if (e.y >= 560 - FRAMES_UP && e.y < 900 - FRAMES_UP) return 0.6 + clamp(Math.floor((e.x - 45) / 240), 0, 4) * 0.8;
-    if (e.y >= 900 - FRAMES_UP) return 4.8;
-    return null;
+    return 0.6;
   },
 };
 
