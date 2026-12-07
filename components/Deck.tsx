@@ -188,8 +188,8 @@ export default function Deck() {
             <span className="text-[22px] leading-none tracking-[-0.01em]" style={{ fontFamily: '"Founders Grotesk", "Helvetica Neue", Arial, sans-serif' }} aria-label="WOHL">
               <span className="tb">WOHL</span>
             </span>
-            <span className="h-3.5 w-px max-[1100px]:hidden" style={{ background: "rgba(255,255,255,.28)" }} aria-hidden />
-            <span className="min-w-0 truncate max-[1100px]:hidden" style={{ opacity: 0.62 }}>
+            <span className="h-3.5 w-px max-[1280px]:hidden" style={{ background: "rgba(255,255,255,.28)" }} aria-hidden />
+            <span className="max-[1280px]:hidden" style={{ opacity: 0.62 }}>
               <span className="tb">Syncrotech Dental · Redes sociales</span>
             </span>
           </span>
