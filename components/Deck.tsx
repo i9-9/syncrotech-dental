@@ -209,7 +209,7 @@ export default function Deck() {
                   style={{ flex: count, minWidth: 64 }}
                 >
                   <span className="relative block h-[2px] w-full overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,.18)" }}>
-                    <span className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-500" style={{ width: `${done * 100}%`, background: "#ff7a43" }} />
+                    <span className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-500" style={{ width: `${done * 100}%`, background: "#ffffff" }} />
                   </span>
                   <span className="tb transition-opacity group-hover:opacity-100" style={{ opacity: active ? 1 : 0.55 }}>
                     {sec.label}

@@ -116,6 +116,6 @@ body {
 .hud-pill:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
 .hud-pill:active { transform: scale(.97); }
 .hud-pill-solid { background: #fff; color: #101010; }
-.hud-pill-solid:hover { background: #ff7a43; }
+.hud-pill-solid:hover { background: rgba(255,255,255,.82); }
 /* El visor y el video tapan la barra del deck */
 body[data-video-open] .deck-hud { opacity: 0; transition: opacity .2s; }
