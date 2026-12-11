@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
 /**
  * Post de lanzamiento en video (versión web).
  * Es el frame "Video lanzamiento · Motion v4 marca" del Figma (página "Export · Presentación FEEDBACK"),
  * 1080 × 1350, 10,2 s en loop. Tiempos, valores y curvas salen tal cual de las keyframes del Figma:
- * marquesina del logotipo → barrido de máscara del isotipo S+D (este tramo es el de la versión anterior de la web,
- * a pedido) → suben fondo lila y naranja, el isotipo pasa a blanco →
+ * marquesina del logotipo → la S se dibuja siguiendo su curva y cae la D (este tramo no es el del Figma, a pedido)
+ * → suben fondo lila y naranja, el isotipo pasa a blanco →
  * "Made for smiles" carácter por carácter → logotipo + URL → fundido al blanco del inicio (el loop no se nota).
  * Se dibuja con el mismo lienzo del Figma y se escala al contenedor.
  * Va incrustado en el slide "Grilla completa": arranca solo, en loop; un click pausa o reanuda.
@@ -98,6 +98,27 @@ const masked = (src: string, color: string): CSSProperties => ({
   maskRepeat: "no-repeat",
 });
 
+/** Contorno de la S (svg/v4/s.svg) y su eje: del remate de arriba a la izquierda, rodea la panza izquierda,
+ *  sube por la diagonal, rodea la derecha y termina en el remate de abajo. */
+const S_SHAPE =
+  "M92.4335 151.571C106.064 151.571 116.429 148.092 123.386 141.064C130.343 134.107 137.656 121.399 145.181 102.941C157.889 69.2895 172.869 45.1515 189.978 30.385C207.088 15.6185 227.321 8.3062 250.677 8.3062C278.933 8.3062 301.58 18.3163 318.76 38.3363C335.87 58.3563 344.46 83.8432 344.46 114.654C344.46 135.242 340.129 153.559 331.468 169.674C322.807 185.79 310.525 198.213 294.764 206.874C278.933 215.536 260.972 219.866 240.88 219.866V152.423C256.57 152.423 268.497 149.086 276.661 142.413C284.896 135.739 289.014 126.084 289.014 113.518C289.014 101.662 285.535 92.5043 278.507 85.9019C271.549 79.2995 262.108 76.034 250.323 76.034C241.093 76.034 232.787 79.7257 225.333 87.1087C217.878 94.4923 210.14 107.555 202.189 126.297C190.333 159.025 175.85 182.737 158.67 197.574C141.49 212.412 119.624 219.796 93.0012 219.796C63.8231 219.796 41.0342 210.495 24.6347 191.895C8.23522 173.295 0 148.021 0 116.145C0 94.4923 4.47251 74.7559 13.3467 56.9366C22.2209 39.1174 34.9996 25.2028 51.6123 15.1216C68.2247 5.0405 87.7477 0 110.323 0V67.9406C91.0133 67.9406 76.9566 71.7032 68.1534 79.2287C59.4215 86.7538 55.0199 99.0359 55.0199 116.074C55.0199 139.715 67.5149 151.571 92.5755 151.571H92.4335Z";
+const S_SPINE = "M111 34 L92 34 C52 34 27 68 27 116 C27 160 54 186 93 186 C132 186 152 166 172 118 C192 70 212 42 250 42 C292 42 317 72 317 114 C317 158 288 186 240 186";
+
+/** La S revelada por un trazo que avanza por su eje (p: 0 → 1). */
+function TracedS({ p, color }: { p: number; color: string }) {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg viewBox="0 0 344.46 219.866" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+      {p < 1 && (
+        <mask id={id} maskUnits="userSpaceOnUse" x="-10" y="-10" width="365" height="240">
+          <path d={S_SPINE} fill="none" stroke="#fff" strokeWidth={86} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} />
+        </mask>
+      )}
+      <path d={S_SHAPE} fill={color} mask={p < 1 ? `url(#${id})` : undefined} />
+    </svg>
+  );
+}
+
 function Scene({ t }: { t: number }) {
   const content = seg(t, 9.75, 10.2, 1, 0, IN_OUT);
   const marquee = seg(t, 0, 3.3, 0, -5444.571, "linear");
@@ -105,10 +126,12 @@ function Scene({ t }: { t: number }) {
   const naranja = seg(t, 5.15, 5.9, H, 0, SLIDE);
   const isoY = seg(t, 6.0, 6.7, 110, 0, IN_OUT);
   const toWhite = seg(t, 5.5, 5.8, 0, 1, SINE);
-  // El isotipo no usa la entrada del Figma (S deslizándose, D cayendo): conserva el barrido de máscara
-  // de izquierda a derecha de la versión anterior de la web (1,2 s), con S y D juntas. Arranca cuando la
-  // marquesina terminó de salir (3,3 s), para que no se superponga con el logotipo.
-  const sweep = seg(t, 3.3, 4.5, 0, 1, OUT_CUBIC);
+  // La S se dibuja siguiendo su propia curva (a pedido, en vez de deslizarse como en el Figma).
+  // Arranca cuando la marquesina terminó de salir (3,3 s), para no superponerse con el logotipo;
+  // la D cae (curva del Figma) cuando la S está por cerrarse.
+  const trace = seg(t, 3.3, 4.5, 0, 1, IN_OUT);
+  const dY = seg(t, 4.3, 4.9, -28, 0, OUT_EXPO);
+  const dOp = seg(t, 4.3, 4.6, 0, 1, OUT_EXPO);
   const claimY = seg(t, 6.0, 6.7, 110, 0, IN_OUT);
   const claimOp = seg(t, 6.29, 6.3, 0, 1, "linear");
   const logoOp = seg(t, 7.4, 7.9, 0, 1, OUT_EXPO);
@@ -123,13 +146,11 @@ function Scene({ t }: { t: number }) {
 
         {/* Isotipo S+D */}
         <div style={{ position: "absolute", left: 367.77, top: 419.73, width: 406.348, height: 250.53, transform: `translateY(${isoY}px)` }}>
-          <div style={{ position: "absolute", inset: 0, clipPath: sweep >= 1 ? "none" : `inset(-3px ${(1 - sweep) * 100}% -3px -3px)` }}>
-            <div style={{ position: "absolute", top: 0, right: "0.12%", bottom: "68.32%", left: "84.52%" }}>
-              <div style={masked("/svg/v4/d.svg", mix(OR, "#ffffff", toWhite))} />
-            </div>
-            <div style={{ position: "absolute", top: "12.04%", right: "15.23%", bottom: "0.2%", left: 0 }}>
-              <div style={masked("/svg/v4/s.svg", mix("#474747", "#ffffff", toWhite))} />
-            </div>
+          <div style={{ position: "absolute", top: 0, right: "0.12%", bottom: "68.32%", left: "84.52%", opacity: dOp, transform: `translateY(${dY}px)` }}>
+            <div style={masked("/svg/v4/d.svg", mix(OR, "#ffffff", toWhite))} />
+          </div>
+          <div style={{ position: "absolute", top: "12.04%", right: "15.23%", bottom: "0.2%", left: 0 }}>
+            <TracedS p={trace} color={mix("#474747", "#ffffff", toWhite)} />
           </div>
         </div>
 
