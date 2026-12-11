@@ -60,16 +60,21 @@ function Scene({ t }: { t: number }) {
           whiteSpace: "pre",
         }}
       >
-        {Array.from("Made for smiles").map((c, i) => {
+        {(() => {
+          let n = 0; // índice de letra, sin contar espacios
+          return Array.from("Made for smiles").map((c, i) => {
           if (c === " ") return <span key={i} style={{ width: 37 }} />;
-          // Letra por letra: foco suave, sin desplazamiento.
-          const e = ramp(t, 5.0 + i * 0.06, 5.7 + i * 0.06);
+          // Carácter por carácter: cada letra entra rápida y con su propio tiempo
+          // (casi sin solaparse con la siguiente), foco suave, sin desplazamiento.
+          const k = n++;
+          const e = ramp(t, 5.0 + k * 0.1, 5.25 + k * 0.1);
           return (
             <span key={i} style={{ opacity: e, filter: e >= 1 ? "none" : `blur(${(1 - e) * 8}px)`, display: "inline-block" }}>
               {c}
             </span>
           );
-        })}
+          });
+        })()}
       </div>
 
       {/* Logotipo + bajada */}
