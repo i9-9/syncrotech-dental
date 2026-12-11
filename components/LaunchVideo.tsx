@@ -260,10 +260,6 @@ export default function LaunchVideo() {
           </div>
         )}
       </div>
-      {/* Barra de progreso, fina, al pie del video */}
-      <span className="absolute inset-x-0 bottom-0 h-[3px]" style={{ background: "rgba(71,71,71,.14)" }}>
-        <span className="block h-full" style={{ width: `${(t / DURATION) * 100}%`, background: OR }} />
-      </span>
     </button>
   );
 }
