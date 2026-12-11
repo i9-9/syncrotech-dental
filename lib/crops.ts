@@ -222,38 +222,45 @@ export const crops: Record<string, [string, number, number, number, number][]> =
  "16-destacados": [
   [
    "16-destacados__1.png",
-   70,
+   75,
    436,
-   260,
-   260
+   230,
+   230
   ],
   [
    "16-destacados__2.png",
-   450,
+   383,
    436,
-   260,
-   260
+   230,
+   230
   ],
   [
    "16-destacados__3.png",
-   830,
+   691,
    436,
-   260,
-   260
+   230,
+   230
   ],
   [
    "16-destacados__4.png",
-   1210,
+   999,
    436,
-   260,
-   260
+   230,
+   230
   ],
   [
    "16-destacados__5.png",
-   1590,
+   1307,
    436,
-   260,
-   260
+   230,
+   230
+  ],
+  [
+   "16-destacados__6.png",
+   1615,
+   436,
+   230,
+   230
   ]
  ],
  "14-carrusel": [

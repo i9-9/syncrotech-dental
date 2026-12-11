@@ -442,35 +442,38 @@ const s15: SlideDef = {
 };
 
 // ───────────────────────── 16 · Destacados ─────────────────────────
+// Una portada por marca (color del sistema de color + logo en blanco), más Cursos y Web.
 const D16: [string, string, string][] = [
-  ["Syncrotech", "01 · Syncrotech Dental", "La empresa, el equipo y la marca."],
-  ["Marcas", "02 · Marcas y soluciones", "Productos y soluciones de cada marca."],
-  ["Clínica", "03 · Conocimiento profesional", "Técnicas, indicaciones y casos."],
+  ["Alpha-Bio", "02 · Marcas y soluciones", "Implantes y regeneración."],
+  ["Nobel Biocare", "02 · Marcas y soluciones", "Implantes y prótesis."],
+  ["Meisinger", "02 · Marcas y soluciones", "Instrumental rotatorio."],
+  ["Abutment Tru", "02 · Marcas y soluciones", "Pilares protésicos."],
   ["Cursos", "04 · Formación y novedades", "Cursos, eventos y lanzamientos."],
   ["Web", "05 · Web y recursos", "El sitio y sus recursos."],
 ];
+const X16 = D16.map((_, i) => 50 + Math.round(i * 308));
 const s16d: SlideDef = {
   bg: "#fefefe",
   els: [
     ...eyebrow("16 — Instagram / Destacados", DK),
     title(50, 133, 1670, "Destacados", DK),
-    t(50, 271, 1100, 32, "Una portada por vertical temática: el color de la vertical, un ícono de línea y un solo acento naranja.", {
+    t(50, 271, 1100, 32, "Una portada por marca, con su color del sistema de color y el logo en blanco. Cursos y Web completan la fila.", {
       c: DK,
       lh: 100,
       wrap: true,
     }),
     // anillo de 2 px alrededor de cada destacado, como en el perfil de Instagram
-    ...D16.flatMap((_, i) => [r(54 + i * 380, 420, 292, 292, DK, 0.3, 146), r(56 + i * 380, 422, 288, 288, "#fefefe", 1, 144)]),
+    ...X16.flatMap((x) => [r(x + 9, 420, 262, 262, DK, 0.3, 131), r(x + 11, 422, 258, 258, "#fefefe", 1, 129)]),
     ...imgs("16-destacados"),
     ...D16.flatMap(([name, vert, desc], i) => [
-      t(50 + i * 380, 736, 300, 30, name, { f: "M", al: "C", wrap: true, ls: 0 }),
-      t(50 + i * 380, 784, 300, 20, vert, { o: 0.65, al: "C", wrap: true, ls: 0 }),
-      t(50 + i * 380, 816, 300, 22, desc, { o: 0.9, al: "C", wrap: true, ls: 0, lh: 120 }),
+      t(X16[i], 706, 280, 30, name, { f: "M", al: "C", wrap: true, ls: 0 }),
+      t(X16[i], 754, 280, 20, vert, { o: 0.65, al: "C", wrap: true, ls: 0 }),
+      t(X16[i], 786, 280, 22, desc, { o: 0.9, al: "C", wrap: true, ls: 0, lh: 120 }),
     ]),
-    ...note(1000, "Instagram recorta el círculo central de cada portada (1080 × 1920): el ícono queda siempre dentro."),
+    ...note(1000, "Instagram recorta el círculo central de cada portada (1080 × 1920): el logo o el ícono quedan siempre dentro."),
     folio(16, 1801, DK),
   ],
-  seq: (e) => (e.y >= 410 && e.y < 990 ? clamp(Math.floor((e.x - 40) / 380), 0, 4) : null),
+  seq: (e) => (e.y >= 410 && e.y < 990 ? clamp(Math.floor((e.x - 40) / 308), 0, 5) : null),
 };
 
 // ───────────────────────── 17 · Cierre ─────────────────────────
