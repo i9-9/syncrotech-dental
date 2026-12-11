@@ -5,6 +5,7 @@
  * exportados (lib/crops.ts); todo lo demás es HTML con la tipografía real.
  */
 import { crops } from "@/lib/crops";
+import { FOLIO_TOTAL } from "@/lib/slides";
 
 export type Font = "R" | "M" | "F"; // Lunchtype22 Regular / Medium · Founders Grotesk
 
@@ -69,7 +70,7 @@ const eyebrow = (label: string, c: string, sq = OR): El[] => [
 const title = (x: number, y: number, w: number, text: string, c = DK, h = 0.82): TextEl =>
   t(x, y, w, 168, text, { f: "M", c, lh: h * 100, wrap: true });
 const folio = (n: number, x: number, c: string): TextEl =>
-  t(x, 52, 0, 24, `${String(n).padStart(2, "0")} / 14`, { c, folio: true });
+  t(x, 52, 0, 24, `${String(n).padStart(2, "0")} / ${FOLIO_TOTAL}`, { c, folio: true });
 
 /** Recortes del slide como imágenes. */
 const imgs = (key: string, from = 0, to?: number): ImgEl[] =>
@@ -114,7 +115,21 @@ const s02: SlideDef = {
   ],
 };
 
-// ───────────────────────── 03 · Lanzamiento ─────────────────────────
+// ───────────────────────── 03 · Tagline ─────────────────────────
+const TAG = { lh: 109, ls: -2 };
+const s03t: SlideDef = {
+  bg: "#fefefe",
+  els: [
+    ...eyebrow("03 — Intro", DK, DK),
+    title(37, 133, 1792, "Tagline"),
+    t(40, 660, 0, 125.108, "Made for smiles", TAG),
+    t(40, 796.37, 0, 125.108, "Precision for every smile", TAG),
+    t(40, 932.74, 0, 125.108, "Inside every smile", TAG),
+    folio(3, 1798, DK),
+  ],
+};
+
+// ───────────────────────── 04 · Lanzamiento ─────────────────────────
 const COLS = [50, 663.3, 1276.7];
 const col3 = (
   items: { n: string; h: string; b: string; bw: number; bx?: number; by: number; ny: number; hy: number }[],
@@ -128,7 +143,7 @@ const col3 = (
 const s03: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("03 — Objetivos comunicacionales", DK),
+    ...eyebrow("04 — Objetivos comunicacionales", DK),
     title(50, 133, 1792, "Qué queremos lograr en el lanzamiento"),
     r(50, 464, 593.3, 2, DK),
     r(663.3, 464, 593.3, 2, DK),
@@ -143,16 +158,16 @@ const s03: SlideDef = {
       lh: 115,
       wrap: true,
     }),
-    folio(3, 1798, DK),
+    folio(4, 1798, DK),
   ],
   seq: cols3,
 };
 
-// ───────────────────────── 04 · Tono ─────────────────────────
+// ───────────────────────── 05 · Tono ─────────────────────────
 const s04: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("04 — Tono de voz", DK),
+    ...eyebrow("05 — Tono de voz", DK),
     title(50, 133, 1306, "Profesional, claro y cercano"),
     r(50, 467, 593.3, 2, DK),
     r(663.3, 467, 593.3, 2, DK),
@@ -171,12 +186,12 @@ const s04: SlideDef = {
     }),
     r(50, 966.9, 1820, 2, DK),
     t(50, 990.9, 1792, 34, [["La cercanía de "], ["Made for smiles", OR], [" se expresa en cómo explicamos, orientamos y acompañamos."]], { lh: 135, wrap: true }),
-    folio(4, 1797, DK),
+    folio(5, 1797, DK),
   ],
   seq: cols3,
 };
 
-// ───────────────────────── 05 · Verticales ─────────────────────────
+// ───────────────────────── 06 · Verticales ─────────────────────────
 const rows05: [string, string, string, number, number, number][] = [
   ["01", "Syncrotech Dental", "Quiénes somos, qué marcas representamos y cómo acompañamos al profesional en Argentina.", 374, 362, 354],
   ["02", "Marcas y soluciones", "Tecnologías, familias de productos y aplicaciones que muestran qué aporta cada marca a la práctica odontológica.", 500, 470, 480],
@@ -187,7 +202,7 @@ const rows05: [string, string, string, number, number, number][] = [
 const s05: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("05 — Redes Sociales", DK),
+    ...eyebrow("06 — Redes Sociales", DK),
     title(50, 133, 1792, "Verticales temáticas"),
     ...[330, 456, 582, 708, 834, 960].map((y) => r(50, y, 1820, 2, DK)),
     ...rows05.flatMap(([n, name, desc, ny, hy, dy]) => [
@@ -197,7 +212,7 @@ const s05: SlideDef = {
     ]),
     r(203.3, 542, 14, 14, OR, 1, 3),
     t(231.3, 538, 716.7, 24, "Mayor presencia en los prototipos", { f: "M", lh: 130, wrap: true }),
-    folio(5, 1798, DK),
+    folio(6, 1798, DK),
   ],
   seq: (e) => (e.y >= 320 && e.y < 1000 ? clamp(Math.floor((e.y - 310) / 126), 0, 4) : null),
 };
@@ -233,7 +248,7 @@ const s07: SlideDef = {
   bg: "#fefefe",
   els: [
     r(1112, 0, 808, 1080, "#dddddd"),
-    ...eyebrow("06 — Redes Sociales / Verticales temáticas", DK),
+    ...eyebrow("07 — Redes Sociales / Verticales temáticas", DK),
     title(50, 102, 1206.7, "Grilla de Instagram", DK),
     ...CELL.flatMap(([x, y, c, n, label, ly]) => [
       r(x, y, 150, 187, c),
@@ -250,7 +265,7 @@ const s07: SlideDef = {
       t(legTexts[i][2] - 14, y + 8, 0, 24, legTexts[i][0], { c: DK, o: 0.8, ls: 0 }),
     ]),
     ...imgs("07-vista-general"),
-    folio(6, 1798, DK),
+    folio(7, 1798, DK),
   ],
   seq: (e) => {
     if (e.x < 560 && e.y >= 440) return (clamp(Math.floor((e.y - 450) / 195), 0, 2) * 3 + clamp(Math.floor((e.x - 50) / 158), 0, 2)) * 0.25;
@@ -266,7 +281,7 @@ const TX = VIDEO_BOX.x + VIDEO_BOX.w + 50; // columna de texto junto al video
 const s08: SlideDef = {
   bg: "#e9e9e9",
   els: [
-    ...eyebrow("07 — Redes Sociales / Lanzamiento", DK),
+    ...eyebrow("08 — Redes Sociales / Lanzamiento", DK),
     title(50, 102, 1206.7, "Grilla completa", DK),
     ...imgs("08-grilla-completa", 0, 10),
     t(TX, 884, 0, 34, "Post de lanzamiento en video", { f: "M", c: DK, ls: 0 }),
@@ -278,7 +293,7 @@ const s08: SlideDef = {
       lh: 100,
       wrap: true,
     }),
-    folio(7, 1157, DK),
+    folio(8, 1157, DK),
   ],
   seq: (e) => {
     if (e.x >= 1270) return (clamp(Math.floor((e.y - 51) / 245), 0, 3) * 3 + clamp(Math.floor((e.x - 1281) / 197), 0, 2)) * 0.3;
@@ -290,7 +305,7 @@ const s08: SlideDef = {
 const s09: SlideDef = {
   bg: "#e9e9e9",
   els: [
-    ...eyebrow("08 — Redes Sociales / Desglose marca", DK),
+    ...eyebrow("09 — Redes Sociales / Desglose marca", DK),
     title(50, 133, 1520, "Ficha de producto", "#121212"),
     ...imgs("09-producto", 0, 2),
     r(1293, 300, 577, 721.3, "#fefefe"),
@@ -298,7 +313,7 @@ const s09: SlideDef = {
     r(1293, 1004.7, 577, 16.6, "#b8d88c"),
     t(1327.2, 715.4, 384.1, 18.561, "Alpha-Bio · Soluciones regenerativas", { f: "M", c: OR, wrap: true }),
     t(1325.1, 896.2, 508.6, 55.563, "Injerto óseo xenobone™", { f: "M", lh: 84, wrap: true }),
-    folio(8, 1798, DK),
+    folio(9, 1798, DK),
   ],
   seq: (e) => (e.y >= 290 ? (e.x < 650 ? 0 : e.x < 1290 ? 1 : 2) : null),
 };
@@ -307,7 +322,7 @@ const s09: SlideDef = {
 const s10: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("09 — Redes Sociales / Codificación visual por marca", DK),
+    ...eyebrow("10 — Redes Sociales / Codificación visual por marca", DK),
     title(50, 133, 1820, "Sistema de color", DK),
     t(50, 271, 1628, 28, "Una misma plantilla con el color y el logotipo de cada marca: no se pierde unidad visual", {
       f: "M",
@@ -316,7 +331,7 @@ const s10: SlideDef = {
       wrap: true,
     }),
     ...imgs("10-variantes"),
-    folio(9, 1800, DK),
+    folio(10, 1800, DK),
   ],
   seq: (e) => (e.y >= 480 ? clamp(Math.floor((e.x - 20) / 460), 0, 3) : null),
 };
@@ -325,7 +340,7 @@ const s10: SlideDef = {
 const s11: SlideDef = {
   bg: LT,
   els: [
-    ...eyebrow("10 — Redes Sociales / Información especializada", DK),
+    ...eyebrow("11 — Redes Sociales / Información especializada", DK),
     title(50, 133, 1820, "Una mirada de cerca"),
     ...imgs("11-lineas"),
     t(1316, 937, 558, 28, "Publicaciones especializadas para odontólogos, con una mirada académica sobre los productos de las distintas marcas.", {
@@ -334,7 +349,7 @@ const s11: SlideDef = {
       lh: 120,
       wrap: true,
     }),
-    folio(10, 1804, DK),
+    folio(11, 1804, DK),
   ],
   seq: (e) => (e.k === "i" ? (e.x < 650 ? 0 : 1) : null),
 };
@@ -343,10 +358,10 @@ const s11: SlideDef = {
 const s12: SlideDef = {
   bg: "#e9e9e9",
   els: [
-    ...eyebrow("11 — Redes Sociales / Institucional", DK),
+    ...eyebrow("12 — Redes Sociales / Institucional", DK),
     title(50, 133, 1381, "Un mismo tono"),
     ...imgs("12-institucional"),
-    folio(11, 1802, DK),
+    folio(12, 1802, DK),
   ],
 };
 
@@ -354,7 +369,7 @@ const s12: SlideDef = {
 const s13: SlideDef = {
   bg: "#e9e9e9",
   els: [
-    ...eyebrow("12 — Redes Sociales / Educación", DK),
+    ...eyebrow("13 — Redes Sociales / Educación", DK),
     t(43, 141, 1269, 168, "Cursos \ny eventos", { f: "M", lh: 76, wrap: true }),
     ...imgs("13-educacion"),
     t(50, 983, 593.3, 28, "Ficha de curso con fecha, lugar, disertante y formato, y un llamado a ampliar en el sitio web.", {
@@ -362,7 +377,7 @@ const s13: SlideDef = {
       lh: 100,
       wrap: true,
     }),
-    folio(12, 1801, DK),
+    folio(13, 1801, DK),
   ],
 };
 
@@ -379,7 +394,7 @@ const C14: [string, string, string][] = [
 const s14: SlideDef = {
   bg: "#fefefe",
   els: [
-    ...eyebrow("13 — Instagram / Carrusel", DK),
+    ...eyebrow("14 — Instagram / Carrusel", DK),
     title(50, 133, 1670, "Una familia en contexto", DK),
     t(50, 271, 1100, 32, "Seis slides con grilla: de la portada xenobone™ al llamado al sitio.", { c: DK, lh: 100, wrap: true }),
     ...imgs("14-carrusel"),
@@ -388,12 +403,12 @@ const s14: SlideDef = {
       t(X14[i], 794, 286.7, 26, name, { c: DK, lh: 120, wrap: true }),
       t(X14[i], 836, 287, 25, desc, { c: DK, o: 0.78, lh: 120, wrap: true }),
     ]),
-    folio(13, 1801, DK),
+    folio(14, 1801, DK),
   ],
   seq: (e) => (e.y >= 370 && e.y < 1000 ? clamp(Math.floor((e.x - 40) / 306.6), 0, 5) : null),
 };
 
-// ───────────────────────── 16 · Cierre ─────────────────────────
+// ───────────────────────── 15 · Cierre ─────────────────────────
 const FK = { f: "F" as Font, c: "#101010", ls: -3 };
 const s16: SlideDef = {
   bg: "#ffffff",
@@ -408,9 +423,10 @@ const s16: SlideDef = {
 export const slideDefs: Record<string, SlideDef> = {
   "01-portada": s01,
   "02-idea": s02,
-  "03-lanzamiento": s03,
-  "04-tono": s04,
-  "05-verticales": s05,
+  "03-tagline": s03t,
+  "04-lanzamiento": s03,
+  "05-tono": s04,
+  "06-verticales": s05,
   "07-vista-general": s07,
   "08-grilla-completa": s08,
   "09-producto": s09,
@@ -419,5 +435,5 @@ export const slideDefs: Record<string, SlideDef> = {
   "12-institucional": s12,
   "13-educacion": s13,
   "14-carrusel": s14,
-  "16-cierre": s16,
+  "15-cierre": s16,
 };

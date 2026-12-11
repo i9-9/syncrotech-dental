@@ -10,10 +10,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const TOTAL = slides.length;
 // Secciones de la presentación (índices de diapositiva, ambos incluidos)
 const SECTIONS = [
-  { label: "Idea", from: 1, to: 3 },
-  { label: "Grilla", from: 4, to: 6 },
-  { label: "Piezas", from: 7, to: 12 },
-  { label: "Cierre", from: 13, to: 13 },
+  { label: "Idea", from: 1, to: 4 },
+  { label: "Grilla", from: 5, to: 7 },
+  { label: "Piezas", from: 8, to: 13 },
+  { label: "Cierre", from: 14, to: 14 },
 ];
 
 export default function Deck() {

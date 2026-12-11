@@ -5,7 +5,7 @@
  */
 export type Post = { id: string; title: string; iso?: boolean; v?: 1 | 2 | 3 | 4 | 5 };
 
-/** Verticales temáticas (slide 05): código de color y número, igual que en el esquema del slide 06. */
+/** Verticales temáticas (slide 06): código de color y número, igual que en el esquema del slide 07. */
 export const VERTICALS: Record<number, { n: string; name: string; color: string }> = {
   1: { n: "01", name: "Syncrotech Dental", color: "#d4b6d1" },
   2: { n: "02", name: "Marcas y soluciones", color: "#ffb08f" },
@@ -44,14 +44,14 @@ export type PostGrid = { order: string[]; cells: Cell[]; twins?: Cell[]; hint?: 
 
 const R7 = [51.4, 296.7, 542, 787.4];
 const C7 = [1281.3, 1478.9, 1676.5];
-// Slide 07 · Grilla completa
+// Slide 08 · Grilla completa
 const G07: PostGrid = {
   order: ["multineo-detalle", "regeneracion", "multineo-contacto", "xenobone", "cerca", "marcas", "encontra", "online", "cirugia", "isologo"],
   cells: R7.flatMap((y, r) => C7.map((x) => ({ x, y, w: 193.5, h: 241.2 }))).slice(0, 10),
   hint: { x: 1498, y: 868, w: 360, text: "Hacé clic en un post para verlo completo", touch: "Tocá un post para verlo completo" },
 };
 
-// Slide 06 · Grilla de Instagram (iPhone): la 4.ª fila queda tapada por la barra de navegación del teléfono
+// Slide 07 · Grilla de Instagram (iPhone): la 4.ª fila queda tapada por la barra de navegación del teléfono
 const R6 = [437, 612, 787];
 const C6 = [1306, 1447, 1588];
 const G06: PostGrid = {
@@ -62,7 +62,7 @@ const G06: PostGrid = {
   hint: { x: 572, y: 520, w: 520, text: "Hacé clic en un post o en su color para verlo completo", touch: "Tocá un post o su color para verlo completo", arrow: "R" },
 };
 
-// Slide 13 · Una familia en contexto: las seis láminas del carrusel
+// Slide 14 · Una familia en contexto: las seis láminas del carrusel
 const X14 = [50, 356.6, 663.2, 969.8, 1276.4, 1583];
 const G14: PostGrid = {
   order: ["carrusel-1", "carrusel-2", "carrusel-3", "carrusel-4", "carrusel-5", "carrusel-6"],
