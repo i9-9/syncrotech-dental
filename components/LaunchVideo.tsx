@@ -106,8 +106,9 @@ function Scene({ t }: { t: number }) {
   const isoY = seg(t, 6.0, 6.7, 110, 0, IN_OUT);
   const toWhite = seg(t, 5.5, 5.8, 0, 1, SINE);
   // El isotipo no usa la entrada del Figma (S deslizándose, D cayendo): conserva el barrido de máscara
-  // de izquierda a derecha de la versión anterior de la web, con S y D juntas, en el tramo de la S.
-  const sweep = seg(t, 2.75, 4.25, 0, 1, OUT_CUBIC);
+  // de izquierda a derecha de la versión anterior de la web (1,2 s), con S y D juntas. Arranca cuando la
+  // marquesina terminó de salir (3,3 s), para que no se superponga con el logotipo.
+  const sweep = seg(t, 3.3, 4.5, 0, 1, OUT_CUBIC);
   const claimY = seg(t, 6.0, 6.7, 110, 0, IN_OUT);
   const claimOp = seg(t, 6.29, 6.3, 0, 1, "linear");
   const logoOp = seg(t, 7.4, 7.9, 0, 1, OUT_EXPO);
