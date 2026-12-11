@@ -409,13 +409,11 @@ const s14: SlideDef = {
 };
 
 // ───────────────────────── 15 · Cirugía guiada ─────────────────────────
-const X15 = [0, 1, 2, 3, 4].map((i) => 50 + i * 383.25);
+const X15 = [50, 490, 930];
 const C15: [string, string][] = [
-  ["Portada", "Foto a sangre: un procedimiento, no un producto aislado."],
-  ["Qué resuelve", "Precisión y previsibilidad: planificar antes de operar."],
-  ["Cómo funciona", "De la tomografía a la colocación guiada, en cuatro pasos."],
-  ["El kit", "Fresas y topes guiados, compatibles con distintos softwares."],
-  ["Cierre", "Llamado a conocer el kit en syncrotechdental.com.ar."],
+  ["Portada", "Foto a sangre: un procedimiento, no un producto."],
+  ["El kit", "El producto: fresas, topes y herramientas."],
+  ["Cierre", "Llamado a conocer el kit en el sitio."],
 ];
 /** Nota al pie con punto naranja (mismo sistema que la nota del slide 08). */
 const note = (y: number, text: string): El[] => [r(50, y + 4, 18, 18, OR), t(84, y, 1700, 24, text, { lh: 100, ls: 0 })];
@@ -424,21 +422,21 @@ const s15: SlideDef = {
   els: [
     ...eyebrow("15 — Instagram / Soluciones clínicas", DK),
     title(50, 133, 1670, "Cirugía guiada", DK),
-    t(50, 271, 1100, 32, "Una solución clínica dentro de Marcas y soluciones: la portada con foto a sangre abre un carrusel que explica el procedimiento.", {
+    t(50, 313, 1100, 32, "Una solución clínica dentro de Marcas y soluciones: la portada con foto a sangre, el kit como protagonista y el cierre al sitio.", {
       c: DK,
       lh: 100,
       wrap: true,
     }),
     ...imgs("15-cirugia"),
     ...C15.flatMap(([name, desc], i) => [
-      t(X15[i], 742, 286.7, 36, `0${i + 1}`, { f: "M", c: DK, lh: 120, wrap: true }),
-      t(X15[i], 794, 286.7, 26, name, { c: DK, lh: 120, wrap: true }),
-      t(X15[i], 836, 287, 25, desc, { c: DK, o: 0.78, lh: 120, wrap: true }),
+      t(X15[i], 876, 360, 36, `0${i + 1}`, { f: "M", c: DK, lh: 120, wrap: true }),
+      t(X15[i], 926, 360, 26, name, { c: DK, lh: 120, wrap: true }),
+      t(X15[i], 968, 360, 25, desc, { c: DK, o: 0.78, lh: 120, wrap: true }),
     ]),
-    ...note(1000, "Ficha de producto: un producto. Solución clínica: un procedimiento. Misma vertical, otro formato."),
+    ...note(1038, "Ficha de producto: un producto. Solución clínica: un procedimiento. Misma vertical, otro formato."),
     folio(15, 1801, DK),
   ],
-  seq: (e) => (e.y >= 370 && e.y < 990 ? clamp(Math.floor((e.x - 40) / 383.25), 0, 4) : null),
+  seq: (e) => (e.y >= 410 && e.y < 1030 ? clamp(Math.floor((e.x - 40) / 440), 0, 2) : null),
 };
 
 // ───────────────────────── 16 · Destacados ─────────────────────────
