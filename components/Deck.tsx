@@ -12,8 +12,8 @@ const TOTAL = slides.length;
 const SECTIONS = [
   { label: "Idea", from: 1, to: 4 },
   { label: "Grilla", from: 5, to: 7 },
-  { label: "Piezas", from: 8, to: 13 },
-  { label: "Cierre", from: 14, to: 14 },
+  { label: "Piezas", from: 8, to: 15 },
+  { label: "Cierre", from: 16, to: 16 },
 ];
 
 export default function Deck() {

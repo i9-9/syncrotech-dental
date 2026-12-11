@@ -14,17 +14,25 @@ Z = {
  "11-lineas": [(50,327.5,563.1,702.1),(683,327.5,563.1,702.1)],
  "12-institucional": [(50,290.3,1820,739.7)],
  "13-educacion": [(765,356.3,540,673.7),(1329,356.3,540,673.7)],
+ "15-cirugia": [(50 + i * 383.25, 370, 287, 359) for i in range(5)],
+ "16-destacados": [(70 + i * 380, 436, 260, 260, "o") for i in range(5)],
  "14-carrusel": [(50,370,287,359),(356.6,370,287,359),(663.2,370,287,359),(969.8,370,287,359),(1276.4,370,287,359),(1583,370,287,359)],
 }
 out = {}
 for key, zs in Z.items():
     im = Image.open(f"{SRC}/{key}.png").convert("RGB")
     out[key] = []
-    for i, (x, y, w, h) in enumerate(zs):
+    for i, (x, y, w, h, *mode) in enumerate(zs):
         # solo píxeles completamente cubiertos (sin bordes mezclados con el fondo)
         x0, y0, x1, y1 = math.ceil(x - 1e-6), math.ceil(y - 1e-6), math.floor(x + w + 1e-6), math.floor(y + h + 1e-6)
         name = f"{key}__{i+1}.png"
-        im.crop((x0, y0, x1, y1)).save(f"public/slides/crops/{name}", optimize=True)
+        piece = im.crop((x0, y0, x1, y1))
+        if mode and mode[0] == "o":  # recorte circular con transparencia (destacados)
+            from PIL import ImageDraw
+            big = Image.new("L", ((x1 - x0) * 4, (y1 - y0) * 4), 0)
+            ImageDraw.Draw(big).ellipse((0, 0, big.width - 1, big.height - 1), fill=255)
+            piece = piece.convert("RGBA"); piece.putalpha(big.resize(piece.size, Image.LANCZOS))
+        piece.save(f"public/slides/crops/{name}", optimize=True)
         out[key].append([name, x0, y0, x1 - x0, y1 - y0])
 with open("lib/crops.ts", "w") as f:
     f.write("// Generado por scripts/make-crops.py (no editar a mano)\n")

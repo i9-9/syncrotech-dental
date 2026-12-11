@@ -16,7 +16,7 @@ export type Slide = {
   bg: string; // color de fondo del frame (se usa también para el fondo de la pantalla)
 };
 
-export const FOLIO_TOTAL = 15;
+export const FOLIO_TOTAL = 17;
 
 export const slides: Slide[] = [
   { key: "01-portada", num: 1, title: "Portada", layer: "01-portada", figmaId: "1453:5979", bg: "#101010" },
@@ -33,7 +33,9 @@ export const slides: Slide[] = [
   { key: "12-institucional", num: 12, title: "Un mismo tono", layer: "12-institucional", figmaId: "1453:6398", bg: "#e9e9e9" },
   { key: "13-educacion", num: 13, title: "Cursos y eventos", layer: "13-educacion", figmaId: "1453:6416", bg: "#e9e9e9" },
   { key: "14-carrusel", num: 14, title: "Una familia en contexto", layer: "14-carrusel", figmaId: "1453:6426", bg: "#fefefe" },
-  { key: "15-cierre", num: 15, title: "Cierre", layer: "15-cierre", figmaId: "1453:6541", bg: "#ffffff" },
+  { key: "15-cirugia", num: 15, title: "Cirugía guiada", layer: "15-cirugia", figmaId: "1479:8647", bg: "#fefefe" },
+  { key: "16-destacados", num: 16, title: "Destacados", layer: "16-destacados", figmaId: "1479:8972", bg: "#fefefe" },
+  { key: "17-cierre", num: 17, title: "Cierre", layer: "17-cierre", figmaId: "1453:6541", bg: "#ffffff" },
 ];
 
 export const imageSrc = (key: string) => `/slides/${key}.png`;

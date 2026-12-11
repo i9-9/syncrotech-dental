@@ -25,6 +25,10 @@ export const POSTS: Record<string, Post> = {
   encontra: { id: "encontra", title: "Encontrá la información de una línea", v: 5 },
   online: { id: "online", title: "Ya está online", v: 5 },
   cirugia: { id: "cirugia", title: "Cirugía guiada", v: 2 },
+  "cirugia-2": { id: "cirugia-2", title: "Cirugía guiada · Qué resuelve", v: 2 },
+  "cirugia-3": { id: "cirugia-3", title: "Cirugía guiada · Cómo funciona", v: 2 },
+  "cirugia-4": { id: "cirugia-4", title: "Cirugía guiada · El kit", v: 2 },
+  "cirugia-5": { id: "cirugia-5", title: "Cirugía guiada · Cierre", v: 2 },
   nobel: { id: "nobel", title: "NobelActive · TiUltra RP plataforma regular", v: 2 },
   meisinger: { id: "meisinger", title: "Meisinger · Fresa de carburo cilíndrica", v: 2 },
   isologo: { id: "isologo", title: "Isologo Syncrotech Dental", iso: true, v: 1 },
@@ -78,4 +82,11 @@ const G13: PostGrid = {
   hint: { x: 50, y: 905, w: 600, text: "Hacé clic en una placa para recorrer el carrusel", touch: "Tocá una placa para recorrer el carrusel" },
 };
 
-export const postGrids: Record<string, PostGrid> = { "08-grilla-completa": G07, "07-vista-general": G06, "13-educacion": G13, "14-carrusel": G14 };
+// Slide 15 · Cirugía guiada: las cinco láminas del carrusel
+const G15: PostGrid = {
+  order: ["cirugia", "cirugia-2", "cirugia-3", "cirugia-4", "cirugia-5"],
+  cells: [0, 1, 2, 3, 4].map((i) => ({ x: 50 + i * 383.25, y: 370, w: 287, h: 359 })),
+  hint: { x: 1870, y: 300, w: 560, text: "Hacé clic en una lámina para recorrer el carrusel", touch: "Tocá una lámina para recorrer el carrusel", align: "R", arrow: "D" },
+};
+
+export const postGrids: Record<string, PostGrid> = { "08-grilla-completa": G07, "07-vista-general": G06, "13-educacion": G13, "14-carrusel": G14, "15-cirugia": G15 };

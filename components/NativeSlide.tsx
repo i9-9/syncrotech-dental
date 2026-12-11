@@ -195,7 +195,7 @@ function Element({ e, still, i, slideKey, d }: { e: El; still: boolean; i: numbe
     );
   }
   return (
-    <motion.div {...common} style={{ position: "absolute", left: e.x, top: e.y, width: e.w, height: e.h, overflow: "hidden", boxShadow: /^(07|12)-/.test(slideKey) ? undefined : HAIRLINE }}>
+    <motion.div {...common} style={{ position: "absolute", left: e.x, top: e.y, width: e.w, height: e.h, overflow: "hidden", boxShadow: /^(07|12|16)-/.test(slideKey) ? undefined : HAIRLINE }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <motion.img
         src={e.src}

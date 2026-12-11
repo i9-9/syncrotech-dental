@@ -182,6 +182,80 @@ export const crops: Record<string, [string, number, number, number, number][]> =
    673
   ]
  ],
+ "15-cirugia": [
+  [
+   "15-cirugia__1.png",
+   50,
+   370,
+   287,
+   359
+  ],
+  [
+   "15-cirugia__2.png",
+   434,
+   370,
+   286,
+   359
+  ],
+  [
+   "15-cirugia__3.png",
+   817,
+   370,
+   286,
+   359
+  ],
+  [
+   "15-cirugia__4.png",
+   1200,
+   370,
+   286,
+   359
+  ],
+  [
+   "15-cirugia__5.png",
+   1583,
+   370,
+   287,
+   359
+  ]
+ ],
+ "16-destacados": [
+  [
+   "16-destacados__1.png",
+   70,
+   436,
+   260,
+   260
+  ],
+  [
+   "16-destacados__2.png",
+   450,
+   436,
+   260,
+   260
+  ],
+  [
+   "16-destacados__3.png",
+   830,
+   436,
+   260,
+   260
+  ],
+  [
+   "16-destacados__4.png",
+   1210,
+   436,
+   260,
+   260
+  ],
+  [
+   "16-destacados__5.png",
+   1590,
+   436,
+   260,
+   260
+  ]
+ ],
  "14-carrusel": [
   [
    "14-carrusel__1.png",

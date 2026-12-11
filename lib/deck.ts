@@ -408,7 +408,72 @@ const s14: SlideDef = {
   seq: (e) => (e.y >= 370 && e.y < 1000 ? clamp(Math.floor((e.x - 40) / 306.6), 0, 5) : null),
 };
 
-// ───────────────────────── 15 · Cierre ─────────────────────────
+// ───────────────────────── 15 · Cirugía guiada ─────────────────────────
+const X15 = [0, 1, 2, 3, 4].map((i) => 50 + i * 383.25);
+const C15: [string, string][] = [
+  ["Portada", "Foto a sangre: un procedimiento, no un producto aislado."],
+  ["Qué resuelve", "Precisión y previsibilidad: planificar antes de operar."],
+  ["Cómo funciona", "De la tomografía a la colocación guiada, en cuatro pasos."],
+  ["El kit", "Fresas y topes guiados, compatibles con distintos softwares."],
+  ["Cierre", "Llamado a conocer el kit en syncrotechdental.com.ar."],
+];
+/** Nota al pie con punto naranja (mismo sistema que la nota del slide 08). */
+const note = (y: number, text: string): El[] => [r(50, y + 4, 18, 18, OR), t(84, y, 1700, 24, text, { lh: 100, ls: 0 })];
+const s15: SlideDef = {
+  bg: "#fefefe",
+  els: [
+    ...eyebrow("15 — Instagram / Soluciones clínicas", DK),
+    title(50, 133, 1670, "Cirugía guiada", DK),
+    t(50, 271, 1100, 32, "Una solución clínica dentro de Marcas y soluciones: la portada con foto a sangre abre un carrusel que explica el procedimiento.", {
+      c: DK,
+      lh: 100,
+      wrap: true,
+    }),
+    ...imgs("15-cirugia"),
+    ...C15.flatMap(([name, desc], i) => [
+      t(X15[i], 742, 286.7, 36, `0${i + 1}`, { f: "M", c: DK, lh: 120, wrap: true }),
+      t(X15[i], 794, 286.7, 26, name, { c: DK, lh: 120, wrap: true }),
+      t(X15[i], 836, 287, 25, desc, { c: DK, o: 0.78, lh: 120, wrap: true }),
+    ]),
+    ...note(1000, "Ficha de producto: un producto. Solución clínica: un procedimiento. Misma vertical, otro formato."),
+    folio(15, 1801, DK),
+  ],
+  seq: (e) => (e.y >= 370 && e.y < 990 ? clamp(Math.floor((e.x - 40) / 383.25), 0, 4) : null),
+};
+
+// ───────────────────────── 16 · Destacados ─────────────────────────
+const D16: [string, string, string][] = [
+  ["Syncrotech", "01 · Syncrotech Dental", "La empresa, el equipo y la marca."],
+  ["Marcas", "02 · Marcas y soluciones", "Productos y soluciones de cada marca."],
+  ["Clínica", "03 · Conocimiento profesional", "Técnicas, indicaciones y casos."],
+  ["Cursos", "04 · Formación y novedades", "Cursos, eventos y lanzamientos."],
+  ["Web", "05 · Web y recursos", "El sitio y sus recursos."],
+];
+const s16d: SlideDef = {
+  bg: "#fefefe",
+  els: [
+    ...eyebrow("16 — Instagram / Destacados", DK),
+    title(50, 133, 1670, "Destacados", DK),
+    t(50, 271, 1100, 32, "Una portada por vertical temática: el color de la vertical, un ícono de línea y un solo acento naranja.", {
+      c: DK,
+      lh: 100,
+      wrap: true,
+    }),
+    // anillo de 2 px alrededor de cada destacado, como en el perfil de Instagram
+    ...D16.flatMap((_, i) => [r(54 + i * 380, 420, 292, 292, DK, 0.3, 146), r(56 + i * 380, 422, 288, 288, "#fefefe", 1, 144)]),
+    ...imgs("16-destacados"),
+    ...D16.flatMap(([name, vert, desc], i) => [
+      t(50 + i * 380, 736, 300, 30, name, { f: "M", al: "C", wrap: true, ls: 0 }),
+      t(50 + i * 380, 784, 300, 20, vert, { o: 0.65, al: "C", wrap: true, ls: 0 }),
+      t(50 + i * 380, 816, 300, 22, desc, { o: 0.9, al: "C", wrap: true, ls: 0, lh: 120 }),
+    ]),
+    ...note(1000, "Instagram recorta el círculo central de cada portada (1080 × 1920): el ícono queda siempre dentro."),
+    folio(16, 1801, DK),
+  ],
+  seq: (e) => (e.y >= 410 && e.y < 990 ? clamp(Math.floor((e.x - 40) / 380), 0, 4) : null),
+};
+
+// ───────────────────────── 17 · Cierre ─────────────────────────
 const FK = { f: "F" as Font, c: "#101010", ls: -3 };
 const s16: SlideDef = {
   bg: "#ffffff",
@@ -435,5 +500,7 @@ export const slideDefs: Record<string, SlideDef> = {
   "12-institucional": s12,
   "13-educacion": s13,
   "14-carrusel": s14,
-  "15-cierre": s16,
+  "15-cirugia": s15,
+  "16-destacados": s16d,
+  "17-cierre": s16,
 };
