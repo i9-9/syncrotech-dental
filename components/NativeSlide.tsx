@@ -270,9 +270,12 @@ function GridHotspots({ grid, reduce, onOpen }: { grid: PostGrid; reduce: boolea
           style={{ position: "absolute", top: h.y, width: h.w, ...(h.align === "R" ? { left: h.x - h.w, justifyContent: "flex-end" } : { left: h.x }) }}
         >
           <span className="grid-hint-dot" aria-hidden="true" />
-          <span className="grid-hint-text grid-hint-mouse">{h.text}</span>
-          <span className="grid-hint-text grid-hint-touch">{h.touch}</span>
-          {h.arrow && <span aria-hidden="true" className="grid-hint-arrow">{h.arrow === "R" ? "→" : "↓"}</span>}
+          {[h.text, h.touch].map((txt, i) => (
+            <span key={i} className={`grid-hint-text ${i ? "grid-hint-touch" : "grid-hint-mouse"}`}>
+              {txt}
+              {h.arrow && <span aria-hidden="true" className="grid-hint-arrow">{h.arrow === "R" ? "\u00a0→" : "\u00a0↓"}</span>}
+            </span>
+          ))}
         </motion.div>
       )}
     </>

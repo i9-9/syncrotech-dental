@@ -103,12 +103,15 @@ body {
 }
 .post-hit.is-on .post-hit-icon, .post-hit.is-cue .post-hit-icon { opacity: 1; transform: scale(1); }
 @media (hover: none) { .post-hit:not(.post-twin) .post-hit-icon { opacity: .92; transform: scale(1); } }
-.grid-hint { display: flex; align-items: center; gap: 12px; pointer-events: none; color: #474747; font-family: "Lunchtype22", "Helvetica Neue", Arial, sans-serif; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
-.grid-hint-dot { flex: none; width: 12px; height: 12px; border-radius: 999px; background: #ff7a43; box-shadow: 0 0 0 0 rgba(255,122,67,.5); animation: hint-pulse 2s ease-out 2.4s 3; }
-.grid-hint-arrow { color: #ff7a43; font-size: 26px; }
+/* Nota de ayuda de las grillas: mismo patrón que las notas del deck (cuadrado naranja de 18 px
+   alineado a la primera línea + texto de 24 px a interlineado 1); la flecha va pegada al texto. */
+.grid-hint { display: flex; align-items: flex-start; gap: 16px; pointer-events: none; color: #474747; font-family: "Lunchtype22", "Helvetica Neue", Arial, sans-serif; font-size: 24px; line-height: 1; letter-spacing: 0; }
+.grid-hint-dot { flex: none; width: 18px; height: 18px; margin-top: 4px; background: #ff7a43; box-shadow: 0 0 0 0 rgba(255,122,67,.5); animation: hint-pulse 2s ease-out 2.4s 3; }
+.grid-hint-text { opacity: .9; text-wrap: balance; }
+.grid-hint-arrow { color: #ff7a43; white-space: nowrap; }
 .grid-hint-touch { display: none; }
 @media (hover: none) { .grid-hint-mouse { display: none; } .grid-hint-touch { display: inline; } }
-@keyframes hint-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,122,67,.55); } 100% { box-shadow: 0 0 0 14px rgba(255,122,67,0); } }
+@keyframes hint-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,122,67,.55); } 100% { box-shadow: 0 0 0 10px rgba(255,122,67,0); } }
 @media (prefers-reduced-motion: reduce) { .grid-hint-dot { animation: none; } }
 
 /* Acciones: oscuras, con el naranja de marca solo al pasar el mouse o con foco */
