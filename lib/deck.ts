@@ -413,7 +413,7 @@ const X15 = [50, 490, 930];
 const C15: [string, string][] = [
   ["Portada", "Foto a sangre: un procedimiento, no un producto."],
   ["El kit", "El producto: fresas, topes y herramientas."],
-  ["Cierre", "Llamado a conocer el kit en el sitio."],
+  ["Cierre", "Llamado a conocer el kit."],
 ];
 /** Nota al pie con punto naranja (mismo sistema que la nota del slide 08). */
 const note = (y: number, text: string): El[] => [r(50, y + 4, 18, 18, OR), t(84, y, 1700, 24, text, { lh: 100, ls: 0 })];
@@ -422,7 +422,7 @@ const s15: SlideDef = {
   els: [
     ...eyebrow("15 — Instagram / Soluciones clínicas", DK),
     title(50, 133, 1670, "Cirugía guiada", DK),
-    t(50, 313, 1100, 32, "Una solución clínica dentro de Marcas y soluciones: la portada con foto a sangre, el kit como protagonista y el cierre al sitio.", {
+    t(50, 312, 1100, 32, "Una solución clínica dentro de Marcas y soluciones.", {
       c: DK,
       lh: 100,
       wrap: true,
