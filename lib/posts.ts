@@ -17,6 +17,7 @@ export const VERTICALS: Record<number, { n: string; name: string; color: string 
 export const POSTS: Record<string, Post> = {
   "multineo-detalle": { id: "multineo-detalle", title: "MultiNeO™ · Un producto en detalle", v: 2 },
   regeneracion: { id: "regeneracion", title: "Regeneración ósea y de seno maxilar", v: 4 },
+  "regeneracion-disertante": { id: "regeneracion-disertante", title: "Disertante · Dr. Alberto Salgado", v: 4 },
   "multineo-contacto": { id: "multineo-contacto", title: "MultiNeO™ · Contacto hueso-implante", v: 2 },
   xenobone: { id: "xenobone", title: "xenobone™ · Injerto óseo de origen bovino", v: 3 },
   cerca: { id: "cerca", title: "Cerca de quienes cuidan sonrisas", v: 1 },
@@ -70,4 +71,11 @@ const G14: PostGrid = {
   hint: { x: 1870, y: 300, w: 560, text: "Hacé clic en una lámina para recorrer el carrusel", touch: "Tocá una lámina para recorrer el carrusel", align: "R", arrow: "D" },
 };
 
-export const postGrids: Record<string, PostGrid> = { "08-grilla-completa": G07, "07-vista-general": G06, "14-carrusel": G14 };
+// Slide 13 · Cursos y eventos: carrusel de dos placas (ficha del curso + disertante)
+const G13: PostGrid = {
+  order: ["regeneracion", "regeneracion-disertante"],
+  cells: [765, 1329].map((x) => ({ x, y: 357, w: 540, h: 673 })),
+  hint: { x: 50, y: 905, w: 600, text: "Hacé clic en una placa para recorrer el carrusel", touch: "Tocá una placa para recorrer el carrusel" },
+};
+
+export const postGrids: Record<string, PostGrid> = { "08-grilla-completa": G07, "07-vista-general": G06, "13-educacion": G13, "14-carrusel": G14 };

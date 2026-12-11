@@ -372,7 +372,7 @@ const s13: SlideDef = {
     ...eyebrow("13 — Redes Sociales / Educación", DK),
     t(43, 141, 1269, 168, "Cursos \ny eventos", { f: "M", lh: 76, wrap: true }),
     ...imgs("13-educacion"),
-    t(50, 983, 593.3, 28, "Ficha de curso con fecha, lugar, disertante y formato, y un llamado a ampliar en el sitio web.", {
+    t(50, 983, 593.3, 28, "Carrusel de dos placas: la ficha del curso y la foto y bio del disertante.", {
       o: 0.65,
       lh: 100,
       wrap: true,
@@ -384,7 +384,7 @@ const s13: SlideDef = {
 // ───────────────────────── 14 · Carrusel ─────────────────────────
 const X14 = [50, 356.6, 663.2, 969.8, 1276.4, 1583];
 const C14: [string, string, string][] = [
-  ["Portada", "«Injerto óseo de origen bovino» con dibujo técnico del envase y el frasco de xenobone™.", ""],
+  ["Portada", "«Injerto óseo de origen bovino» con foto del envase y el frasco de xenobone™.", ""],
   ["Uso combinado", "«Injerto y membrana para una regeneración segura y exitosa»: xenobone™ y T-Gen™ Collagen Membrane.", ""],
   ["ROG y RTG", "«ROG y RTG»: procedimientos de regeneración ósea y de tejidos guiada; «Un flujo completo».", ""],
   ["Indicaciones clínicas", "«Indicaciones clínicas»: preservación del alveolo, aumento de reborde, elevación de seno y defectos periimplantarios.", ""],
