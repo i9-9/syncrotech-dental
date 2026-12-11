@@ -105,7 +105,7 @@ const s02: SlideDef = {
       lh: 135,
       wrap: true,
     }),
-    t(1123.3, 944, 746.7, 36, [["Esta idea le da sentido a "], ["Keep smiling", OR], [" y orienta el tono comunicacional en redes sociales."]], {
+    t(1123.3, 944, 746.7, 36, [["Esta idea le da sentido a "], ["Made for smiles", OR], [" y orienta el tono comunicacional en redes sociales."]], {
       f: "M",
       lh: 135,
       wrap: true,
@@ -170,7 +170,7 @@ const s04: SlideDef = {
       wrap: true,
     }),
     r(50, 966.9, 1820, 2, DK),
-    t(50, 990.9, 1792, 34, [["La cercanía de "], ["Keep smiling", OR], [" se expresa en cómo explicamos, orientamos y acompañamos."]], { lh: 135, wrap: true }),
+    t(50, 990.9, 1792, 34, [["La cercanía de "], ["Made for smiles", OR], [" se expresa en cómo explicamos, orientamos y acompañamos."]], { lh: 135, wrap: true }),
     folio(4, 1797, DK),
   ],
   seq: cols3,

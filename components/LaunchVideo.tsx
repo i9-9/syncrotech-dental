@@ -4,8 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 
 /**
  * Post de lanzamiento en video (versión web).
- * Es la animación institucional 1080 × 1350 de los frames "KEEP SMILING" del Figma:
- * apertura en blanco → isotipo S → isotipo S+D → "Keep smiling" → logotipo + bajada.
+ * Es la animación institucional 1080 × 1350 de los frames "MADE FOR SMILES" del Figma:
+ * apertura en blanco → isotipo S → isotipo S+D → "Made for smiles" → logotipo + bajada.
  * 10 s en loop; el cierre vuelve al blanco del inicio, así que el loop no se nota.
  * Se dibuja con el mismo lienzo del Figma (1080 × 1350) y se escala al contenedor.
  * Va incrustado en el slide "Grilla completa": arranca solo, en loop; un click pausa o reanuda.
@@ -42,7 +42,7 @@ function Scene({ t }: { t: number }) {
         />
       </div>
 
-      {/* Keep smiling */}
+      {/* Made for smiles */}
       <div
         style={{
           position: "absolute",
@@ -54,14 +54,14 @@ function Scene({ t }: { t: number }) {
           opacity: keepOut,
           fontFamily: '"Lunchtype22", "Helvetica Neue", Arial, sans-serif',
           fontWeight: 500,
-          fontSize: 180,
+          fontSize: 144,
           letterSpacing: "-0.02em",
           color: OR,
           whiteSpace: "pre",
         }}
       >
-        {Array.from("Keep smiling").map((c, i) => {
-          if (c === " ") return <span key={i} style={{ width: 46 }} />;
+        {Array.from("Made for smiles").map((c, i) => {
+          if (c === " ") return <span key={i} style={{ width: 37 }} />;
           // Letra por letra: foco suave, sin desplazamiento.
           const e = ramp(t, 5.0 + i * 0.06, 5.7 + i * 0.06);
           return (
