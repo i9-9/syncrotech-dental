@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import PostViewer from "@/components/PostViewer";
-import { postGrids, POSTS } from "@/lib/posts";
+import { postGrids, POSTS, type PostGrid } from "@/lib/posts";
 import { slides } from "@/lib/slides";
 import LaunchVideo from "@/components/LaunchVideo";
 import { VIDEO_BOX, slideDefs, type El, type TextEl } from "@/lib/deck";
@@ -212,6 +212,73 @@ function Element({ e, still, i, slideKey, d }: { e: El; still: boolean; i: numbe
   );
 }
 
+/** Iconito de "ampliar" (esquinas hacia afuera). */
+function ExpandIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M8.5 1.5h4v4M5.5 12.5h-4v-4M12.5 1.5 8 6M1.5 12.5 6 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Zonas clicables de los posts + pistas visuales de que se puede interactuar:
+ *  - al entrar al slide, un barrido que ilumina las piezas una por una (una sola vez);
+ *  - hover/foco: borde naranja e ícono de ampliar (en pantallas táctiles el ícono queda siempre visible);
+ *  - celdas "gemelas" (esquema de colores) que iluminan y abren el mismo post;
+ *  - un texto corto que explica qué hacer. */
+function GridHotspots({ grid, reduce, onOpen }: { grid: PostGrid; reduce: boolean; onOpen: (k: number, el: HTMLElement) => void }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const [cue, setCue] = useState<number | null>(null);
+  useEffect(() => {
+    if (reduce) return;
+    const n = grid.cells.length;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    for (let k = 0; k <= n; k++) timers.push(setTimeout(() => setCue(k < n ? k : null), 2100 + k * 110));
+    return () => timers.forEach(clearTimeout);
+  }, [grid, reduce]);
+  const hit = (c: { x: number; y: number; w: number; h: number }, k: number, twin: boolean) => (
+    <button
+      key={(twin ? "t" : "c") + k}
+      type="button"
+      aria-label={`Ver a pantalla completa: ${POSTS[grid.order[k]].title}`}
+      onClick={(e) => onOpen(k, e.currentTarget)}
+      onMouseEnter={() => setHover(k)}
+      onMouseLeave={() => setHover(null)}
+      onFocus={() => setHover(k)}
+      onBlur={() => setHover(null)}
+      className={`post-hit${twin ? " post-twin" : ""}${hover === k ? " is-on" : ""}${cue === k ? " is-cue" : ""}`}
+      style={{ position: "absolute", left: c.x, top: c.y, width: c.w, height: c.h }}
+    >
+      {!twin && (
+        <span className="post-hit-icon">
+          <ExpandIcon />
+        </span>
+      )}
+    </button>
+  );
+  const h = grid.hint;
+  return (
+    <>
+      {grid.cells.map((c, k) => hit(c, k, false))}
+      {grid.twins?.map((c, k) => (k < grid.cells.length ? hit(c, k, true) : null))}
+      {h && (
+        <motion.div
+          className="grid-hint"
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: EASE, delay: reduce ? 0 : 1.9 }}
+          style={{ position: "absolute", top: h.y, width: h.w, ...(h.align === "R" ? { left: h.x - h.w, justifyContent: "flex-end" } : { left: h.x }) }}
+        >
+          <span className="grid-hint-dot" aria-hidden="true" />
+          <span className="grid-hint-text grid-hint-mouse">{h.text}</span>
+          <span className="grid-hint-text grid-hint-touch">{h.touch}</span>
+          {h.arrow && <span aria-hidden="true" className="grid-hint-arrow">{h.arrow === "R" ? "→" : "↓"}</span>}
+        </motion.div>
+      )}
+    </>
+  );
+}
+
 export default function NativeSlide({ slideKey }: { slideKey: string }) {
   const def = slideDefs[slideKey];
   const reduce = useReducedMotion();
@@ -271,17 +338,13 @@ export default function NativeSlide({ slideKey }: { slideKey: string }) {
       {def.els.map((e, i) => (
         <Element key={i} e={e} i={i} slideKey={slideKey} d={delays[i]} still={!!reduce} />
       ))}
-      {grid &&
-        grid.cells.map((c, k) => (
-          <button
-            key={k}
-            type="button"
-            aria-label={`Ver a pantalla completa: ${POSTS[grid.order[k]].title}`}
-            onClick={(e) => setPost({ k, rect: rectOf(e.currentTarget) })}
-            className="post-hit"
-            style={{ position: "absolute", left: c.x, top: c.y, width: c.w, height: c.h, cursor: "zoom-in", background: "transparent", outlineOffset: -3 }}
-          />
-        ))}
+      {grid && (
+        <GridHotspots
+          grid={grid}
+          reduce={!!reduce}
+          onOpen={(k, el) => setPost({ k, rect: rectOf(el) })}
+        />
+      )}
       {hasVideo && (
         <motion.div
           {...fadeIn(0.5)}

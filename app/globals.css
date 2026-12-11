@@ -90,8 +90,26 @@ body {
 }
 
 /* Zonas clicables sobre los posts de la grilla */
-.post-hit { transition: box-shadow .2s ease; }
-.post-hit:hover { box-shadow: inset 0 0 0 3px #ff7a43; }
+/* Posts clicables: borde naranja + ícono de ampliar. `.is-cue` es el barrido de entrada; `.is-on` el hover (y su gemelo). */
+.post-hit { cursor: zoom-in; background: transparent; outline-offset: -3px; transition: box-shadow .25s ease, background-color .25s ease; }
+.post-hit.is-on { box-shadow: inset 0 0 0 3px #ff7a43; background: rgba(255,122,67,.06); }
+.post-hit.is-cue { box-shadow: inset 0 0 0 3px rgba(255,122,67,.9); transition-duration: .08s; }
+.post-twin.is-on { box-shadow: inset 0 0 0 3px #474747; background: rgba(0,0,0,.04); }
+.post-hit-icon {
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; color: #fff; background: #ff7a43;
+  opacity: 0; transform: scale(.7); transition: opacity .2s ease, transform .25s cubic-bezier(.2,1,.3,1);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.post-hit.is-on .post-hit-icon, .post-hit.is-cue .post-hit-icon { opacity: 1; transform: scale(1); }
+@media (hover: none) { .post-hit:not(.post-twin) .post-hit-icon { opacity: .92; transform: scale(1); } }
+.grid-hint { display: flex; align-items: center; gap: 12px; pointer-events: none; color: #474747; font-family: "Lunchtype22", "Helvetica Neue", Arial, sans-serif; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+.grid-hint-dot { flex: none; width: 12px; height: 12px; border-radius: 999px; background: #ff7a43; box-shadow: 0 0 0 0 rgba(255,122,67,.5); animation: hint-pulse 2s ease-out 2.4s 3; }
+.grid-hint-arrow { color: #ff7a43; font-size: 26px; }
+.grid-hint-touch { display: none; }
+@media (hover: none) { .grid-hint-mouse { display: none; } .grid-hint-touch { display: inline; } }
+@keyframes hint-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,122,67,.55); } 100% { box-shadow: 0 0 0 14px rgba(255,122,67,0); } }
+@media (prefers-reduced-motion: reduce) { .grid-hint-dot { animation: none; } }
 
 /* Acciones: oscuras, con el naranja de marca solo al pasar el mouse o con foco */
 .chip {
